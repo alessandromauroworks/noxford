@@ -1,2 +1,6 @@
 User-agent: *
-Disallow: /
+Disallow: /demo/
+Disallow: /questionario/
+Disallow: /en/questionario/
+
+Sitemap: https://noxfordagency.com/sitemap.xml
