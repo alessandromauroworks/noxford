@@ -3,6 +3,7 @@
 (function () {
   "use strict";
   var d = document, root = d.documentElement, W = window;
+  var EN = root.lang === "en"; /* pagine in /en/: scritte in inglese */
   var mq = W.matchMedia ? W.matchMedia("(prefers-reduced-motion: reduce)") : { matches: false };
   var fine = W.matchMedia ? W.matchMedia("(hover: hover) and (pointer: fine)").matches : false;
   var prova = /[?&]movimento=1/.test(location.search); /* solo per il collaudo: ignora "riduci animazioni" */
@@ -15,7 +16,7 @@
   /* ---------- interruttore animazioni (ricordato su questo dispositivo) ---------- */
   try { if (localStorage.getItem("nox-anim") === "off") root.classList.add("no-anim"); } catch (e) {}
   var tb = d.querySelector(".anim");
-  function etichetta() { if (tb) tb.textContent = root.classList.contains("no-anim") ? "Riattiva le animazioni" : "Disattiva le animazioni"; }
+  function etichetta() { if (tb) tb.textContent = root.classList.contains("no-anim") ? (EN ? "Turn animations back on" : "Riattiva le animazioni") : (EN ? "Turn off animations" : "Disattiva le animazioni"); }
   if (tb) {
     etichetta();
     tb.addEventListener("click", function () {
@@ -53,36 +54,6 @@
   var av = d.createElement("div");
   av.className = "avanz"; av.setAttribute("aria-hidden", "true");
   d.body.appendChild(av);
-
-  /* ---------- schermi che cambiano da soli nei telefoni della prima schermata ---------- */
-  d.querySelectorAll(".tel .phone.scr").forEach(function (ph, k) {
-    var img = ph.querySelector("img");
-    if (!img) return;
-    var m = img.getAttribute("src").match(/^(.*-)1(\.webp)$/);
-    if (!m) return;
-    var lista = [img];
-    [2, 3].forEach(function (n) {
-      var x = d.createElement("img");
-      x.src = m[1] + n + m[2]; x.alt = ""; x.width = 540; x.height = 1080;
-      x.decoding = "async"; x.className = "dopo";
-      ph.appendChild(x);
-      lista.push(x);
-    });
-    /* la schermata nuova entra sopra la vecchia: il telefono non resta mai scuro */
-    var cur = 0, z = 1;
-    lista.forEach(function (x, j) { x.style.transition = "opacity .9s ease"; x.style.opacity = j ? "0" : "1"; x.style.zIndex = j ? "0" : "1"; });
-    setTimeout(function () {
-      setInterval(function () {
-        if (spento() || d.hidden) return;
-        var dopo = lista[(cur + 1) % lista.length], prima = lista[cur];
-        if (!dopo.complete || !dopo.naturalWidth) return;
-        dopo.style.zIndex = String(++z);
-        dopo.style.opacity = "1";
-        setTimeout(function () { prima.style.opacity = "0"; }, 950);
-        cur = (cur + 1) % lista.length;
-      }, 3400);
-    }, 1200 + k * 1700);
-  });
 
   /* ---------- conversazione di esempio: i messaggi arrivano uno alla volta, con "sta scrivendo" ---------- */
   var chatDaAvviare = [];
@@ -133,28 +104,13 @@
     });
   }
 
-  /* ---------- prima schermata: telefoni e lupo che reagiscono a mouse e scorrimento ---------- */
-  var hero = d.querySelector(".hero"), tel = d.querySelectorAll(".tel .iph"), stemma = d.querySelector(".hero .stemma");
-  var mouse = { x: 0, y: 0 }, liscio = { x: 0, y: 0 };
-  if (hero && fine) {
-    hero.addEventListener("pointermove", function (e) {
-      mouse.x = e.clientX / W.innerWidth - 0.5; mouse.y = e.clientY / W.innerHeight - 0.5;
-      /* la griglia si accende dove passa il mouse */
-      var r = hero.getBoundingClientRect();
-      hero.style.setProperty("--gx", ((e.clientX - r.left) / r.width * 100).toFixed(1) + "%");
-      hero.style.setProperty("--gy", ((e.clientY - r.top) / r.height * 100).toFixed(1) + "%");
-    });
-    hero.addEventListener("pointerleave", function () { mouse.x = 0; mouse.y = 0; });
-  }
-  var base = [{ r: -7, tx: 16, ty: -5 }, { r: 6, tx: -12, ty: 7 }];
+  /* la prima schermata della home ha il suo script (hero.js) */
 
   /* ---------- elementi legati allo scorrimento ---------- */
   var passi = d.querySelectorAll(".steps"), schermi = d.querySelectorAll(".ph-img .pc");
   var barra = d.querySelector(".barra"), fondo = d.querySelector("#contatti") || d.querySelector("footer");
 
   function azzera() {
-    tel.forEach(function (t, i) { var b = base[i] || base[0]; t.style.setProperty("--r", b.r + "deg"); t.style.setProperty("--tx", b.tx + "%"); t.style.setProperty("--ty", b.ty + "%"); t.style.setProperty("--rx", "0deg"); t.style.setProperty("--ry", "0deg"); });
-    if (stemma) { stemma.style.setProperty("--sx", "0px"); stemma.style.setProperty("--sy", "0px"); stemma.style.setProperty("--ss", "1"); }
     schermi.forEach(function (s) { s.style.setProperty("--rx", "0deg"); s.style.setProperty("--sc", "1"); });
   }
 
@@ -196,35 +152,13 @@
       s.style.setProperty("--sc", (0.92 + 0.08 * q).toFixed(3));
     });
 
-    if (hero) {
-      var h = hero.offsetHeight || vh, p2 = Math.min(1, Math.max(0, y / h));
-      liscio.x += (mouse.x - liscio.x) * 0.08; liscio.y += (mouse.y - liscio.y) * 0.08;
-      tel.forEach(function (t, i) {
-        var b = base[i] || base[0], dir = i ? 1 : -1;
-        t.style.setProperty("--r", (b.r + dir * 7 * p2).toFixed(2) + "deg");
-        t.style.setProperty("--tx", (b.tx + dir * 26 * p2).toFixed(2) + "%");
-        t.style.setProperty("--ty", (b.ty - 10 * p2 * (i ? 0.4 : 1)).toFixed(2) + "%");
-        t.style.setProperty("--ry", (liscio.x * (i ? 16 : 12)).toFixed(2) + "deg");
-        t.style.setProperty("--rx", (-liscio.y * 10).toFixed(2) + "deg");
-      });
-      if (stemma) {
-        stemma.style.setProperty("--sx", (-liscio.x * 30).toFixed(1) + "px");
-        stemma.style.setProperty("--sy", (-liscio.y * 22 + y * 0.18).toFixed(1) + "px");
-        stemma.style.setProperty("--ss", (1 + p2 * 0.12).toFixed(3));
-      }
-    }
   }
 
   var corre = false;
-  function ciclo() {
-    tick();
-    var muove = hero && (Math.abs(mouse.x - liscio.x) > 0.001 || Math.abs(mouse.y - liscio.y) > 0.001);
-    if (muove && !ferme()) { requestAnimationFrame(ciclo); } else { corre = false; }
-  }
+  function ciclo() { tick(); corre = false; }
   function sveglia() { if (!corre) { corre = true; requestAnimationFrame(ciclo); } }
   W.addEventListener("scroll", sveglia, { passive: true });
   W.addEventListener("resize", sveglia);
-  if (hero) hero.addEventListener("pointermove", sveglia);
   if (mq.addEventListener) mq.addEventListener("change", sveglia);
   tick();
 
@@ -233,8 +167,8 @@
   if (fp) {
     var controlla = function (el) {
       var v = (el.value || "").trim(), err = "";
-      if (el.required && !v) err = el.tagName === "SELECT" ? "Scegli un'opzione." : "Campo obbligatorio.";
-      else if (el.type === "email" && v && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)) err = "Controlla l'email, ad esempio nome@dominio.it.";
+      if (el.required && !v) err = el.tagName === "SELECT" ? (EN ? "Choose an option." : "Scegli un'opzione.") : (EN ? "This field is required." : "Campo obbligatorio.");
+      else if (el.type === "email" && v && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)) err = EN ? "Check your email, for example name@domain.com." : "Controlla l'email, ad esempio nome@dominio.it.";
       var box = el.parentNode.querySelector(".er");
       if (box) box.textContent = err;
       if (err) el.setAttribute("aria-invalid", "true"); else el.removeAttribute("aria-invalid");
@@ -250,7 +184,9 @@
       campi.forEach(function (el) { if (!controlla(el) && !primo) primo = el; });
       if (primo) { primo.focus(); return; }
       var f = fp.elements, nome = (f.nome.value + " " + f.cognome.value).trim();
-      var testo = "Ciao Noxford, sono " + nome + ".\nEmail: " + f.email.value.trim() + "\nProgetto: " + f.tipo.value + "\n\n" + f.msg.value.trim();
+      var testo = EN
+        ? "Hi Noxford, I'm " + nome + ".\nEmail: " + f.email.value.trim() + "\nProject: " + f.tipo.value + "\n\n" + f.msg.value.trim()
+        : "Ciao Noxford, sono " + nome + ".\nEmail: " + f.email.value.trim() + "\nProgetto: " + f.tipo.value + "\n\n" + f.msg.value.trim();
       var url = "https://wa.me/393394052935?text=" + encodeURIComponent(testo);
       var w = W.open(url, "_blank", "noopener");
       if (!w) location.href = url;

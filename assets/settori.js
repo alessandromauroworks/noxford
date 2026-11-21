@@ -16,7 +16,7 @@
         el.hidden = !ok;
         if (ok) el.classList.add("in");
       });
-      if (stato) stato.textContent = "Mostro: " + b.childNodes[0].textContent.trim();
+      if (stato) stato.textContent = (d.documentElement.lang === "en" ? "Showing: " : "Mostro: ") + b.childNodes[0].textContent.trim();
       if (b.scrollIntoView && bar.scrollWidth > bar.clientWidth) b.scrollIntoView({ block: "nearest", inline: "center" });
     });
   });

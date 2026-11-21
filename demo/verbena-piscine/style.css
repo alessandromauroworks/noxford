@@ -180,7 +180,8 @@ html.no-anim .cos{height:auto;padding:100px 0}html.no-anim .cos-pin{position:sta
   .menu.open{transform:none}.menu a{font-size:18px;padding:14px 4px}.menu .btn{margin:12px 0 0}
 }
 @media (max-width:640px){
-  .hero:after{background:linear-gradient(180deg,rgba(8,30,42,.35),rgba(8,30,42,.78))}
+  .hero:after{background:linear-gradient(180deg,rgba(8,30,42,.42),rgba(8,30,42,.84))}
+  .hero .kick{color:#fff;text-shadow:0 1px 10px rgba(8,30,42,.6)}
   .hero{align-items:flex-end}
   .str,.pd,.faq-s,.prev{padding:72px 0}.zona{padding:70px 0}
   .cal{padding:18px}.mesi{grid-template-columns:repeat(4,1fr)}

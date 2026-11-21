@@ -5,17 +5,19 @@
   var d = document, ul = d.querySelector(".schermate.app"), gruppo = d.querySelector(".g-stili");
   if (!ul || !gruppo) return;
   var n = ul.getAttribute("data-n"), tit = ul.getAttribute("data-t"), apri = d.getElementById("apri-demo");
+  var EN = d.documentElement.lang === "en", su = EN ? "../../../" : "../../"; /* le pagine in /en/ sono un livello più in basso */
   function scegli(s) {
     var b0 = gruppo.querySelector('[data-s="' + s + '"]');
     var nome = b0 ? b0.getAttribute("data-nome") : s;
     gruppo.querySelectorAll("button").forEach(function (b) { b.setAttribute("aria-pressed", b === b0 ? "true" : "false"); });
     ul.querySelectorAll("button").forEach(function (b) {
       var i = b.getAttribute("data-i"), img = b.querySelector(".ip18 img");
-      img.src = "../../assets/lavori/" + n + "-m-" + s + "-" + i + ".webp";
-      img.alt = tit + ", " + nome + ", schermata: " + b.querySelector(".lb").textContent;
+      img.src = su + "assets/lavori/" + n + "-m-" + s + "-" + i + ".webp";
+      img.alt = tit + ", " + nome + (EN ? ", screen: " : ", schermata: ") + b.querySelector(".lb").textContent;
       b.querySelector(".ip18").classList.toggle("scuro", s === "s");
     });
-    if (apri) apri.href = "../../demo/" + n + "/?stile=" + (s === "s" ? "a" : s) + "&tema=" + (s === "s" ? "scuro" : "chiaro");
+    // le demo che hanno anche l'inglese (link con lang=en nella pagina) restano in inglese
+    if (apri) apri.href = su + "demo/" + n + "/?stile=" + (s === "s" ? "a" : s) + "&tema=" + (s === "s" ? "scuro" : "chiaro") + (/[?&]lang=en/.test(apri.getAttribute("href")) ? "&lang=en" : "");
   }
   gruppo.addEventListener("click", function (e) { var b = e.target.closest("button"); if (b) scegli(b.getAttribute("data-s")); });
 })();

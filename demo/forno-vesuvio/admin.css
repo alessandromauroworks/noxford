@@ -68,3 +68,17 @@ body.nx { margin: 0; min-height: 100vh; }
   .p-marchio { margin-right: auto; }
 }
 @media (max-width: 420px) { .p-app { padding: 0 12px; } .p-marchio span { font-size: var(--nx-t); } }
+
+/* gruppi degli ingredienti finiti e prenotazioni */
+.p-fin-g { padding: 12px 16px 4px; font-size: 12.5px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--nx-tx2); }
+.p-pren .nx-cella { align-items: center; gap: 10px; }
+.p-pren .nx-c-tx small { white-space: normal; }
+.p-pren-n { color: var(--nx-tinta-tx) !important; font-weight: 600; }
+.p-pren li.annullata { opacity: .55; }
+#prenotazioni { margin-bottom: 4px; }
+.p-lato .nx-c-tx small { white-space: normal; }
+.p-lato .nx-c-tx { min-width: 0; }
+.nx .nx-chip[aria-pressed="true"] { background: var(--nx-tinta-pieno); color: #fff; }
+.nx .nx-toggle input:checked + i { background: var(--nx-tinta-pieno); }
+[data-nx-tema="scuro"] .nx .nx-toggle input:checked + i { background: var(--tinta); }
+.p-filtri .nx-chip[aria-pressed="true"] em { color: #fff; opacity: .85; }

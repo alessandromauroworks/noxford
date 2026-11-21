@@ -1,216 +1,421 @@
-/* Forno Vesuvio - la pizza disegnata: base fotografata + strati in SVG.
-   Ogni ingrediente è disegnato a mano in SVG e cade sulla pizza quando lo scegli. */
+/* Forno Vesuvio - la pizza fatta con foto vere.
+   Impasto, basi e ogni pezzo di ingrediente sono fotografie scontornate (img/pizza/).
+   La pizza vive in uno spazio 3D: il disco, il sugo, i formaggi, gli ingredienti e quelli "in uscita"
+   stanno a quote diverse, quindi quando si inclina col dito o col mouse si muovono con la loro parallasse.
+   Gli ingredienti arrivano dall'alto verso lo spettatore, il sugo si stende a spirale, la pala porta la pizza
+   nel forno e la riporta fuori cotta, con un filo di vapore. Metà e metà, quantità e ingredienti in uscita.
+   Con "riduci movimento" del sistema o con l'interruttore Animazioni tutto arriva subito allo stato finale. */
 (function () {
   "use strict";
-  var NS = "http://www.w3.org/2000/svg";
-  var C = 200; // centro del disegno (viewBox 0 0 400 400)
+  var DIR = "img/pizza/";
 
-  // ---------- casualità ripetibile: stessi pezzi negli stessi punti ----------
+  // pezzi fotografati per ingrediente e grandezza (frazione del diametro)
+  var FOTO = {
+    fiordilatte: [6, .158], senzalattosio: [6, .158], bufala: [5, .172], provola: [6, .108], ricotta: [6, .1],
+    salsiccia: [7, .07], salame: [5, .118], prosciutto: [4, .16], nduja: [6, .078],
+    funghi: [6, .108], peperoni: [6, .12], cipolla: [5, .112], carciofi: [5, .108],
+    friarielli: [5, .125], pomodorini: [6, .088], olive: [7, .056], acciughe: [4, .14],
+    basilico: [6, .092], rucola: [7, .118],
+    speck: [4, .15], crudo: [4, .165], mortadella: [4, .17], wurstel: [7, .07], porchetta: [4, .13],
+    gorgonzola: [6, .08], scamorza: [6, .08], parmigiano: [6, .1], pecorino: [6, .085], burrata: [3, .27], stracciatella: [5, .13],
+    zucchine: [6, .1], melanzane: [5, .12], patate: [6, .1], tonno: [6, .085], capperi: [9, .036],
+    peperoncino: [8, .045], pesto: [5, .07], pistacchio: [5, .085], patatine: [7, .12]
+  };
+  var FORMAGGIO_N = { fiordilatte: 11, bufala: 8, provola: 12, senzalattosio: 11 };
+  var FOGLIE = { basilico: 1, rucola: 1 };
+  var BASE = { rossa: "sugo-rosso.webp", giallo: "sugo-giallo.webp", pistacchio: "crema-pistacchio.webp", zucca: "crema-zucca.webp" };
+
+  function fermo() {
+    var r = document.documentElement;
+    if (r.classList.contains("no-anim")) return true;
+    try { if (localStorage.getItem("nox-anim") === "off") return true; } catch (e) {}
+    return !!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches);
+  }
+  function vibra(p) { try { if (navigator.vibrate && !fermo()) navigator.vibrate(p); } catch (e) {} }
+  function ing(id) { return FV.trova(FV.COMPONI.ingredienti, id); }
+  function inUscita(id) { var x = ing(id); return !!(x && x.uscita); }
+
+  // ---------- casualità ripetibile ----------
   function seme(str) { var h = 2166136261; for (var i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; }
   function rng(s) { var a = seme(String(s)); return function () { a |= 0; a = a + 0x6D2B79F5 | 0; var t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
-  function f(n) { return Math.round(n * 10) / 10; }
 
-  // contorno morbido e irregolare (Catmull-Rom -> Bezier)
-  function macchia(r, n, jit, sx, sy, rand) {
-    var p = [];
+  /* Posizioni ben distribuite: per ogni pezzo provo molti punti e tengo quello più lontano dagli altri.
+     Cerchio di raggio 1 = tutto il disco. lato: 0 tutta la pizza, -1 metà sinistra, 1 metà destra. */
+  function sparsi(id, n, gia, R, gruppo, lato) {
+    var dim = FOTO[id][1], out = [], maxR = .66 - dim * .55;
     for (var i = 0; i < n; i++) {
-      var a = i / n * Math.PI * 2, rr = r * (1 - jit + rand() * 2 * jit);
-      p.push([Math.cos(a) * rr * (sx || 1), Math.sin(a) * rr * (sy || 1)]);
-    }
-    var d = "M" + f(p[0][0]) + " " + f(p[0][1]);
-    for (var j = 0; j < n; j++) {
-      var p0 = p[(j - 1 + n) % n], p1 = p[j], p2 = p[(j + 1) % n], p3 = p[(j + 2) % n];
-      d += "C" + f(p1[0] + (p2[0] - p0[0]) / 6) + " " + f(p1[1] + (p2[1] - p0[1]) / 6) + " " +
-        f(p2[0] - (p3[0] - p1[0]) / 6) + " " + f(p2[1] - (p3[1] - p1[1]) / 6) + " " + f(p2[0]) + " " + f(p2[1]);
-    }
-    return d + "Z";
-  }
-
-  // ---------- definizioni comuni (una volta sola nella pagina) ----------
-  var DEFS = '<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>' +
-    '<radialGradient id="fvSugo" cx="45%" cy="42%" r="62%"><stop offset="0" stop-color="#d23a24"/><stop offset=".7" stop-color="#bf2d1b"/><stop offset="1" stop-color="#a52416"/></radialGradient>' +
-    '<radialGradient id="fvGiallo" cx="45%" cy="42%" r="62%"><stop offset="0" stop-color="#f6c043"/><stop offset=".75" stop-color="#eca629"/><stop offset="1" stop-color="#d98a17"/></radialGradient>' +
-    '<radialGradient id="fvMozz" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#fffdf7"/><stop offset=".55" stop-color="#f6eedd"/><stop offset=".85" stop-color="#ead9b8"/><stop offset="1" stop-color="#e0c79c" stop-opacity=".85"/></radialGradient>' +
-    '<radialGradient id="fvBufala" cx="38%" cy="32%" r="72%"><stop offset="0" stop-color="#ffffff"/><stop offset=".6" stop-color="#fbf8f1"/><stop offset="1" stop-color="#ece6d8"/></radialGradient>' +
-    '<radialGradient id="fvProvola" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#fbf1d8"/><stop offset=".7" stop-color="#f1dfb3"/><stop offset="1" stop-color="#d9b57a"/></radialGradient>' +
-    '<radialGradient id="fvSalame" cx="42%" cy="38%" r="65%"><stop offset="0" stop-color="#c9393a"/><stop offset=".7" stop-color="#a8242a"/><stop offset="1" stop-color="#7c151b"/></radialGradient>' +
-    '<radialGradient id="fvCotto" cx="40%" cy="40%" r="70%"><stop offset="0" stop-color="#f6b7ac"/><stop offset="1" stop-color="#e48f86"/></radialGradient>' +
-    '<radialGradient id="fvNduja" cx="40%" cy="40%" r="70%"><stop offset="0" stop-color="#d8512a"/><stop offset="1" stop-color="#9c2a12"/></radialGradient>' +
-    '<radialGradient id="fvSalsiccia" cx="35%" cy="35%" r="75%"><stop offset="0" stop-color="#c08a66"/><stop offset=".6" stop-color="#9a6446"/><stop offset="1" stop-color="#6f4430"/></radialGradient>' +
-    '<linearGradient id="fvBasilico" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5fae45"/><stop offset="1" stop-color="#2c6a22"/></linearGradient>' +
-    '<radialGradient id="fvTostato" cx="50%" cy="50%" r="50%"><stop offset=".72" stop-color="#8a4a12" stop-opacity="0"/><stop offset=".9" stop-color="#9b5a1c" stop-opacity=".45"/><stop offset="1" stop-color="#6d3a0e" stop-opacity=".7"/></radialGradient>' +
-    '<filter id="fvBordo" x="-15%" y="-15%" width="130%" height="130%"><feTurbulence type="turbulence" baseFrequency="0.028" numOctaves="2" seed="7" result="t"/><feDisplacementMap in="SourceGraphic" in2="t" scale="18" xChannelSelector="R" yChannelSelector="G" result="d"/>' +
-    '<feTurbulence type="fractalNoise" baseFrequency="0.75" numOctaves="2" seed="3" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 .36  0 0 0 0 .05  0 0 0 0 .02  0 0 0 -2.4 1.35" result="nc"/><feComposite in="nc" in2="d" operator="in" result="ni"/><feMerge><feMergeNode in="d"/><feMergeNode in="ni"/></feMerge></filter>' +
-    '<filter id="fvMorbido" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency="0.06" numOctaves="2" seed="11" result="t"/><feDisplacementMap in="SourceGraphic" in2="t" scale="5" xChannelSelector="R" yChannelSelector="G" result="d"/><feGaussianBlur in="d" stdDeviation=".35"/></filter>' +
-    '<filter id="fvOmbra" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="1.6" stdDeviation="1.3" flood-color="#2a0e04" flood-opacity=".38"/></filter>' +
-    '</defs></svg>';
-  function assicuraDefs() {
-    if (document.getElementById("fvDefs")) return;
-    var d = document.createElement("div"); d.id = "fvDefs"; d.innerHTML = DEFS;
-    document.body.appendChild(d);
-  }
-
-  // ---------- i pezzi, disegnati uno per uno ----------
-  var PEZZO = {
-    fiordilatte: function (R) { return '<g filter="url(#fvMorbido)"><path d="' + macchia(19 + R() * 6, 9, .24, 1.1, .95, R) + '" fill="url(#fvMozz)"/><path d="M' + f(-8 + R() * 4) + ' -4C-3 -8 4 -8 8 -3" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" opacity=".7"/><path d="M-6 6C-2 8 3 8 7 5" fill="none" stroke="#e2cfa8" stroke-width="1.2" stroke-linecap="round" opacity=".7"/></g>'; },
-    bufala: function (R) { return '<g filter="url(#fvMorbido)"><path d="' + macchia(25 + R() * 6, 10, .18, 1.05, 1, R) + '" fill="url(#fvBufala)" stroke="#e8e1d2" stroke-width=".6"/><path d="M-10 -6 C-4 -12 6 -11 10 -5" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".7"/></g>'; },
-    provola: function (R) { return '<g filter="url(#fvMorbido)"><path d="' + macchia(18 + R() * 5, 9, .24, 1.1, .95, R) + '" fill="url(#fvProvola)" stroke="#c49152" stroke-width=".9" stroke-opacity=".6"/><circle cx="3" cy="2" r="3" fill="#d2a565" opacity=".35"/></g>'; },
-    salame: function (R) {
-      var r = 14 + R() * 3, s = '<ellipse rx="' + f(r) + '" ry="' + f(r * .93) + '" fill="url(#fvSalame)" stroke="#5b0e12" stroke-width="1.3"/>';
-      for (var i = 0; i < 8; i++) { var a = R() * 6.28, d = R() * r * .72; s += '<circle cx="' + f(Math.cos(a) * d) + '" cy="' + f(Math.sin(a) * d) + '" r="' + f(.8 + R() * 1.1) + '" fill="#f4c7bb" opacity=".9"/>'; }
-      return s + '<path d="M' + f(-r * .7) + ' ' + f(-r * .45) + ' A' + f(r * .85) + ' ' + f(r * .85) + ' 0 0 1 ' + f(r * .35) + ' ' + f(-r * .78) + '" fill="none" stroke="#fff" stroke-opacity=".22" stroke-width="2" stroke-linecap="round"/>';
-    },
-    prosciutto: function (R) { return '<path d="' + macchia(16 + R() * 4, 9, .26, 1.35, .9, R) + '" fill="url(#fvCotto)" stroke="#f9ddd3" stroke-width="3.2" stroke-linejoin="round"/><path d="M-12 2 C-4 -4 5 -3 12 1" fill="none" stroke="#fbd3c9" stroke-width="1.6" stroke-linecap="round" opacity=".8"/>'; },
-    nduja: function (R) { return '<path d="' + macchia(13, 8, .3, 1.2, 1, R) + '" fill="#d4552c" opacity=".28"/><path d="' + macchia(8 + R() * 2, 8, .34, 1.1, 1, R) + '" fill="url(#fvNduja)"/>'; },
-    salsiccia: function (R) { return '<path d="' + macchia(6.5 + R() * 3, 8, .3, 1.1, 1, R) + '" fill="url(#fvSalsiccia)" stroke="#5e3826" stroke-width=".6"/><circle cx="-2" cy="-2" r="1.2" fill="#d9ab88"/><circle cx="2.5" cy="1.5" r=".9" fill="#d9ab88"/>'; },
-    funghi: function () { return '<path d="M-15 2C-15-13 15-13 15 2C10 3 7.5 3 6 3L5 13Q0 15.5-5 13L-6 3C-7.5 3-10 3-15 2Z" fill="#eedfc4" stroke="#b08a60" stroke-width="1"/><path d="M-11 0C-8-7 8-7 11 0" fill="none" stroke="#cdb089" stroke-width="1.2"/><path d="M-15 2C-15-13 15-13 15 2" fill="none" stroke="#8a6440" stroke-width="2.4" stroke-linecap="round"/>'; },
-    peperoni: function (R, i) {
-      var col = i % 3 === 1 ? ["#efb126", "#fde38a"] : ["#cf2f25", "#f58a7a"], b = f(-6 - R() * 5);
-      return '<path d="M-15 2Q0 ' + b + ' 15 2" fill="none" stroke="' + col[0] + '" stroke-width="6.5" stroke-linecap="round"/><path d="M-12 0Q0 ' + f(b - 1.6) + ' 12 0" fill="none" stroke="' + col[1] + '" stroke-width="1.5" stroke-linecap="round" opacity=".7"/>';
-    },
-    cipolla: function () { return '<path d="M-11 0A11 11 0 1 1 6 9.3" fill="none" stroke="#8e2f6d" stroke-width="2.8" stroke-linecap="round"/><path d="M-11 0A11 11 0 1 1 6 9.3" fill="none" stroke="#ecc9de" stroke-width="1" stroke-linecap="round"/><path d="M-6 0A6 6 0 1 1 4 4.6" fill="none" stroke="#9e3c7b" stroke-width="2.2" stroke-linecap="round"/>'; },
-    carciofi: function () {
-      var s = "";
-      [-34, -12, 12, 34, 0].forEach(function (g, k) { s += '<path transform="rotate(' + g + ')" d="M0 10C-6 2-5.5-10 0-15C5.5-10 6 2 0 10Z" fill="' + (k % 2 ? "#a9b76c" : "#8f9e52") + '" stroke="#64733a" stroke-width=".8"/>'; });
-      return s + '<circle cy="-12" r="1.6" fill="#7b587a"/>';
-    },
-    friarielli: function (R) {
-      var s = "";
-      for (var k = 0; k < 4; k++) { var g = R() * 360, dx = f((R() - .5) * 10), dy = f((R() - .5) * 10); s += '<g transform="translate(' + dx + ' ' + dy + ') rotate(' + f(g) + ')"><path d="' + macchia(6.5, 8, .28, 1.7, .9, R) + '" fill="' + (k % 2 ? "#3d7530" : "#2c5822") + '"/><path d="M-10 0L10 0" stroke="#79a65a" stroke-width="1.2" stroke-linecap="round"/></g>'; }
-      return s;
-    },
-    pomodorini: function () { return '<circle r="9.5" fill="#c4261d"/><circle r="7.3" fill="#e8553c"/><ellipse cx="0" cy="-3.8" rx="2.6" ry="1.7" fill="#f7b45c"/><ellipse transform="rotate(120)" cx="0" cy="-3.8" rx="2.6" ry="1.7" fill="#f7b45c"/><ellipse transform="rotate(240)" cx="0" cy="-3.8" rx="2.6" ry="1.7" fill="#f7b45c"/><circle r="1.6" fill="#f3a074"/><path d="M-6-4A7 7 0 0 1-1-7" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width="1.4" stroke-linecap="round"/>'; },
-    olive: function () { return '<path d="M0-6.6A6.6 6.6 0 1 1 0 6.6A6.6 6.6 0 1 1 0-6.6ZM0-2.5A2.5 2.5 0 1 0 0 2.5A2.5 2.5 0 1 0 0-2.5Z" fill="#2b1a21" fill-rule="evenodd"/><path d="M-4.6-2.6A5.2 5.2 0 0 1-1-5" fill="none" stroke="#fff" stroke-opacity=".38" stroke-width="1.2" stroke-linecap="round"/>'; },
-    acciughe: function () { return '<path d="M-17 0C-10-3.3 10-3.3 17 0C10 3 -10 3-17 0Z" fill="#7a4b3c"/><path d="M-14-.6C-6-2 6-2 14-.6" fill="none" stroke="#d6cec5" stroke-width="1" opacity=".85"/>'; },
-    ricotta: function (R) { return '<path d="' + macchia(10 + R() * 3, 9, .2, 1.05, 1, R) + '" fill="#fffdf6" stroke="#e2dbca" stroke-width="1"/><path d="M-4 0C-4-4 4-4 4 0C4 3-1 3-1 0" fill="none" stroke="#e9e2d2" stroke-width="1.2" stroke-linecap="round"/>'; },
-    basilico: function () { return '<path d="M0-15C9-10 10 6 0 15C-10 6-9-10 0-15Z" fill="url(#fvBasilico)"/><path d="M0-12L0 12M0-4L5-8M0-4L-5-8M0 3L5-1M0 3L-5-1" stroke="#a6d98a" stroke-width=".8" stroke-linecap="round" opacity=".6"/>'; },
-    rucola: function () { return '<path d="M0-13L3-9L6-10L4-5L7-3L3 0L6 4L2 6L3 11L0 13L-3 11L-2 6L-6 4L-3 0L-7-3L-4-5L-6-10L-3-9Z" fill="#4a8a2c" stroke="#36671f" stroke-width=".6" stroke-linejoin="round"/><path d="M0-11L0 12" stroke="#8cc068" stroke-width=".7"/>'; }
-  };
-  var QUANTI_FORMAGGIO = { fiordilatte: 11, bufala: 7, provola: 11 };
-
-  // posizioni a girasole con un po' di disordine
-  function posizioni(id, n, raggio) {
-    var R = rng("pos-" + id), fase = R() * 6.28, out = [];
-    for (var i = 0; i < n; i++) {
-      var r = raggio * Math.sqrt((i + .5) / n), a = i * 2.39996 + fase;
-      out.push({ x: f(C + Math.cos(a) * r + (R() - .5) * 14), y: f(C + Math.sin(a) * r + (R() - .5) * 14), rot: f(R() * 360), sc: f(.88 + R() * .28) });
+      var best = null, bestS = -1e9;
+      for (var k = 0; k < 30; k++) {
+        var rr = Math.sqrt(R()) * maxR, a = R() * Math.PI * 2, x = Math.cos(a) * rr, y = Math.sin(a) * rr, s = 1e9;
+        if (lato && x * lato < dim * .38 + .03) { x = -x; if (x * lato < dim * .38 + .03) x = lato * (dim * .38 + .03 + R() * .2); }
+        if (id === "burrata") { x = lato ? lato * .3 : (R() - .5) * .06; y = (R() - .5) * .06; }
+        var tutti = gia.concat(out);
+        for (var j = 0; j < tutti.length; j++) {
+          var q = tutti[j], peso = q.id === id ? 1.05 : q.g === gruppo ? (gruppo === "f" ? 0 : .72) : gruppo === "f" ? .12 : q.g === "c" ? .25 : .1;
+          if (!peso) continue;
+          var d = Math.sqrt((q.x - x) * (q.x - x) + (q.y - y) * (q.y - y)) - (q.d + dim) * .5 * peso;
+          if (d < s) s = d;
+        }
+        s += (R() - .5) * .012 - rr * .015;
+        if (s > bestS) { bestS = s; best = { x: x, y: y }; }
+      }
+      out.push({ id: id, g: gruppo, x: best.x, y: best.y, d: dim, rot: Math.round(R() * 360), sc: .86 + R() * .3, fl: R() < .5, f: id === "burrata" ? 3 : 1 + Math.floor(R() * FOTO[id][0]), lato: lato || 0 });
     }
     return out;
   }
+  function gruppoDi(id) { return FORMAGGIO_N[id] ? "c" : FOGLIE[id] ? "f" : inUscita(id) ? "u" : "t"; }
+  function strato(id) { return FORMAGGIO_N[id] ? "c" : FOGLIE[id] ? "f" : inUscita(id) ? "u" : "t"; }
+  function quanti(id, s, lato) {
+    if (FORMAGGIO_N[id]) return FORMAGGIO_N[id];
+    var x = ing(id), n = x ? x.n : 8;
+    var qq = FV.trova(FV.COMPONI.quantita, (s.q || {})[id] || "normale");
+    n = id === "burrata" ? (qq && qq.id === "doppio" && !lato ? 2 : 1) : Math.max(1, Math.round(n * (qq ? qq.pezzi : 1) * (lato ? .55 : 1)));
+    return n;
+  }
+  function ordine() { return FV.COMPONI.ingredienti.map(function (i) { return i.id; }); }
+  function ordinati(top) { return ordine().filter(function (id) { return top.indexOf(id) >= 0; }); }
+  // le metà: [{lato, lista}]
+  function meta(s) { return s.meta ? [{ lato: -1, lista: s.top }, { lato: 1, lista: s.top2 }] : [{ lato: 0, lista: s.top }]; }
 
-  function pezziDi(id, n, raggio, anima) {
-    var R = rng("forma-" + id), pos = posizioni(id, n, raggio), s = "";
-    pos.forEach(function (p, i) {
-      var dentro = PEZZO[id](R, i);
-      s += '<g transform="translate(' + p.x + ' ' + p.y + ') rotate(' + p.rot + ') scale(' + p.sc + ')">' +
-        (anima ? '<g class="cade" style="--d:' + (i * 38) + 'ms">' + dentro + '</g>' : dentro) + '</g>';
+  function pezzoHtml(p, cls, ombra) {
+    var giro = "rotate:" + p.rot + "deg;scale:" + (p.fl ? -p.sc : p.sc).toFixed(3) + " " + p.sc.toFixed(3);
+    var src = DIR + p.id + "-" + p.f + ".webp", fuso = FORMAGGIO_N[p.id] ? '<img class="pzp-f" src="' + DIR + p.id + "-" + p.f + '-fuso.webp" alt="" decoding="async">' : "";
+    var pos = "left:" + (50 + p.x * 50).toFixed(2) + "%;top:" + (50 + p.y * 50).toFixed(2) + "%;width:" + (p.d * 100).toFixed(2) + "%";
+    if (ombra) return '<span class="pzp pzp-o" style="' + pos + '"><span class="pzp-c" style="' + giro + '"><img src="' + src + '" alt="" decoding="async"></span></span>';
+    return '<div class="pzp ' + (cls || "") + '" style="' + pos + '"><span class="pzp-c" style="' + giro + '"><img class="pzp-i" src="' + src + '" alt="" decoding="async">' + fuso + "</span></div>";
+  }
+  // tocchi disegnati: origano sparso, filo d'olio a crudo
+  function extraHtml(id, lato, cls) {
+    var clip = lato < 0 ? "clip-path:inset(0 50% 0 0)" : lato > 0 ? "clip-path:inset(0 0 0 50%)" : "";
+    if (id === "origano") return '<img class="pzx pzx-origano ' + (cls || "") + '" data-ing="origano" data-lato="' + lato + '" src="' + DIR + 'origano.webp" alt="" style="' + clip + '">';
+    if (id === "olio") {
+      var R = rng("olio" + lato), d = "";
+      for (var k = 0; k < 4; k++) {
+        var y0 = 26 + k * 15 + R() * 4, x0 = 22 + R() * 6, x1 = 78 - R() * 6;
+        d += "M" + x0.toFixed(1) + " " + y0.toFixed(1) + " C" + (x0 + 15).toFixed(1) + " " + (y0 - 9 + R() * 6).toFixed(1) + " " + (x1 - 15).toFixed(1) + " " + (y0 + 9 - R() * 6).toFixed(1) + " " + x1.toFixed(1) + " " + (y0 + (R() - .5) * 6).toFixed(1) + " ";
+      }
+      return '<svg class="pzx pzx-olio ' + (cls || "") + '" data-ing="olio" data-lato="' + lato + '" viewBox="0 0 100 100" style="' + clip + '" aria-hidden="true"><path d="' + d + '" fill="none" stroke="rgba(214,170,46,.55)" stroke-width="1.5" stroke-linecap="round"/><path d="' + d + '" fill="none" stroke="rgba(255,246,200,.75)" stroke-width=".45" stroke-linecap="round" transform="translate(-.35 -.4)"/></svg>';
+    }
+    return "";
+  }
+
+  // ---------- pizze ferme (menu, carrello, pannello del titolare): sempre cotte ----------
+  var CSS_FERMA = ".pzs{position:relative;display:block;width:100%;height:100%;aspect-ratio:1}" +
+    ".pzs img,.pzs svg{position:absolute;display:block;max-width:none}" +
+    ".pzs .pzs-d{inset:0;width:100%;height:100%}" +
+    ".pzs-in{position:absolute;inset:0;transform:scale(var(--m,1))}" +
+    ".pzs .pzs-s{position:absolute;inset:0;transform:scale(.86)}" +
+    ".pzs .pzs-sugo{left:2.5%;top:2.5%;width:95%;height:95%}" +
+    ".pzs .pzs-olio{position:absolute;inset:16%;border-radius:50%;background:radial-gradient(circle at 42% 38%,rgba(255,232,150,.5),rgba(226,178,72,.28) 60%,transparent 72%)}" +
+    ".pzs .pzp{position:absolute;aspect-ratio:1;translate:-50% -50%}.pzs .pzp-c{position:absolute;inset:0}" +
+    ".pzs .pzp img{inset:0;width:100%;height:100%;object-fit:contain}.pzs .pzp-i{opacity:1}.pzs .pzp .pzp-f{opacity:0;inset:-18%;width:136%;height:136%}.pzs .c .pzp-i{opacity:0}.pzs .c .pzp-f{opacity:1}.pzs .c .pzp-c{transform:scale(1.04)}" +
+    ".pzs .pzx{inset:0;width:100%;height:100%}" +
+    ".pzs .pzs-linea{position:absolute;left:50%;top:9%;bottom:9%;width:1px;margin-left:-.5px;background:linear-gradient(rgba(255,248,236,0),rgba(255,248,236,.55) 15%,rgba(255,248,236,.55) 85%,rgba(255,248,236,0))}" +
+    ".pzs[data-impasto=integrale] .pzs-d{filter:sepia(.3) saturate(1.2) hue-rotate(-8deg) brightness(.88)}" +
+    ".pzs[data-impasto=multicereali] .pzs-d{filter:sepia(.4) saturate(1.1) brightness(.82) contrast(1.05)}" +
+    ".pzs[data-impasto=canapa] .pzs-d{filter:sepia(.5) saturate(1.25) hue-rotate(-10deg) brightness(.78) contrast(1.04)}" +
+    ".pzs[data-impasto=senzaglutine] .pzs-d{filter:sepia(.2) saturate(1.15) brightness(1.03)}" +
+    ".pzs[data-cottura=bencotta] .pzs-d{filter:brightness(.88) contrast(1.08) saturate(1.1)}" +
+    ".pzs .pzs-l{position:absolute;inset:1%;border-radius:50%;background:linear-gradient(110deg,rgba(255,250,235,.16),transparent 45%,rgba(40,18,6,.18));pointer-events:none}";
+  function assicuraCss() {
+    if (document.getElementById("fvPzCss")) return;
+    var s = document.createElement("style"); s.id = "fvPzCss"; s.textContent = CSS_FERMA; document.head.appendChild(s);
+  }
+
+  function disposizione(s, conUscita) {
+    var pezzi = [];
+    if (s.formaggio && FORMAGGIO_N[s.formaggio]) pezzi = pezzi.concat(sparsi(s.formaggio, FORMAGGIO_N[s.formaggio], [], rng("c-" + s.formaggio), "c", 0));
+    meta(s).forEach(function (m) {
+      ordinati(m.lista).forEach(function (id) {
+        if (!FOTO[id] || (!conUscita && inUscita(id))) return;
+        pezzi = pezzi.concat(sparsi(id, quanti(id, s, m.lato), pezzi, rng("t-" + id + m.lato), gruppoDi(id), m.lato));
+      });
     });
-    return s;
+    return pezzi;
   }
 
-  function salsaSvg(id) {
-    if (id === "bianca") {
-      var R = rng("olio"), s = '<circle cx="200" cy="200" r="146" fill="#f3d37a" opacity=".22" filter="url(#fvBordo)"/>';
-      for (var i = 0; i < 14; i++) { var a = R() * 6.28, d = R() * 120; s += '<ellipse cx="' + f(C + Math.cos(a) * d) + '" cy="' + f(C + Math.sin(a) * d) + '" rx="' + f(3 + R() * 6) + '" ry="' + f(2 + R() * 3) + '" fill="#e9b63a" opacity=".35"/>'; }
-      return s;
-    }
-    var R2 = rng("sugo-" + id), out = '<circle cx="200" cy="200" r="148" fill="url(#' + (id === "giallo" ? "fvGiallo" : "fvSugo") + ')" filter="url(#fvBordo)"/>';
-    for (var j = 0; j < 34; j++) {
-      var b = R2() * 6.28, dd = Math.sqrt(R2()) * 128;
-      out += '<path transform="translate(' + f(C + Math.cos(b) * dd) + ' ' + f(C + Math.sin(b) * dd) + ')" d="' + macchia(2 + R2() * 4, 6, .35, 1.3, 1, R2) + '" fill="' + (id === "giallo" ? (j % 2 ? "#f9d270" : "#d98b16") : (j % 2 ? "#e0533a" : "#9e2214")) + '" opacity=".55"/>';
-    }
-    return out;
+  function statica(s, etichetta) {
+    assicuraCss();
+    s = FV.normalizza(s);
+    var m = (FV.trova(FV.COMPONI.misure, s.misura) || { scala: 1 }).scala;
+    var pz = disposizione(s, true);
+    var sotto = pz.filter(function (p) { return p.g !== "u"; }), sopra = pz.filter(function (p) { return p.g === "u"; });
+    var extra = "";
+    meta(s).forEach(function (mm) { ["origano", "olio"].forEach(function (id) { if (mm.lista.indexOf(id) >= 0) extra += extraHtml(id, mm.lato); }); });
+    var base = BASE[s.salsa] ? '<img class="pzs-sugo" src="' + DIR + BASE[s.salsa] + '" alt="" decoding="async">' : '<i class="pzs-olio"></i>';
+    return '<span class="pzs" role="img" aria-label="' + (etichetta || "Pizza") + '" data-impasto="' + s.impasto + '" data-cottura="' + s.cottura + '">' +
+      '<span class="pzs-in" style="--m:' + m + '"><img class="pzs-d" src="' + DIR + (s.bordo === "ripieno" ? "ripieno" : "cotto") + '-480.webp" alt="" decoding="async"><span class="pzs-s">' + base +
+      sotto.map(function (p) { return pezzoHtml(p, p.g === "c" ? "c" : ""); }).join("") + extra + sopra.map(function (p) { return pezzoHtml(p); }).join("") +
+      (s.meta ? '<i class="pzs-linea"></i>' : "") + '</span><i class="pzs-l"></i></span></span>';
   }
 
-  function crusca() {
-    var R = rng("crusca"), s = "";
-    for (var i = 0; i < 150; i++) { var a = R() * 6.28, d = Math.sqrt(R()) * 190; s += '<ellipse cx="' + f(C + Math.cos(a) * d) + '" cy="' + f(C + Math.sin(a) * d) + '" rx="' + f(.8 + R() * 1.3) + '" ry=".7" transform="rotate(' + f(R() * 180) + ' ' + f(C + Math.cos(a) * d) + ' ' + f(C + Math.sin(a) * d) + ')" fill="#6e4521" opacity=".55"/>'; }
-    return s;
+  function icona(id) {
+    if (id === "origano" || id === "olio") return '<span class="ico-f" aria-hidden="true"><img src="' + DIR + id + '-1.webp" alt="" loading="lazy" decoding="async" width="64" height="64"></span>';
+    if (!FOTO[id]) return '<span class="ico-f" aria-hidden="true"></span>';
+    return '<span class="ico-f" aria-hidden="true"><img src="' + DIR + id + "-" + (id === "burrata" ? 1 : 1) + '.webp" alt="" loading="lazy" decoding="async" width="64" height="64"></span>';
   }
-
-  function tagli() {
-    var s = "";
-    for (var k = 0; k < 4; k++) { var a = k * Math.PI / 4; s += '<line x1="' + f(C - Math.cos(a) * 192) + '" y1="' + f(C - Math.sin(a) * 192) + '" x2="' + f(C + Math.cos(a) * 192) + '" y2="' + f(C + Math.sin(a) * 192) + '" stroke="#3b1d0c" stroke-opacity=".32" stroke-width="1.4"/>'; }
-    return s;
-  }
-
-  function ordinati(top) {
-    return FV.COMPONI.ingredienti.map(function (i) { return i.id; }).filter(function (id) { return top.indexOf(id) >= 0; });
-  }
-  function nPezzi(id) { var i = FV.trova(FV.COMPONI.ingredienti, id); return i ? i.n : 8; }
 
   // ---------- pizza viva (Componi) ----------
-  function crea(contenitore) {
-    assicuraDefs();
-    contenitore.innerHTML = '<svg class="pz" viewBox="0 0 400 400" role="img" aria-label="Anteprima della tua pizza">' +
-      '<g class="pz-tutta"><image class="pz-impasto" href="img/impasto.webp" x="0" y="0" width="400" height="400"/>' +
-      '<g class="pz-crusca"></g><circle class="pz-tostato" cx="200" cy="200" r="199" fill="url(#fvTostato)"/>' +
-      '<g class="pz-salsa"></g><g class="pz-formaggio" filter="url(#fvOmbra)"></g><g class="pz-top" filter="url(#fvOmbra)"></g><g class="pz-tagli"></g></g></svg>';
-    var svg = contenitore.firstChild, el = function (c) { return svg.querySelector(c); };
-    el(".pz-crusca").innerHTML = crusca();
-    el(".pz-tagli").innerHTML = tagli();
-    var prima = { salsa: null, formaggio: null, top: [] };
+  function precarica(src) { var i = new Image(); i.decoding = "async"; i.src = src; return i; }
 
-    function aggiorna(s, anima) {
-      var tutta = el(".pz-tutta");
-      tutta.style.transform = "scale(" + FV.trova(FV.COMPONI.misure, s.misura).scala + ")";
-      svg.setAttribute("data-impasto", s.impasto);
-      svg.setAttribute("data-cottura", s.cottura);
+  function crea(box, opz) {
+    box.innerHTML = '<div class="pzv-viaggio"><div class="pzv-pala" aria-hidden="true"><img src="' + DIR + 'pala.webp" alt=""></div>' +
+      '<div class="pzv" data-impasto="classico" data-cottura="classica">' +
+      '<i class="pzv-ombra" aria-hidden="true"></i>' +
+      '<div class="pzv-giro">' +
+      '<div class="pzv-disco"><img class="pzv-crudo" src="' + DIR + 'impasto-480.webp" alt="" decoding="async"><img class="pzv-cotto" alt="" decoding="async"><img class="pzv-crusca" alt="" decoding="async"></div>' +
+      '<div class="pzv-sopra"><i class="pzv-olio"></i><div class="pzv-l pzv-sughi"></div>' +
+      '<div class="pzv-l pzv-co"></div><div class="pzv-l pzv-c"></div><div class="pzv-l pzv-x"></div><div class="pzv-l pzv-to"></div><div class="pzv-l pzv-t"></div>' +
+      '<div class="pzv-l pzv-uo"></div><div class="pzv-l pzv-u"></div><div class="pzv-l pzv-ux"></div><i class="pzv-linea"></i></div>' +
+      '<i class="pzv-tosta" aria-hidden="true"></i>' +
+      '<svg class="pzv-tagli" viewBox="0 0 100 100" aria-hidden="true">' + [0, 45, 90, 135].map(function (g, i) {
+        return '<line x1="50" y1="9" x2="50" y2="91" transform="rotate(' + g + ' 50 50)" style="--i:' + i + '"/>';
+      }).join("") + "</svg></div>" +
+      '<i class="pzv-luce" aria-hidden="true"></i><i class="pzv-forno" aria-hidden="true"></i></div>' +
+      '<div class="pzv-vapore" aria-hidden="true"><i></i><i></i><i></i><i></i></div></div>';
+    var viaggio = box.firstChild, pz = box.querySelector(".pzv"), q = function (c) { return box.querySelector(c); };
+    var L = { sughi: q(".pzv-sughi"), co: q(".pzv-co"), c: q(".pzv-c"), x: q(".pzv-x"), to: q(".pzv-to"), t: q(".pzv-t"), uo: q(".pzv-uo"), u: q(".pzv-u"), ux: q(".pzv-ux") };
+    var prima = { salsa: null, formaggio: null, gruppi: {} }, posati = [], cotta = false, inCorso = false, timers = [], statoOra = null;
+
+    var crudo = q(".pzv-crudo"), grande = precarica(DIR + "impasto-1000.webp");
+    grande.onload = function () { crudo.src = grande.src; };
+    var avvia = window.requestIdleCallback || function (f) { return setTimeout(f, 900); };
+    avvia(function () { q(".pzv-cotto").src = DIR + "cotto-1000.webp"; precarica(DIR + "ripieno-1000.webp"); });
+
+    function anim(el, frames, opt) { if (!el || !el.animate || fermo()) return null; return el.animate(frames, opt); }
+    function dopo(ms, f) { var t = setTimeout(f, ms); timers.push(t); return t; }
+
+    // il sugo (o la crema) si stende a spirale col dorso del mestolo, dal centro verso il bordo
+    function stendi(src, rit, animo) {
+      var img = document.createElement("img");
+      img.className = "pzv-sugo"; img.alt = ""; img.decoding = "async";
+      var vecchi = Array.prototype.slice.call(L.sughi.children);
+      function togliVecchi() { vecchi.forEach(function (v) { if (v.parentNode) v.parentNode.removeChild(v); }); }
+      if (!animo || fermo() || !window.HTMLCanvasElement) { img.src = src; L.sughi.appendChild(img); togliVecchi(); return 0; }
+      var tela = document.createElement("canvas"); tela.className = "pzv-sugo pzv-tela";
+      L.sughi.appendChild(tela);
+      var fonte = new Image(); fonte.decoding = "async"; fonte.src = src;
+      var dur = 1150;
+      function parti() {
+        var lato = Math.min(900, Math.round(tela.getBoundingClientRect().width * Math.min(2, window.devicePixelRatio || 1))) || 500;
+        tela.width = tela.height = lato;
+        var g = tela.getContext("2d"), c = lato / 2, Rm = lato * .45, giri = 3.4, larg = Rm / giri * 1.5, t0 = performance.now() + (rit || 0);
+        function frame(t) {
+          var k = Math.max(0, Math.min(1, (t - t0) / dur)), e = 1 - Math.pow(1 - k, 2.2), th = e * giri * Math.PI * 2;
+          g.globalCompositeOperation = "source-over"; g.clearRect(0, 0, lato, lato);
+          if (k > 0) {
+            g.lineCap = "round"; g.lineJoin = "round"; g.lineWidth = larg; g.strokeStyle = "#000"; g.fillStyle = "#000";
+            g.beginPath(); g.moveTo(c, c);
+            for (var a = 0; a <= th; a += .12) { var r = Rm * a / (giri * Math.PI * 2); g.lineTo(c + Math.cos(a) * r, c + Math.sin(a) * r); }
+            g.stroke();
+            if (k > .82) { g.beginPath(); g.arc(c, c, Rm * 1.2 * (k - .82) / .18 + 1, 0, 7); g.fill(); }
+            g.globalCompositeOperation = "source-in"; g.drawImage(fonte, 0, 0, lato, lato);
+            if (k < .97) {
+              var rt = Rm * th / (giri * Math.PI * 2), px = c + Math.cos(th) * rt, py = c + Math.sin(th) * rt, gr = g.createRadialGradient(px - larg * .18, py - larg * .2, 0, px, py, larg * .62);
+              gr.addColorStop(0, "rgba(255,236,220,.34)"); gr.addColorStop(.55, "rgba(255,200,180,.1)"); gr.addColorStop(1, "rgba(255,255,255,0)");
+              g.globalCompositeOperation = "source-atop"; g.fillStyle = gr; g.beginPath(); g.arc(px, py, larg * .62, 0, 7); g.fill();
+            }
+          }
+          if (k < 1) requestAnimationFrame(frame);
+          else { img.src = src; L.sughi.insertBefore(img, tela); setTimeout(function () { if (tela.parentNode) tela.parentNode.removeChild(tela); }, 60); togliVecchi(); }
+        }
+        requestAnimationFrame(frame);
+      }
+      if (fonte.complete) parti(); else { fonte.onload = parti; fonte.onerror = function () { img.src = src; L.sughi.appendChild(img); togliVecchi(); }; }
+      return dur * .72;
+    }
+
+    // caduta in prospettiva: il pezzo parte vicino allo spettatore (grande, spostato verso l'esterno) e si posa
+    function posa(el, om, rit, p) {
+      var fuori = 28 + Math.random() * 10, dx = (p.x * fuori).toFixed(1), dy = (p.y * fuori - 8).toFixed(1);
+      var a = anim(el.querySelector(".pzp-c"), [
+        { transform: "translate(" + dx + "%," + dy + "%) scale(2.1)", opacity: 0 },
+        { opacity: 1, offset: .28 },
+        { transform: "translate(0,1%) scale(.94)", offset: .76 },
+        { transform: "translate(0,-.5%) scale(1.025)", offset: .89 },
+        { transform: "none", opacity: 1 }
+      ], { duration: 600, delay: rit, easing: "cubic-bezier(.5,.02,.55,.95)", fill: "backwards" });
+      if (a && om) anim(om.querySelector(".pzp-c"), [
+        { transform: "translate(" + (dx * .2).toFixed(1) + "%," + (dy * .2 + 10).toFixed(1) + "%) scale(1.7)", opacity: 0 },
+        { opacity: .35, offset: .45 },
+        { transform: "translate(0,1%) scale(1.04)", opacity: 1, offset: .76 },
+        { transform: "none", opacity: 1 }
+      ], { duration: 600, delay: rit, easing: "cubic-bezier(.5,.02,.55,.95)", fill: "backwards" });
+    }
+    function solleva(el, i) {
+      var a = anim(el.querySelector(".pzp-c") || el, [{ transform: "none", opacity: 1 }, { transform: "translate(-2%,-10%) scale(1.35)", opacity: 0 }], { duration: 320, delay: i, easing: "cubic-bezier(.4,0,.8,.4)", fill: "forwards" });
+      var via = function () { if (el.parentNode) el.parentNode.removeChild(el); };
+      if (a) a.onfinish = via; else via();
+    }
+
+    function chiave(id, lato) { return id + "@" + lato; }
+    function metti(id, lato, rit, animo, s) {
+      var k = chiave(id, lato);
+      if (id === "origano" || id === "olio") {
+        var dest = inUscita(id) ? L.ux : L.x, tmp = document.createElement("div");
+        tmp.innerHTML = extraHtml(id, lato); var el = tmp.firstChild; el.setAttribute("data-k", k); dest.appendChild(el);
+        if (animo) anim(el, [{ opacity: 0, transform: "scale(1.08)" }, { opacity: 1, transform: "none" }], { duration: 700, delay: rit, easing: "ease-out", fill: "backwards" });
+        return 200;
+      }
+      if (!FOTO[id]) return 0;
+      var g = gruppoDi(id), nuovi = sparsi(id, quanti(id, s, lato), posati, rng((g === "c" ? "c-" : "t-") + id + lato), g, lato);
+      posati = posati.concat(nuovi);
+      var lay = g === "c" ? L.c : g === "u" || g === "f" ? L.u : L.t, layO = g === "c" ? L.co : g === "u" || g === "f" ? L.uo : L.to;
+      var gr = document.createElement("div"); gr.className = "pzv-g"; gr.setAttribute("data-k", k);
+      var go = document.createElement("div"); go.className = "pzv-g"; go.setAttribute("data-k", k);
+      gr.innerHTML = nuovi.map(function (p) { return pezzoHtml(p); }).join("");
+      go.innerHTML = nuovi.map(function (p) { return pezzoHtml(p, "", true); }).join("");
+      var ord = ordine(), prima0 = null;
+      Array.prototype.slice.call(lay.children).some(function (n) { if (ord.indexOf(n.getAttribute("data-k").split("@")[0]) > ord.indexOf(id)) { prima0 = n; return true; } return false; });
+      lay.insertBefore(gr, prima0); layO.appendChild(go);
+      if (animo) {
+        var passo = Math.min(42, 520 / nuovi.length);
+        Array.prototype.slice.call(gr.children).forEach(function (el, i) { posa(el, go.children[i], rit + Math.round(i * passo + Math.random() * 30), nuovi[i]); });
+      }
+      return nuovi.length * Math.min(42, 520 / nuovi.length);
+    }
+    function leva(k, animo) {
+      var id = k.split("@")[0], lato = +k.split("@")[1];
+      posati = posati.filter(function (p) { return !(p.id === id && p.lato === lato); });
+      Array.prototype.slice.call(pz.querySelectorAll('[data-k="' + k + '"]:not(.va)')).forEach(function (gr) {
+        gr.classList.add("va");
+        if (!animo || fermo()) { gr.parentNode.removeChild(gr); return; }
+        if (gr.classList.contains("pzx")) { var a = anim(gr, [{ opacity: 1 }, { opacity: 0 }], { duration: 300, fill: "forwards" }); if (a) a.onfinish = function () { if (gr.parentNode) gr.parentNode.removeChild(gr); }; return; }
+        var figli = Array.prototype.slice.call(gr.children);
+        figli.forEach(function (el, i) { solleva(el, Math.round(i * 16)); });
+        setTimeout(function () { if (gr.parentNode) gr.parentNode.removeChild(gr); }, 360 + figli.length * 16);
+      });
+    }
+
+    // quello che deve stare sulla pizza adesso (gli ingredienti in uscita solo se è cotta)
+    function voluti(s, ancheUscita) {
+      var o = {};
+      meta(s).forEach(function (m) {
+        ordinati(m.lista).forEach(function (id) {
+          if (inUscita(id) && !ancheUscita) return;
+          var q = (s.q || {})[id] || "normale";
+          o[chiave(id, m.lato)] = q;
+        });
+      });
+      return o;
+    }
+
+    function scuoci(animo) {
+      if (!cotta) return 0;
+      cotta = false; timers.forEach(clearTimeout); timers = []; inCorso = false;
+      pz.classList.remove("cotta"); viaggio.classList.remove("in-forno");
+      // via quello messo a crudo dopo il forno
+      Object.keys(prima.gruppi).forEach(function (k) { if (inUscita(k.split("@")[0])) { leva(k, animo); delete prima.gruppi[k]; } });
+      if (!animo || fermo()) { pz.classList.add("subito"); void pz.offsetWidth; pz.classList.remove("subito"); return 0; }
+      return 380;
+    }
+
+    function allinea(s, animo, rit, conUscita) {
+      var vuoi = voluti(s, conUscita), ora = prima.gruppi;
+      // via i gruppi tolti o con quantità cambiata
+      Object.keys(ora).forEach(function (k) { if (vuoi[k] !== ora[k]) { leva(k, animo); delete ora[k]; } });
+      var aggiunti = 0;
+      Object.keys(vuoi).sort(function (a, b) { return ordine().indexOf(a.split("@")[0]) - ordine().indexOf(b.split("@")[0]); }).forEach(function (k) {
+        if (ora[k]) return;
+        rit += metti(k.split("@")[0], +k.split("@")[1], rit, animo, s) * .6 + (animo ? 90 : 0);
+        ora[k] = vuoi[k]; aggiunti++;
+      });
+      return aggiunti;
+    }
+
+    function aggiorna(s, animo) {
+      s = FV.normalizza(s); statoOra = s;
+      animo = animo && !fermo();
+      var m = (FV.trova(FV.COMPONI.misure, s.misura) || { scala: 1 }).scala;
+      pz.style.setProperty("--m", m);
+      pz.classList.toggle("meta", s.meta);
+      if (pz.getAttribute("data-impasto") !== s.impasto) {
+        pz.setAttribute("data-impasto", s.impasto);
+        if ((s.impasto === "integrale" || s.impasto === "multicereali") && !q(".pzv-crusca").src) q(".pzv-crusca").src = DIR + "crusca.webp";
+        if (animo) anim(q(".pzv-disco"), [{ transform: "scale(1)" }, { transform: "scale(.965)" }, { transform: "scale(1)" }], { duration: 520, easing: "cubic-bezier(.2,.9,.25,1.12)" });
+      }
+      pz.setAttribute("data-bordo", s.bordo);
+      q(".pzv-cotto").setAttribute("data-src", DIR + (s.bordo === "ripieno" ? "ripieno" : "cotto") + "-1000.webp");
+      if (cotta) q(".pzv-cotto").src = q(".pzv-cotto").getAttribute("data-src");
+      pz.setAttribute("data-cottura", s.cottura);
+      pz.setAttribute("data-salsa", s.salsa);
+      var firmaNuova = s.salsa + s.formaggio + JSON.stringify(voluti(s, false)) + s.meta;
+      var rit = 0;
+      if (cotta && firmaNuova !== pz.getAttribute("data-firma")) rit = scuoci(animo);
+      pz.setAttribute("data-firma", firmaNuova);
 
       if (s.salsa !== prima.salsa) {
-        var g = el(".pz-salsa");
-        g.innerHTML = '<g class="' + (anima ? "spalma" : "") + '">' + salsaSvg(s.salsa) + '</g>';
+        if (BASE[s.salsa]) rit += stendi(DIR + BASE[s.salsa], rit, animo);
+        else Array.prototype.slice.call(L.sughi.children).forEach(function (v) {
+          if (!animo) { v.parentNode.removeChild(v); return; }
+          var a = anim(v, [{ opacity: 1, transform: "none" }, { opacity: 0, transform: "scale(.97)" }], { duration: 420, delay: rit, fill: "forwards", easing: "ease-in" });
+          if (a) a.onfinish = function () { if (v.parentNode) v.parentNode.removeChild(v); }; else v.parentNode.removeChild(v);
+        });
       }
       if (s.formaggio !== prima.formaggio) {
-        var gf = el(".pz-formaggio");
-        gf.innerHTML = s.formaggio === "nessuno" ? "" : pezziDi(s.formaggio, QUANTI_FORMAGGIO[s.formaggio], 118, anima);
+        if (prima.formaggio) leva(chiave(prima.formaggio, 0), animo);
+        if (FORMAGGIO_N[s.formaggio]) rit += metti(s.formaggio, 0, rit, animo, s) * .5 + (animo ? 160 : 0);
       }
-      var gt = el(".pz-top");
-      // togli quelli non più scelti
-      Array.prototype.slice.call(gt.children).forEach(function (n) {
-        var id = n.getAttribute("data-ing");
-        if (s.top.indexOf(id) < 0 && !n.classList.contains("via")) {
-          if (anima) { n.classList.add("via"); setTimeout(function () { if (n.parentNode) n.parentNode.removeChild(n); }, 320); }
-          else gt.removeChild(n);
-        }
-      });
-      // aggiungi i nuovi nel loro strato
-      ordinati(s.top).forEach(function (id) {
-        if (gt.querySelector('[data-ing="' + id + '"]:not(.via)')) return;
-        var nuovo = document.createElementNS(NS, "g");
-        nuovo.setAttribute("data-ing", id);
-        nuovo.innerHTML = pezziDi(id, nPezzi(id), 128, anima);
-        var dopo = null, ordine = FV.COMPONI.ingredienti.map(function (i) { return i.id; });
-        Array.prototype.slice.call(gt.children).some(function (n) {
-          if (ordine.indexOf(n.getAttribute("data-ing")) > ordine.indexOf(id)) { dopo = n; return true; } return false;
-        });
-        gt.insertBefore(nuovo, dopo);
-      });
-      prima = { salsa: s.salsa, formaggio: s.formaggio, top: s.top.slice() };
+      var n0 = Object.keys(prima.gruppi).length, agg = allinea(s, animo, rit, cotta);
+      if (animo && agg) vibra(8); else if (animo && Object.keys(prima.gruppi).length < n0) vibra(5);
+      prima.salsa = s.salsa; prima.formaggio = s.formaggio;
     }
-    return { aggiorna: aggiorna, svg: svg };
+
+    // in forno: la pala entra sotto la pizza, la porta nel forno, la riporta fuori cotta; poi gli ingredienti a crudo
+    function inforna(fatto) {
+      if (cotta || inCorso) { if (fatto && cotta) fatto(); return; }
+      var cottoImg = q(".pzv-cotto");
+      cottoImg.src = cottoImg.getAttribute("data-src") || DIR + "cotto-1000.webp";
+      var fineCrudo = function () { allinea(statoOra, !fermo(), 0, true); };
+      if (fermo()) {
+        cotta = true; pz.classList.add("subito", "cotta"); void pz.offsetWidth; pz.classList.remove("subito");
+        fineCrudo(); if (fatto) fatto(); return;
+      }
+      inCorso = true; vibra([12, 60, 12]);
+      var pala = q(".pzv-pala img");
+      anim(pala, [{ transform: "translateY(85%)", opacity: 0 }, { opacity: 1, offset: .3 }, { transform: "translateY(0)", opacity: 1 }], { duration: 480, easing: "cubic-bezier(.2,.8,.25,1)", fill: "forwards" });
+      dopo(500, function () {
+        viaggio.classList.add("in-forno");
+        anim(viaggio, [{ transform: "none", opacity: 1 }, { transform: "translate3d(0,-46%,-420px) rotateX(18deg)", opacity: 0 }], { duration: 680, easing: "cubic-bezier(.55,0,.75,.3)", fill: "forwards" });
+      });
+      dopo(1200, function () { cotta = true; pz.classList.add("subito", "cotta"); void pz.offsetWidth; pz.classList.remove("subito"); pz.classList.add("fonde"); });
+      dopo(1950, function () {
+        anim(viaggio, [{ transform: "translate3d(0,-46%,-420px) rotateX(18deg)", opacity: 0 }, { opacity: 1, offset: .35 }, { transform: "none", opacity: 1 }], { duration: 760, easing: "cubic-bezier(.2,.75,.25,1)", fill: "forwards" });
+      });
+      dopo(2700, function () {
+        viaggio.classList.remove("in-forno"); vibra(14);
+        anim(pala, [{ transform: "translateY(0)", opacity: 1 }, { transform: "translateY(95%)", opacity: 0 }], { duration: 520, easing: "cubic-bezier(.5,0,.75,.4)", fill: "forwards" });
+        viaggio.classList.remove("vapore"); void viaggio.offsetWidth; viaggio.classList.add("vapore");
+      });
+      dopo(3150, function () { pz.classList.remove("fonde"); fineCrudo(); });
+      dopo(3500, function () { inCorso = false; if (fatto) fatto(); });
+      dopo(5200, function () { viaggio.classList.remove("vapore"); });
+    }
+
+    // inclinazione 3D delicata che segue il mouse o il dito
+    function inclina(x, y) {
+      pz.style.setProperty("--rx", (-y * 13).toFixed(2) + "deg"); pz.style.setProperty("--ry", (x * 13).toFixed(2) + "deg");
+      pz.style.setProperty("--lx", (50 + x * 34).toFixed(1) + "%"); pz.style.setProperty("--ly", (38 + y * 30).toFixed(1) + "%");
+    }
+    function segui(area) {
+      var giu = false;
+      area.addEventListener("pointermove", function (e) {
+        if (fermo() || (e.pointerType !== "mouse" && !giu)) return;
+        var r = pz.getBoundingClientRect();
+        inclina(Math.max(-1, Math.min(1, (e.clientX - r.left) / r.width - .5)), Math.max(-1, Math.min(1, (e.clientY - r.top) / r.height - .5)));
+      });
+      area.addEventListener("pointerdown", function (e) {
+        if (e.pointerType === "mouse" || fermo() || e.target.closest("button")) return; giu = true;
+        var r = pz.getBoundingClientRect(); inclina(((e.clientX - r.left) / r.width - .5) * .9, ((e.clientY - r.top) / r.height - .5) * .9);
+      });
+      ["pointerup", "pointercancel", "pointerleave"].forEach(function (t) { area.addEventListener(t, function () { giu = false; inclina(0, 0); }); });
+    }
+
+    // trascinamento dalle ciotole anche nella versione senza WebGL: si posa dove si lascia (approssimato)
+    function dentro(cx, cy) { var r = pz.getBoundingClientRect(), x = ((cx - r.left) / r.width - .5) * 2, y = ((cy - r.top) / r.height - .5) * 2; return Math.sqrt(x * x + y * y) < .72 ? { x: x, y: y } : null; }
+    return { aggiorna: aggiorna, inforna: inforna, scuoci: function () { return scuoci(true); }, cotta: function () { return cotta; }, inCorso: function () { return inCorso; }, segui: segui, el: pz, dentro: dentro, caduta: function () {}, tipo: "css" };
   }
 
-  // ---------- pizza ferma (carrello, pannello, menu) ----------
-  function statica(s, etichetta) {
-    assicuraDefs();
-    var sc = s.misura ? FV.trova(FV.COMPONI.misure, s.misura).scala : 1;
-    var top = ordinati(s.top || []).map(function (id) { return pezziDi(id, nPezzi(id), 128, false); }).join("");
-    return '<svg class="pz pz-mini" viewBox="0 0 400 400" role="img" aria-label="' + (etichetta || "Pizza") + '" data-impasto="' + (s.impasto || "classico") + '" data-cottura="' + (s.cottura || "classica") + '">' +
-      '<g transform="translate(200 200) scale(' + sc + ') translate(-200 -200)"><image class="pz-impasto" href="img/impasto.webp" x="0" y="0" width="400" height="400"/>' +
-      (s.impasto === "integrale" ? crusca() : "") + '<circle class="pz-tostato" cx="200" cy="200" r="199" fill="url(#fvTostato)"/>' +
-      salsaSvg(s.salsa || "rossa") + (s.formaggio && s.formaggio !== "nessuno" ? pezziDi(s.formaggio, QUANTI_FORMAGGIO[s.formaggio], 118, false) : "") + top + '</g></svg>';
-  }
-
-  // icona di un ingrediente (per le tessere di scelta)
-  function icona(id) {
-    assicuraDefs();
-    var R = rng("icona-" + id), dentro = "";
-    if (["olive", "salsiccia", "nduja", "rucola"].indexOf(id) >= 0) {
-      [[-7, -5, 20], [7, -3, 140], [0, 7, 260]].forEach(function (p, i) { dentro += '<g transform="translate(' + p[0] + ' ' + p[1] + ') rotate(' + p[2] + ') scale(.82)">' + PEZZO[id](R, i) + '</g>'; });
-    } else if (PEZZO[id]) dentro = '<g transform="rotate(' + (id === "acciughe" || id === "peperoni" ? -25 : 0) + ')">' + PEZZO[id](R, 0) + '</g>';
-    return '<svg class="ico" viewBox="-20 -20 40 40" aria-hidden="true" focusable="false">' + dentro + '</svg>';
-  }
-
-  window.FVPizza = { crea: crea, statica: statica, icona: icona };
+  window.FVPizza = { crea: crea, statica: statica, icona: icona, fermo: fermo, vibra: vibra, DIR: DIR,
+    _: { FOTO: FOTO, FORMAGGIO_N: FORMAGGIO_N, FOGLIE: FOGLIE, BASE: BASE, sparsi: sparsi, strato: strato, quanti: quanti, ordine: ordine, ordinati: ordinati, meta: meta, inUscita: inUscita, rng: rng } };
 })();

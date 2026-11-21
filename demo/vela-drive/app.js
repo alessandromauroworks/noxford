@@ -4,12 +4,12 @@
 
   /* ---------- Dati di esempio ---------- */
   var CARS = [
-    { id: 'suv', name: 'SUV bianco Ostuni', cat: 'suv', catLabel: 'SUV', seats: 5, gear: 'Automatico', fuel: 'Ibrida', price: 189,
+    { id: 'suv', name: 'SUV bianco Portofino', cat: 'suv', catLabel: 'SUV', seats: 5, gear: 'Automatico', fuel: 'Ibrida', price: 189,
       img: 'img/suv-bianco.webp', alt: 'SUV bianco fotografato in studio',
-      desc: 'Alto, comodo e con un bagagliaio grande: per famiglie, valigie e strade bianche verso le masserie.' },
+      desc: 'Alto, comodo e con un bagagliaio grande: per famiglie, valigie e strade di collina verso gli agriturismi.' },
     { id: 'spider', name: 'Spider rossa', cat: 'sportive', catLabel: 'Sportiva', seats: 2, gear: 'Automatico', fuel: 'Benzina', price: 390,
       img: 'img/spider-rossa.webp', alt: 'Spider rossa scoperta fotografata in studio',
-      desc: 'Capote aperta e litoranea da Polignano a Otranto: la più divertente della flotta.' },
+      desc: 'Capote aperta e strada costiera da Camogli a Sestri Levante: la più divertente della flotta.' },
     { id: 'berlina', name: 'Berlina executive', cat: 'berline', catLabel: 'Berlina', seats: 5, gear: 'Automatico', fuel: 'Diesel', price: 229,
       img: 'img/berlina-nera.webp', alt: 'Berlina nera fotografata in studio',
       desc: 'Silenziosa e spaziosa anche dietro. Pensata per matrimoni, eventi e viaggi di lavoro.' },
@@ -18,14 +18,14 @@
       desc: 'Gran turismo a batteria: scatto pronto e nessun rumore nei centri storici.' },
     { id: 'compatta', name: 'Compatta blu mare', cat: 'compatte', catLabel: 'Compatta', seats: 4, gear: 'Manuale', fuel: 'Benzina', price: 89, crop: true,
       img: 'img/compatta-blu.webp', alt: 'Compatta premium blu fotografata in studio',
-      desc: 'Piccola fuori e curata dentro. Si parcheggia anche nei vicoli di Locorotondo.' }
+      desc: 'Piccola fuori e curata dentro. Si parcheggia anche nelle stradine di Santa Margherita.' }
   ];
 
   var PLACES = [
-    { id: 'bari', label: 'Aeroporto di Bari' },
-    { id: 'brindisi', label: 'Aeroporto di Brindisi' },
-    { id: 'lecce', label: 'Stazione di Lecce' },
-    { id: 'hotel', label: "Consegna in hotel (Valle d'Itria o Salento)" }
+    { id: 'genova', label: 'Aeroporto di Genova' },
+    { id: 'pisa', label: 'Aeroporto di Pisa' },
+    { id: 'laspezia', label: 'Stazione di La Spezia' },
+    { id: 'hotel', label: "Consegna in hotel (Portofino o Cinque Terre)" }
   ];
 
   var EXTRAS = [

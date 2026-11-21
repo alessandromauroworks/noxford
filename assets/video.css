@@ -22,16 +22,15 @@
 /* ---------- filtri a pillola ---------- */
 .vf-sez{padding-top:40px}
 @media(min-width:900px){.vf-sez{padding-top:60px}}
-.vf-filtri{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 28px;position:sticky;top:76px;z-index:20;padding:10px 0}
-.vf-filtri:before{content:"";position:absolute;inset:0 -16px;background:linear-gradient(var(--bg) 70%,transparent);z-index:-1;opacity:0;transition:opacity .3s}
-.top.sc~main .vf-filtri:before{opacity:1}
+/* la fila resta in alto mentre si scorre: fondo pieno, così le schede passano sotto senza vedersi tra i pulsanti */
+.vf-filtri{display:flex;flex-wrap:wrap;gap:10px;margin:0 -32px 28px;position:sticky;top:var(--vf-top,64px);z-index:20;padding:12px 32px;background:rgba(7,8,10,.95);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
 .vf-filtri button{display:inline-flex;align-items:center;gap:8px;font:600 14px/1 "Manrope",sans-serif;color:var(--mut);background:var(--card);border:1px solid var(--line2);padding:0 18px;border-radius:999px;cursor:pointer;min-height:46px;
   transition:background .3s,color .3s,border-color .3s,transform .25s}
 .vf-filtri button:hover{color:var(--tx);border-color:var(--ac);transform:translateY(-1px)}
 .vf-filtri button .n{font-weight:400;opacity:.75;font-variant-numeric:tabular-nums}
 .vf-filtri button[aria-pressed="true"]{background:linear-gradient(120deg,var(--ac2),var(--hi) 50%,var(--ac));color:var(--on-ac);border-color:transparent}
 .vf-filtri button[aria-pressed="true"] .n{opacity:.7}
-@media(max-width:899px){.vf-filtri{position:static;padding:0;gap:8px}.vf-filtri:before{display:none}.vf-filtri button{padding:0 14px;font-size:13.5px}}
+@media(max-width:899px){.vf-filtri{position:static;margin:0 0 28px;padding:0;gap:8px;background:none;-webkit-backdrop-filter:none;backdrop-filter:none;border:0}.vf-filtri button{padding:0 14px;font-size:13.5px}}
 
 /* ---------- pannelli per categoria ---------- */
 .vf-pannelli{display:grid;gap:22px}
@@ -103,7 +102,7 @@
 .vf-lista-box{min-width:0}
 .vf-lista-t{margin:0 0 14px;font:600 12px/1.3 "Manrope",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--ac)}
 .vf-lista{list-style:none;margin:0;padding:0;display:grid;gap:10px}
-@media(min-width:1000px){.vf-corpo:not(.affianca) .vf-lista{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:1000px){.vf-corpo:not(.affianca) .vf-lista{grid-template-columns:repeat(2,minmax(0,1fr))}.vf-corpo:not(.affianca) .vf-lista>li:last-child:nth-child(odd){grid-column:1/-1}}
 .vf-li{display:grid;grid-template-columns:42px minmax(0,1fr) auto;gap:2px 12px;align-items:start;padding:14px 14px 6px;border:1px solid var(--line);border-radius:16px;background:rgba(255,255,255,.02);transition:border-color .3s,background .3s}
 .vf-li:hover{border-color:var(--line2);background:rgba(var(--ac-rgb),.05)}
 .vf-li[hidden]{display:none}
@@ -140,6 +139,7 @@ html.vf-aperto{overflow:hidden}
 .vf-chiudi{position:fixed;top:max(14px,env(safe-area-inset-top));right:14px;z-index:2;width:56px;height:56px;border-radius:50%;display:grid;place-items:center;cursor:pointer;background:rgba(18,18,18,.78);border:1px solid rgba(255,255,255,.4);color:#fff}
 .vf-chiudi svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}
 .vf-chiudi:hover{background:rgba(40,40,40,.9)}
+
 .vf-fan-f{justify-content:flex-start;padding-top:18px}
 .vf-fan-f b{max-width:58%}
 .vf-fan-f svg{top:42%;width:36%;left:32%}
@@ -176,3 +176,90 @@ html.vf-aperto{overflow:hidden}
 .vf-pan{gap:18px}
 @media(max-width:859px){.vf-pan{padding:20px 16px}.vf-lato p{margin-bottom:10px}.vf-corpo{gap:22px}.vf-griglia.uno .vf-v{max-width:240px}}
 @media(max-width:419px){.vf-li-in{grid-template-columns:minmax(0,1fr) auto;padding:12px 14px}.vf-li-go{display:none}.vf-li-d{grid-column:2;grid-row:1}}
+
+/* ---------- tutti i video veri per area + scene create con l'IA ---------- */
+.vf-v[hidden]{display:none}
+.vf-corpo.con-video{grid-template-columns:minmax(0,1fr)}
+.vf-griglia.vere{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 12px;grid-auto-flow:row dense}
+.vf-griglia.vere .vf-media{max-width:none;margin:0}
+@media(min-width:860px){.vf-griglia.vere{grid-template-columns:repeat(3,minmax(0,1fr));gap:32px 18px}}
+.vf-altri{justify-self:start;margin-top:-6px}
+.vf-altri[hidden]{display:none}
+.vf-clip.oriz{grid-column:span 2}
+.vf-clip.oriz .vf-media{aspect-ratio:16/9}
+.vf-clip .vf-media video{object-fit:cover}
+.vf-clip .vf-play{opacity:.92}
+.vf-clip .vf-media.gira .vf-play{opacity:0}
+@media(max-width:519px){
+  .vf-griglia.vere .vf-v h4{font-size:15px}
+  .vf-griglia.vere .vf-v p{font-size:13.5px;line-height:1.5}
+  .vf-griglia.vere .vf-tag{font-size:10px;letter-spacing:.1em;margin-top:12px}
+  .vf-griglia.vere .vf-meta{font-size:12px !important}
+  .vf-griglia.vere .vf-v .vf-ia{font-size:9px;padding:5px 6px;letter-spacing:.03em}
+}
+@media(prefers-reduced-motion:reduce){.vf-clip .vf-play{transition:none}}
+@media(min-width:900px){.vf-filtri{gap:5px}.vf-filtri button{padding:0 9px;gap:4px;font-size:12.5px}}
+
+/* ---------- esempi del formato (Enzoblack) ---------- */
+.vf-es-b{left:10px;background:rgba(7,8,10,.78);color:#F3EBDA;border:1px solid rgba(255,255,255,.28);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.vf-cred{font-size:13px !important;line-height:1.45 !important;color:var(--mut) !important;border-left:2px solid var(--line2);padding-left:10px;margin:2px 0 10px !important}
+@media(max-width:520px){.vf-es-b{left:8px}}
+@media(max-width:519px){.vf-griglia.vere .vf-v .vf-es-b{font-size:9px;padding:5px 6px;letter-spacing:.03em}.vf-griglia.vere .vf-cred{font-size:12px !important}}
+@media(min-width:1100px){.vf-filtri{gap:4px}.vf-filtri button{padding:0 7px;font-size:12px}}
+.vf-griglia.vere.uno{grid-template-columns:minmax(0,1fr)}
+
+/* ---------- apertura: trittico di video veri ---------- */
+.vf-fan-v{padding:0;margin:0;font:inherit;color:inherit;cursor:pointer;text-align:left}
+.vf-fan-v img{display:block;width:100%;height:100%;object-fit:cover}
+.vf-fan-play{position:absolute;left:50%;top:50%;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(120deg,var(--ac2),var(--hi) 50%,var(--ac));color:var(--on-ac);box-shadow:0 8px 24px rgba(0,0,0,.45),0 0 0 6px rgba(var(--ac-rgb),.18);transition:transform .3s}
+.vf-fan-play svg{width:20px;height:20px;fill:currentColor;margin-left:2px}
+.vf-fan-v:hover .vf-fan-play,.vf-fan-v:focus-visible .vf-fan-play{transform:scale(1.08)}
+.vf-fan-b{position:absolute;left:8px;right:8px;bottom:8px;font:600 9px/1.25 "Manrope",sans-serif;letter-spacing:.04em;color:#F3EBDA;background:rgba(7,8,10,.72);border:1px solid rgba(255,255,255,.2);border-radius:10px;padding:5px 7px;text-align:center;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+@media(min-width:900px){.vf-fan-play{width:54px;height:54px;margin:-27px 0 0 -27px}.vf-fan-b{font-size:10px}}
+
+/* ---------- area con un solo esempio: video a sinistra, testo accanto ---------- */
+.vf-griglia.vere.singolo{grid-template-columns:minmax(0,1fr)}
+.vf-v.vf-orizz .vf-media{max-width:260px;width:100%;margin:0 auto}
+@media(min-width:700px){
+  .vf-v.vf-orizz{display:grid;grid-template-columns:230px minmax(0,1fr);column-gap:28px;align-content:start}
+  .vf-v.vf-orizz .vf-media{grid-column:1;grid-row:1/span 6;max-width:none;margin:0}
+  .vf-v.vf-orizz>:not(.vf-media){grid-column:2}
+  .vf-v.vf-orizz .vf-tag{margin-top:6px}
+  .vf-v.vf-orizz .vf-meta{margin-top:4px !important}
+  .vf-v.vf-orizz h4{font-size:19px}
+}
+/* la nota sulle due schede laterali sta sul lato esterno, dove la scheda centrale non la copre */
+.vf-fan-b{right:auto;max-width:58%;text-align:left;padding:5px 8px}
+.vf-fan-b b{display:block;font-weight:600}
+.vf-fan-v:nth-child(3) .vf-fan-b{left:auto;right:8px;text-align:right}
+
+/* ---------- revisione 21/11: play nell'angolo (non copre i volti), copertine calde, trittico a 360, fila scorrevole sul telefono ---------- */
+.vf-play{left:12px;top:auto;bottom:12px;width:44px;height:44px;margin:0;background:var(--ac);box-shadow:0 6px 16px rgba(0,0,0,.4)}
+.vf-play svg{width:20px;height:20px;margin-left:2px}
+.vf-fan-play{left:12px;top:auto;bottom:12px;width:44px;height:44px;margin:0;background:var(--ac);box-shadow:0 6px 16px rgba(0,0,0,.4)}
+.vf-fan-play svg{width:18px;height:18px}
+.vf-fan-v:nth-child(1) .vf-fan-b,.vf-fan-v:nth-child(3) .vf-fan-b{bottom:64px}
+/* la carta destra e' coperta a sinistra dalla centrale: il suo play sta a destra */
+.vf-fan-v:nth-child(3) .vf-fan-play{left:auto;right:12px}
+@media(min-width:900px){.vf-fan-play{width:48px;height:48px;margin:0}.vf-fan-v:nth-child(1) .vf-fan-b,.vf-fan-v:nth-child(3) .vf-fan-b{bottom:68px}}
+@media(max-width:520px){.vf-play{width:42px;height:42px;margin:0;left:10px;bottom:10px}}
+.vf-media,.vf-fan-i{background:#1b1712}
+.vf-media img{background:transparent}
+@media(max-width:380px){
+  .vf-fan{height:270px}
+  .vf-fan-i{width:132px}
+  .vf-fan-i:nth-child(1){--x:-54%}
+  .vf-fan-i:nth-child(3){--x:54%}
+  .vf-fan-play{width:40px;height:40px;left:10px;bottom:10px}
+  .vf-fan-v:nth-child(3) .vf-fan-play{left:auto;right:10px}
+  .vf-fan-v:nth-child(1) .vf-fan-b,.vf-fan-v:nth-child(3) .vf-fan-b{bottom:58px}
+}
+@media(max-width:519px){
+  .vf-griglia.vere:not(.uno):not(.singolo){display:flex;gap:14px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-padding:0 16px;margin:0 -16px;padding:2px 16px 10px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .vf-griglia.vere:not(.uno):not(.singolo)::-webkit-scrollbar{display:none}
+  .vf-griglia.vere:not(.uno):not(.singolo)>.vf-v{flex:0 0 72%;scroll-snap-align:start}
+  .vf-griglia.vere:not(.uno):not(.singolo)>.vf-v[hidden]{display:none}
+  .vf-griglia.vere:not(.uno):not(.singolo)>.vf-clip.oriz{flex-basis:88%}
+  .vf-griglia.vere .vf-v h4{font-size:16px}
+  .vf-griglia.vere .vf-v p{font-size:14px}
+}

@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="it" data-nx-tema="chiaro" data-nx-vetro="si" data-stile="a">
+<html lang="it" data-nx-tema="chiaro" data-nx-vetro="si" data-stile="b">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Forno Vesuvio · Pizza a legna (app dimostrativa)</title>
-  <meta name="description" content="App dimostrativa di una pizzeria inventata: menu con allergeni, componi la tua pizza ingrediente per ingrediente, ordine con ritiro o consegna e stato in tempo reale, con il pannello del titolare. Tre stili, tema chiaro o scuro. Realizzata da Noxford Agency.">
+  <meta name="description" content="App dimostrativa di una pizzeria inventata: componi la pizza in 3D con foto vere, metà e metà, ordine con ritiro o consegna e fattorino sulla mappa, prenotazione del tavolo, tessera fedeltà e codici sconto, in italiano e in inglese, installabile. Con il pannello del titolare. Realizzata da Noxford Agency.">
   <meta name="robots" content="noindex, nofollow">
   <meta name="theme-color" content="#F2F2F7">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%23B8321F'/%3E%3Cpath d='M7 22 L16 9 L25 22 Z' fill='%23F7E9D2'/%3E%3C/svg%3E">
@@ -18,38 +18,31 @@
       t = t === "scuro" || t === "chiaro" ? t : s || (matchMedia("(prefers-color-scheme: dark)").matches ? "scuro" : "chiaro");
       r.setAttribute("data-nx-tema", t);
       r.setAttribute("data-nx-vetro", (v || sv) === "no" ? "no" : "si");
-      r.setAttribute("data-stile", /^[abc]$/.test(q.get("stile") || "") ? q.get("stile") : "a");
+      r.setAttribute("data-stile", /^[abc]$/.test(q.get("stile") || "") ? q.get("stile") : "b");
     })();
   </script>
   <link rel="stylesheet" href="../../assets/kit/noxford-kit.css">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=20261122f">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="img/icone/icona-180.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Forno Vesuvio">
   <script src="../../assets/kit/noxford-kit.js" defer></script>
-  <script src="data.js" defer></script>
-  <script src="pizza.js" defer></script>
-  <script src="app.js" defer></script>
+  <script src="lingua.js?v=20261122f" defer></script>
+  <script src="lingua-en.js?v=20261122f" defer></script>
+  <script src="data.js?v=20261122f" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
+  <script src="pizza.js?v=20261122f" defer></script>
+  <script src="pizza3d.js?v=20261122f" defer></script>
+  <script src="app.js?v=20261122f" defer></script>
 </head>
 <body class="nx">
   <a class="a-salta" href="#a-vista">Vai al contenuto</a>
   <p class="a-striscia">App dimostrativa di un'attività inventata · Nomi, prezzi e piatti sono di esempio · Foto generate con l'IA</p>
 
   <div class="a-quadro">
-    <aside class="a-lato" aria-label="Informazioni sulla demo">
-      <div class="a-lato-marchio">
-        <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="#B8321F"/><path d="M8 28h24L23.5 15.5c-.9-1.3-2.1-1.3-3 0l-1.6 2.3-1.2-1.4c-.8-1-1.8-1-2.6.1Z" fill="#F7E9D2"/><path d="M18 11c1-2 3-2 4-4" stroke="#F7E9D2" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg>
-        <span><b>Forno Vesuvio</b><small>Pizza napoletana a legna</small></span>
-      </div>
-      <p>Una pizzeria con ritiro e consegna. Il cliente compone la pizza e la vede prendere forma, ordina per un orario e segue lo stato; il titolare riceve l'ordine nel suo pannello e lo fa avanzare.</p>
-      <ul class="nx-lista a-lato-vie">
-        <li><a class="nx-cella" href="#/home"><span class="nx-c-tx"><b>Home</b></span><i class="nx-chev"></i></a></li>
-        <li><a class="nx-cella" href="#/menu"><span class="nx-c-tx"><b>Menu e allergeni</b></span><i class="nx-chev"></i></a></li>
-        <li><a class="nx-cella" href="#/componi"><span class="nx-c-tx"><b>Componi la tua pizza</b></span><i class="nx-chev"></i></a></li>
-        <li><a class="nx-cella" href="#/carrello"><span class="nx-c-tx"><b>Carrello e ordine</b></span><i class="nx-chev"></i></a></li>
-        <li><a class="nx-cella" href="#/ordine"><span class="nx-c-tx"><b>Stato dell'ordine</b></span><i class="nx-chev"></i></a></li>
-        <li><a class="nx-cella" href="admin.html"><span class="nx-c-tx"><b>Pannello del titolare</b></span><i class="nx-chev"></i></a></li>
-      </ul>
-      <button class="nx-btn pieno" type="button" data-a="opzioni">Stile, tema e vetro</button>
-      <p class="a-lato-nota">Attività inventata. Gli ordini restano solo in questo browser.</p>
-    </aside>
+    <aside class="a-lato" aria-label="Informazioni sulla demo"></aside>
 
     <div class="a-col">
       <main id="a-vista" tabindex="-1"></main>
@@ -61,7 +54,7 @@
     <a href="#/menu" data-t="menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6h14M5 12h14M5 18h9"/></svg><span>Menu</span></a>
     <a href="#/componi" data-t="componi"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="9" cy="10" r="1.3"/><circle cx="14.5" cy="9" r="1.3"/><circle cx="13" cy="14.5" r="1.3"/><circle cx="8.8" cy="15" r=".9"/></svg><span>Componi</span></a>
     <a href="#/carrello" data-t="carrello"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1.4 11.2a1.5 1.5 0 0 1-1.5 1.3H7.9a1.5 1.5 0 0 1-1.5-1.3z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg><span>Carrello</span><b class="a-badge" id="a-badge" hidden>0</b></a>
-    <a href="#/ordine" data-t="ordine"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16"/><path d="M6 20V11a6 6 0 0 1 12 0v9"/><path d="M10 20v-4h4v4"/></svg><span>Ordine</span><i class="a-punto" id="a-punto" hidden></i></a>
+    <a href="#/tu" data-t="tu"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="3.8"/><path d="M4.5 20c1.2-3.8 4.2-5.6 7.5-5.6s6.3 1.8 7.5 5.6"/></svg><span>Tu</span><i class="a-punto" id="a-punto" hidden></i></a>
   </nav>
 </body>
 </html>

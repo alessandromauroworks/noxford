@@ -7,6 +7,7 @@
   "use strict";
   var d = document, root = d.documentElement, W = window;
   var mq = W.matchMedia ? W.matchMedia("(prefers-reduced-motion: reduce)") : { matches: false };
+  var EN = d.documentElement.lang === "en"; /* pagine in /en/: scritte in inglese */
   var prova = /[?&]movimento=1/.test(location.search); /* solo per il collaudo */
   function spento() { return root.classList.contains("no-anim"); }
   function piano() { return spento() || (mq.matches && !prova); }
@@ -68,7 +69,7 @@
       var ul = d.getElementById(bt.getAttribute("aria-controls"));
       var aperta = bt.getAttribute("aria-expanded") !== "true";
       bt.setAttribute("aria-expanded", aperta ? "true" : "false");
-      bt.textContent = aperta ? "Mostra meno" : testo;
+      bt.textContent = aperta ? (EN ? "Show less" : "Mostra meno") : testo;
       if (ul) ul.classList.toggle("corta", !aperta);
     });
   });
@@ -86,13 +87,13 @@
     var bt = d.createElement("button");
     bt.type = "button";
     bt.className = "spn-pausa";
-    bt.setAttribute("aria-label", "Metti in pausa il video");
+    bt.setAttribute("aria-label", EN ? "Pause the video" : "Metti in pausa il video");
     bt.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-pa" d="M8 5v14M16 5v14"/><path class="i-pl" d="M8 5l11 7-11 7z"/></svg>';
     v.parentNode.appendChild(bt);
     bt.addEventListener("click", function () {
       fermo = !fermo;
       bt.classList.toggle("off", fermo);
-      bt.setAttribute("aria-label", fermo ? "Fai ripartire il video" : "Metti in pausa il video");
+      bt.setAttribute("aria-label", fermo ? (EN ? "Play the video" : "Fai ripartire il video") : (EN ? "Pause the video" : "Metti in pausa il video"));
       aggiorna();
     });
     function aggiorna() {

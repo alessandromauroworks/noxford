@@ -2,6 +2,7 @@
 (function () {
   "use strict";
   var doc = document, root = doc.documentElement;
+  var EN = root.lang === "en"; /* pagine in /en/: scritte in inglese */
   var ridotto = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   /* menu in alto */
@@ -25,7 +26,7 @@
     if (!mob) return;
     mob.classList.remove("open");
     bg.setAttribute("aria-expanded", "false");
-    bg.setAttribute("aria-label", "Apri il menu");
+    bg.setAttribute("aria-label", EN ? "Open the menu" : "Apri il menu");
     mob.setAttribute("aria-hidden", "true");
     mob.querySelectorAll("a").forEach(function (a) { a.setAttribute("tabindex", "-1"); });
     doc.body.style.overflow = "";
@@ -33,7 +34,7 @@
   function apri() {
     mob.classList.add("open");
     bg.setAttribute("aria-expanded", "true");
-    bg.setAttribute("aria-label", "Chiudi il menu");
+    bg.setAttribute("aria-label", EN ? "Close the menu" : "Chiudi il menu");
     mob.setAttribute("aria-hidden", "false");
     mob.querySelectorAll("a").forEach(function (a) { a.removeAttribute("tabindex"); });
     doc.body.style.overflow = "hidden";

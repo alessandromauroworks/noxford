@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Forno Vesuvio · Pizzeria napoletana a legna (sito dimostrativo)</title>
+<meta name="description" content="Sito dimostrativo di una pizzeria napoletana inventata: la margherita che nasce allo scorrimento, il forno a legna, il menu con i prezzi, orari e zone di consegna, ordini e tavoli dall'app. Realizzato da Noxford Agency.">
+<meta name="theme-color" content="#F4EBDD">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%23B8321F'/%3E%3Cpath d='M7 22 L16 9 L25 22 Z' fill='%23F7E9D2'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/cormorant-garamond-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/manrope-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script>
+  /* prima del primo disegno: lingua e animazioni */
+  (function () {
+    var r = document.documentElement, q = new URLSearchParams(location.search).get("lang"), s = null, a = null;
+    try { s = localStorage.getItem("fv_lang"); a = localStorage.getItem("fvs_anim"); } catch (e) {}
+    var l = q === "en" || q === "it" ? q : s === "en" ? "en" : "it";
+    r.lang = l;
+    try { localStorage.setItem("fv_lang", l); } catch (e) {}
+    if (a === "0" || (a !== "1" && matchMedia("(prefers-reduced-motion: reduce)").matches)) r.classList.add("fermo");
+  })();
+</script>
+<link rel="stylesheet" href="style.css?v=5">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" defer></script>
+<script src="testi-en.js?v=3" defer></script>
+<script src="seq/seq.js?v=1" defer></script>
+<script src="app.js?v=5" defer></script>
+</head>
+<body>
+<a class="salta" href="#menu" data-t="salta">Vai al menu</a>
+<p class="striscia" data-t="striscia">Sito dimostrativo di un'attività inventata · Nomi, prezzi e piatti sono di esempio · Video e foto generati con l'IA</p>
+
+<header class="testata">
+  <div class="testata-in">
+    <a class="marchio" href="#storia" aria-label="Forno Vesuvio, torna all'inizio" data-t-aria="marchio"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="#B8321F"/><path d="M8 28h24L23.5 15.5c-.9-1.3-2.1-1.3-3 0l-1.6 2.3-1.2-1.4c-.8-1-1.8-1-2.6.1Z" fill="#F7E9D2"/></svg><b>Forno Vesuvio</b></a>
+    <nav class="nav" aria-label="Sezioni" data-t-aria="nav">
+      <a href="#ingredienti" data-p="ingredienti" data-t="n1">La pizza</a>
+      <a href="#forno" data-p="forno" data-t="n2">Il forno</a>
+      <a href="#menu" data-t="n3">Menu</a>
+      <a href="#locale" data-t="n4">Il locale</a>
+      <a href="#dove" data-t="n5">Orari e consegna</a>
+    </nav>
+    <div class="lingua" role="group" aria-label="Lingua / Language"><a href="?lang=it" hreflang="it" data-l="it">IT</a><a href="?lang=en" hreflang="en" data-l="en">EN</a></div>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu-tel" aria-label="Apri il menu delle sezioni" data-t-aria="menu-apri"><span></span><span></span><span></span></button>
+    <a class="btn p" href="../forno-vesuvio/#/prenota" data-app="#/prenota" data-t="prenota">Prenota un tavolo</a>
+  </div>
+</header>
+<nav class="menu-tel" id="menu-tel" aria-label="Sezioni" data-t-aria="nav" hidden>
+  <a href="#ingredienti" data-p="ingredienti" data-t="n1">La pizza</a>
+  <a href="#forno" data-p="forno" data-t="n2">Il forno</a>
+  <a href="#menu" data-t="n3">Menu</a>
+  <a href="#locale" data-t="n4">Il locale</a>
+  <a href="#dove" data-t="n5">Orari e consegna</a>
+</nav>
+
+<main id="main">
+<!-- ============ LA STORIA: dalla pallina al forno ============ -->
+<section class="storia" id="storia" aria-label="Come nasce la nostra margherita" data-t-aria="storia">
+  <div class="palco">
+
+    <div class="scena s-crema" id="inizio">
+      <div class="hero-tx">
+        <p class="kick" data-t="h-kick">Pizzeria napoletana · forno a legna</p>
+        <h1 data-t="h1">Tutto comincia da una <em>pallina</em> di impasto.</h1>
+        <p class="lead" data-t="h-lead">Un giorno intero di riposo, cinque ingredienti e novanta secondi di forno a legna. Scorri e guardala nascere.</p>
+        <div class="cta">
+          <a class="btn p" href="../forno-vesuvio/" data-app="" data-t="ordina-app">Ordina dall'app</a>
+          <a class="btn" href="../forno-vesuvio/#/prenota" data-app="#/prenota" data-t="prenota">Prenota un tavolo</a>
+        </div>
+        <a class="scorri" href="#ingredienti" data-p="ingredienti"><i aria-hidden="true"></i><span data-t="scorri">Scorri</span></a>
+      </div>
+      <img class="statico pallina-statica" src="img/pallina-520.webp" width="520" height="520" alt="Una pallina di impasto crudo, liscia e infarinata" data-t-alt="alt-pallina" loading="lazy">
+    </div>
+
+    <div class="scena s-rosso" id="ingredienti">
+      <ul class="statico chiavi" aria-label="La pizza passo passo" data-t-aria="chiavi">
+        <li><img src="seq/k1.webp" width="600" height="600" alt="La pallina di impasto" data-t-alt="k1" loading="lazy"></li>
+        <li><img src="seq/k2.webp" width="600" height="600" alt="L'impasto allargato in un disco" data-t-alt="k2" loading="lazy"></li>
+        <li><img src="seq/k3.webp" width="600" height="600" alt="Il pomodoro steso a spirale sul disco" data-t-alt="k3" loading="lazy"></li>
+        <li><img src="seq/k4.webp" width="600" height="600" alt="La margherita pronta per il forno con fior di latte, basilico e olio" data-t-alt="k4" loading="lazy"></li>
+      </ul>
+    </div>
+
+    <div class="tx-rosso">
+      <p class="kick" data-t="r-kick">Dalla pallina alla pizza</p>
+      <h2 data-t="r-h2">Cinque ingredienti, uno alla volta.</h2>
+    </div>
+
+    <ol class="etichette" aria-label="Gli ingredienti della margherita" data-t-aria="etichette">
+      <li class="et sx" data-i="0"><b><span class="n">1</span> <i data-t="e1t">Impasto</i></b><span data-t="e1">Farina, acqua, sale e poco lievito. Riposa 24 ore, poi lo allarghiamo a mano, senza mattarello.</span></li>
+      <li class="et dx" data-i="1"><b><span class="n">2</span> <i data-t="e2t">Pomodoro San Marzano</i></b><span data-t="e2">Schiacciato a mano con un pizzico di sale, steso a spirale col dorso del mestolo.</span></li>
+      <li class="et sx" data-i="2"><b><span class="n">3</span> <i data-t="e3t">Fior di latte</i></b><span data-t="e3">A pezzi grossi, così in forno fonde senza bagnare l'impasto.</span></li>
+      <li class="et dx" data-i="3"><b><span class="n">4</span> <i data-t="e4t">Basilico</i></b><span data-t="e4">Foglie intere e fresche, messe prima di infornare.</span></li>
+      <li class="et sx" data-i="4"><b><span class="n">5</span> <i data-t="e5t">Olio extravergine</i></b><span data-t="e5">Un filo a crudo: l'ultimo gesto prima della pala.</span></li>
+    </ol>
+
+    <div class="scena s-forno" id="forno">
+      <div class="forno-foto"><img src="img/forno-bocca.webp" srcset="img/forno-bocca-900.webp 900w, img/forno-bocca.webp 1600w" sizes="100vw" width="1600" height="893" alt="La bocca del forno a legna con il fuoco acceso" data-t-alt="alt-forno" loading="lazy" decoding="async"></div>
+      <div class="forno-tx">
+        <p class="kick" data-t="f-kick">Il forno a legna</p>
+        <h2 data-t="f-h2">Novanta secondi, non uno di più.</h2>
+        <p data-t="f-p">Il nostro forno a cupola lavora intorno ai 450 gradi. La margherita cuoce in 60-90 secondi: la giriamo una volta con la pala, il cornicione si gonfia e si macchia.</p>
+        <div class="forno-dati">
+          <div><b>450°</b><small data-t="d1">gradi, circa</small></div>
+          <div><b>60-90</b><small data-t="d2">secondi</small></div>
+          <div><b>1</b><small data-t="d3">giro di pala</small></div>
+        </div>
+      </div>
+      <img class="statico cotta-statica" src="img/pizza-cotta.webp" srcset="img/pizza-cotta-640.webp 640w, img/pizza-cotta.webp 1000w" sizes="(max-width: 860px) 78vw, 420px" width="1000" height="1000" alt="La margherita appena sfornata, con il cornicione maculato" data-t-alt="alt-cotta" loading="lazy">
+      <div class="pronta-tx">
+        <p class="kick" data-t="p-kick">Pronta</p>
+        <h2 data-t="p-h2">Si mangia adesso.</h2>
+        <p data-t="p-p">Al tavolo, al banco o a casa tua. Ordini dall'app, scegli l'orario e la segui fino alla porta.</p>
+        <div class="cta">
+          <a class="btn chiaro" href="../forno-vesuvio/" data-app="" data-t="ordina-app">Ordina dall'app</a>
+          <a class="btn bordo-chiaro" href="../forno-vesuvio/#/componi" data-app="#/componi" data-t="componi">Componi la tua pizza</a>
+        </div>
+      </div>
+    </div>
+
+    <canvas class="seq" aria-hidden="true"></canvas>
+    <div class="ogg-disco" aria-hidden="true"></div>
+    <div class="ogg-pallina" aria-hidden="true"><i class="pal-ombra"></i><div class="pal-moto"><div class="pal-tilt"><img src="img/pallina-900.webp" srcset="img/pallina-520.webp 520w, img/pallina-900.webp 900w" sizes="(max-width: 860px) 60vw, 34vw" width="900" height="900" alt="" fetchpriority="high"><i class="pal-luce"></i></div></div></div>
+    <img class="ogg-cotta" src="img/pizza-cotta.webp" srcset="img/pizza-cotta-640.webp 640w, img/pizza-cotta.webp 1000w" sizes="(max-width: 860px) 70vw, 36vw" width="1000" height="1000" alt="" aria-hidden="true" loading="lazy" decoding="async">
+    <div class="forno-sopra" aria-hidden="true"><img src="img/forno-bocca.webp" srcset="img/forno-bocca-900.webp 900w, img/forno-bocca.webp 1600w" sizes="100vw" width="1600" height="893" alt="" loading="lazy" decoding="async"></div>
+  </div>
+</section>
+
+<!-- ============ MENU ============ -->
+<section class="sez menu" id="menu" aria-labelledby="t-menu">
+  <div class="dentro">
+    <div class="sez-t">
+      <div><h2 id="t-menu" data-t="m-h2">Le pizze del forno</h2></div>
+      <p data-t="m-p">Stessi prezzi in sala, al banco e a domicilio. Il menu completo, con fritti, bevande e allergeni, è nell'app.</p>
+      <div class="frecce"><button class="freccia" type="button" data-dir="-1" aria-label="Pizze precedenti" data-t-aria="prec"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button class="freccia" type="button" data-dir="1" aria-label="Pizze successive" data-t-aria="succ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
+    </div>
+    <div class="schede-w"><ul class="schede" id="schede" role="list" aria-label="Pizze" data-t-aria="pizze"></ul></div>
+    <p class="menu-nota"><span data-t="m-nota">Senza glutine: margherita, diavola e bufalina con impasto preparato a parte.</span> <a href="../forno-vesuvio/#/menu" data-app="#/menu" data-t="m-link">Menu completo e allergeni</a></p>
+  </div>
+</section>
+
+<!-- ============ COMPONI ============ -->
+<section class="sez componi" id="componi" aria-labelledby="t-componi">
+  <div class="dentro">
+    <div class="rv">
+      <p class="kick" data-t="c-kick">Nell'app</p>
+      <h2 id="t-componi" data-t="c-h2">Componi la tua pizza.</h2>
+      <p data-t="c-p">Impasto, base, formaggio e ingredienti, anche metà e metà. La vedi prendere forma mentre scegli, con il prezzo sempre in vista.</p>
+      <ol class="passi">
+        <li><div><b data-t="c1t">Scegli o componi</b><span data-t="c1">Dal menu o ingrediente per ingrediente.</span></div></li>
+        <li><div><b data-t="c2t">Ritiro, consegna o tavolo</b><span data-t="c2">Scegli l'orario e ti diciamo subito quando è pronta.</span></div></li>
+        <li><div><b data-t="c3t">La segui fino alla porta</b><span data-t="c3">Vedi quando entra in forno e dove si trova il fattorino.</span></div></li>
+      </ol>
+      <div class="cta">
+        <a class="btn chiaro" href="../forno-vesuvio/#/componi" data-app="#/componi" data-t="componi">Componi la tua pizza</a>
+        <a class="btn bordo-chiaro" href="../forno-vesuvio/#/prenota" data-app="#/prenota" data-t="prenota">Prenota un tavolo</a>
+      </div>
+    </div>
+    <div class="componi-img rv"><img src="img/pizza-cruda.webp" width="1000" height="1000" alt="Una margherita cruda con pomodoro, fior di latte e basilico, pronta per il forno" data-t-alt="alt-cruda" loading="lazy" decoding="async"></div>
+  </div>
+</section>
+
+<!-- ============ IL LOCALE ============ -->
+<section class="sez locale" id="locale" aria-labelledby="t-locale">
+  <div class="dentro">
+    <div>
+      <figure class="foto-g rv" style="margin:0"><img src="img/sala.webp" width="1200" height="896" alt="La sala con tavoli in legno, maioliche alle pareti e il forno a legna in fondo" data-t-alt="alt-sala" loading="lazy" decoding="async"></figure>
+      <div class="locale-2 rv">
+        <figure style="margin:0"><img src="img/forno.webp" width="896" height="1200" alt="Una margherita sulla pala davanti al fuoco del forno" data-t-alt="alt-pala" loading="lazy" decoding="async"><figcaption data-t="cap-pala">La pala e la fiamma: il nostro forno è a vista.</figcaption></figure>
+        <figure style="margin:0"><img src="img/ingredienti.webp" width="1200" height="670" alt="Impasto, pomodoro, mozzarella, basilico e olio sul banco di lavoro" data-t-alt="alt-ingr" loading="lazy" decoding="async" style="aspect-ratio:1200/670"><figcaption data-t="cap-ingr">Il banco della mattina, prima del servizio.</figcaption></figure>
+      </div>
+    </div>
+    <div class="locale-tx rv">
+      <h2 id="t-locale" data-t="l-h2">Una sala, un forno a vista.</h2>
+      <p data-t="l-p1">Siamo in Vico del Forno Vecchio, nel centro storico. Tavoli in legno, maioliche alle pareti e il forno in fondo alla sala: dal tuo posto vedi la pizza entrare e uscire.</p>
+      <p data-t="l-p2">La giornata del forno, dal martedì alla domenica:</p>
+      <ol class="giornata" style="margin-top:16px">
+        <li><time>09:30</time><span data-t="g1">Si impasta per il giorno dopo: l'impasto riposa 24 ore.</span></li>
+        <li><time>11:00</time><span data-t="g2">Si accende il forno: ci vuole circa un'ora per arrivare in temperatura.</span></li>
+        <li><time>12:00</time><span data-t="g3">Primo servizio, fino alle 15:00. Ritiro, consegna e tavoli.</span></li>
+        <li><time>19:00</time><span data-t="g4">Secondo servizio, fino alle 23:30. Il lunedì il forno riposa.</span></li>
+      </ol>
+      <figure class="persona" id="persona">
+        <img src="img/pizzaiolo-1200.webp" srcset="img/pizzaiolo-720.webp 720w, img/pizzaiolo-1200.webp 1200w" sizes="(max-width: 860px) 92vw, 40vw" width="1200" height="896" alt="Il pizzaiolo con il grembiule infarinato inforna una margherita con la pala nel forno a legna acceso" data-t-alt="alt-pizzaiolo" loading="lazy" decoding="async">
+        <figcaption><b data-t="pe-t">Chi impasta e inforna</b><p data-t="pe-p">Il nostro pizzaiolo prepara l'impasto la mattina per il giorno dopo. La sera sta al forno e gira ogni pizza con la pala.</p></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ORARI, ZONE, CONTATTI ============ -->
+<section class="sez dove" id="dove" aria-labelledby="t-dove">
+  <div class="dentro">
+    <div class="sez-t">
+      <div><p class="kick" data-t="o-kick">Orari e consegna</p><h2 id="t-dove" data-t="o-h2">Dove siamo, quando ci trovi.</h2></div>
+      <p data-t="o-p">Vico del Forno Vecchio 12, Napoli. Indirizzo di esempio: l'attività non esiste.</p>
+    </div>
+    <div class="dove-g">
+      <div>
+        <div class="blocco">
+          <h3 data-t="o-orari">Orari</h3>
+          <p class="aperto" id="aperto"><i></i><span></span></p>
+          <ul class="righe">
+            <li><b data-t="lun">Lunedì</b><span class="num" data-t="chiuso">Chiuso</span></li>
+            <li><b data-t="mar-dom">Da martedì a domenica</b><span class="num">12:00 – 15:00<br>19:00 – 23:30</span></li>
+          </ul>
+        </div>
+        <div class="blocco">
+          <h3 data-t="o-zone">Zone di consegna</h3>
+          <ul class="righe" id="zone-lista"></ul>
+          <p class="nota" data-t="o-min">Ordine minimo per la consegna 12,00 €. Il ritiro al banco non ha minimo.</p>
+        </div>
+        <div class="blocco">
+          <h3 data-t="o-cont">Ordini e tavoli</h3>
+          <div class="contatti">
+            <a class="btn chiaro" href="../forno-vesuvio/#/prenota" data-app="#/prenota"><span data-t="prenota">Prenota un tavolo</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+            <a class="btn bordo-chiaro" href="../forno-vesuvio/" data-app=""><span data-t="ordina-rc">Ordina per ritiro o consegna</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+            <a class="btn bordo-chiaro" href="../forno-vesuvio/#/componi" data-app="#/componi"><span data-t="componi">Componi la tua pizza</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          </div>
+          <p class="nota" data-t="o-tel">Prenotazioni e ordini arrivano subito al pannello del titolare. Nel sito vero qui ci sono anche telefono e WhatsApp del locale.</p>
+        </div>
+      </div>
+      <div>
+        <figure class="mappa" style="margin:0" aria-labelledby="mappa-cap">
+          <svg viewBox="0 0 640 470" role="img" aria-labelledby="mappa-cap">
+            <rect width="640" height="470" fill="#2B2622"/>
+            <path d="M0 360 C90 340 150 372 230 352 C300 334 330 370 400 392 C470 414 540 386 640 402 L640 470 L0 470 Z" fill="#23394A"/>
+            <path d="M0 384 C110 368 170 394 250 378 M300 410 C380 424 470 432 640 424" stroke="#355468" stroke-width="1.5" fill="none" stroke-dasharray="4 7"/>
+            <text x="250" y="446" fill="#8FB0C4" font-size="15" font-style="italic" font-family="Cormorant, Georgia, serif" data-t="golfo">Golfo di Napoli</text>
+            <g fill="none" stroke="#4A423B" stroke-width="2"><path d="M40 120 C160 150 250 140 360 170 C440 192 520 180 620 210"/><path d="M120 40 C150 140 190 230 230 340"/><path d="M300 30 C320 120 340 220 380 340"/><path d="M470 60 C470 160 480 250 520 330"/></g>
+            <g class="zona" data-z="vomero"><path d="M70 70 C140 40 230 52 270 90 C300 130 270 190 210 205 C150 218 90 200 66 160 C50 128 50 92 70 70 Z" fill="#E8C48A" fill-opacity=".22" stroke="#E8C48A" stroke-width="2"/><text x="96" y="132" fill="#F7EDE0" font-size="17" font-family="Manrope, sans-serif" font-weight="600" data-t="z3">Vomero e Arenella</text><text x="96" y="154" fill="#E8C48A" font-size="14" font-family="Manrope, sans-serif">3,00 €</text></g>
+            <g class="zona" data-z="chiaia"><path d="M60 236 C130 220 220 226 270 256 C300 280 290 330 240 344 C180 356 110 352 70 330 C40 310 36 254 60 236 Z" fill="#D98A6C" fill-opacity=".24" stroke="#D98A6C" stroke-width="2"/><text x="86" y="286" fill="#F7EDE0" font-size="17" font-family="Manrope, sans-serif" font-weight="600" data-t="z2">Chiaia e lungomare</text><text x="86" y="308" fill="#F2B49C" font-size="14" font-family="Manrope, sans-serif">2,50 €</text></g>
+            <g class="zona" data-z="centro"><path d="M320 120 C400 96 500 110 560 150 C600 190 590 270 530 300 C460 330 370 322 330 290 C292 256 280 150 320 120 Z" fill="#B8321F" fill-opacity=".34" stroke="#E0533C" stroke-width="2"/><text x="350" y="170" fill="#F7EDE0" font-size="17" font-family="Manrope, sans-serif" font-weight="600" data-t="z1">Centro storico</text><text x="350" y="192" fill="#F2A08F" font-size="14" font-family="Manrope, sans-serif">2,00 €</text></g>
+            <g transform="translate(452 236)"><circle r="22" fill="#B8321F" fill-opacity=".25"/><path d="M0 -26 C-12 -26 -19 -17 -19 -8 C-19 5 0 20 0 20 C0 20 19 5 19 -8 C19 -17 12 -26 0 -26 Z" fill="#B8321F" stroke="#F7EDE0" stroke-width="2"/><circle cy="-9" r="6" fill="#F7EDE0"/><text x="26" y="2" fill="#F7EDE0" font-size="15" font-family="Cormorant, Georgia, serif" font-weight="600">Forno Vesuvio</text></g>
+            <g transform="translate(580 92)" opacity=".75"><path d="M-46 30 L-14 -18 Q0 -30 14 -18 L46 30 Z" fill="#3A332D" stroke="#6B5D52"/><text x="-26" y="50" fill="#B7A897" font-size="12" font-family="Manrope, sans-serif" data-t="vesuvio">Vesuvio</text></g>
+          </svg>
+          <figcaption class="mappa-leg" id="mappa-cap"><span class="sr" data-t="mappa-sr">Mappa disegnata delle tre zone di consegna intorno alla pizzeria</span>
+            <button type="button" data-z="centro" aria-pressed="false"><i style="background:#E0533C"></i><span data-t="z1">Centro storico</span></button>
+            <button type="button" data-z="chiaia" aria-pressed="false"><i style="background:#D98A6C"></i><span data-t="z2">Chiaia e lungomare</span></button>
+            <button type="button" data-z="vomero" aria-pressed="false"><i style="background:#E8C48A"></i><span data-t="z3">Vomero e Arenella</span></button>
+          </figcaption>
+        </figure>
+        <div class="blocco faq" style="margin-top:30px">
+          <h3 data-t="faq">Domande frequenti</h3>
+          <details><summary data-t="q1">Fate pizze senza glutine?</summary><p data-t="a1">Sì, con un impasto preparato a parte e cotte su una teglia dedicata. In una cucina con farina non possiamo escludere ogni traccia: se sei celiaco scrivilo nelle note.</p></details>
+          <details><summary data-t="q2">Come pago?</summary><p data-t="a2">Al ritiro o alla consegna, in contanti o con carta. L'app non chiede dati di pagamento.</p></details>
+          <details><summary data-t="q3">Posso cambiare l'orario dopo aver ordinato?</summary><p data-t="a3">Finché l'ordine è "Ricevuto" sì: chiamaci e lo spostiamo. Quando entra in forno non si può più cambiare.</p></details>
+          <details><summary data-t="q4">Come funziona la tessera?</summary><p data-t="a4">Ogni pizza ordinata vale un timbro. Al decimo timbro la pizza successiva è in regalo: la scegli nel carrello.</p></details>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="piede">
+  <div class="dentro">
+    <a class="marchio" href="#storia"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="#B8321F"/><path d="M8 28h24L23.5 15.5c-.9-1.3-2.1-1.3-3 0l-1.6 2.3-1.2-1.4c-.8-1-1.8-1-2.6.1Z" fill="#F7E9D2"/></svg><b>Forno Vesuvio</b></a>
+    <p><span data-t="piede">Sito dimostrativo di Noxford Agency, nessun dato inviato</span> · © <span data-anno></span> · <a href="../../index.html">Noxford Agency</a></p>
+    <button class="anim-toggle" type="button">Disattiva le animazioni</button>
+  </div>
+</footer>
+
+<a class="btn p ordina-fisso" href="../forno-vesuvio/" data-app=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 8h14l-1.4 11.2a1.5 1.5 0 0 1-1.5 1.3H7.9a1.5 1.5 0 0 1-1.5-1.3z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg><span data-t="ordina">Ordina</span></a>
+<nav class="barra-tel" aria-label="Azioni rapide" data-t-aria="azioni">
+  <a class="btn p" href="../forno-vesuvio/" data-app="" data-t="ordina">Ordina</a>
+  <a class="btn" href="../forno-vesuvio/#/prenota" data-app="#/prenota" data-t="prenota-b">Prenota</a>
+</nav>
+</body>
+</html>

@@ -24,9 +24,14 @@
 @media(min-width:620px){.st-griglia{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(min-width:900px){.st-area-h h3{font-size:30px}.st-area{grid-template-columns:240px minmax(0,1fr);gap:32px;padding:30px 0}.st-area-h{padding-top:6px}}
 @media(min-width:1150px){.st-griglia{grid-template-columns:repeat(3,minmax(0,1fr))}}
-.st-c{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:14px;align-items:center;padding:11px 14px 11px 11px;border:1px solid var(--line);border-radius:16px;background:var(--card);text-decoration:none;color:var(--tx);transition:border-color .3s,transform .3s,background .3s}
+.st-c{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:14px;align-items:center;padding:11px 14px 11px 11px;border:1px solid var(--line);border-radius:16px;background:var(--card);text-decoration:none;color:var(--tx);transition:border-color .3s,transform .3s,background .3s}
 .st-c:hover,.st-c:focus-visible{border-color:var(--ac);transform:translateY(-2px);background:rgba(var(--ac-rgb),.05)}
 .st-th{width:64px;height:64px;border-radius:12px;overflow:hidden;border:1px solid var(--line2);background:#0d0f12}
+/* home: un'icona disegnata per ogni settore, oro e a tratto sottile */
+.st-sprite{position:absolute;width:0;height:0;overflow:hidden}
+.st-c .st-th{display:grid;place-items:center;width:44px;height:44px;border:0;border-radius:0;background:none;overflow:visible;color:var(--ac)}
+.st-th svg{width:36px;height:36px;fill:none;stroke:currentColor;stroke-width:1.35;stroke-linecap:round;stroke-linejoin:round;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.st-c:hover .st-th svg,.st-c:focus-visible .st-th svg{transform:translateY(-2px) scale(1.06)}
 .st-th img{display:block;width:100%;height:100%;object-fit:cover;object-position:var(--o,50% 35%);scale:var(--z,1);transition:transform .6s cubic-bezier(.2,.7,.2,1)}
 .st-c:hover .st-th img{transform:scale(1.08)}
 .st-tx{min-width:0}

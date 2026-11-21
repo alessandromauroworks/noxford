@@ -1,0 +1,1006 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow"><meta name="robots" content="noindex,nofollow"><title>Tell us about your business · Noxford Agency</title><link rel="icon" href="../../assets/brand/favicon-32.png" type="image/png" sizes="32x32"><meta name="theme-color" content="#07080A"><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#07080A;color:#EDEDED}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><link rel="alternate" hreflang="it" href="../../questionario/">
+<link rel="alternate" hreflang="en" href="./">
+<style>.top-r{display:flex;align-items:center;gap:12px}.lang{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;padding:0 10px;border:1px solid rgba(200,164,93,.4);border-radius:999px;font:600 12px/1 "Manrope",-apple-system,sans-serif;letter-spacing:.14em;color:#C8A45D;text-decoration:none}.lang:hover{border-color:#C8A45D;background:rgba(200,164,93,.08)}.lang:focus-visible{outline:2px solid #C8A45D;outline-offset:3px}</style>
+</head><body>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* Layout: una domanda-gruppo per schermata, colonna centrale da 620px, barra di avanzamento in alto e pulsanti fissi in basso. Tema chiaro fisso (lo vede il cliente). */
+:root{
+  --bg:#f5f5f7; --surface:#ffffff; --soft:#f0f0f3; --line:#dcdce1; --ink:#1d1d1f; --muted:#6e6e73; --faint:#a1a1a6;
+  --sel:#1d1d1f; --sel-ink:#ffffff; --ok:#1f8f55; --warn-soft:#fff6e5; --warn-ink:#7a5000;
+  --font:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Segoe UI Variable Display","Segoe UI","Helvetica Neue",Arial,sans-serif;
+  --ease:cubic-bezier(.2,.8,.2,1);
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{background:var(--bg);color:var(--ink);font-family:var(--font);-webkit-font-smoothing:antialiased;margin:0;font-size:16px;line-height:1.45}
+.wrap{max-width:660px;margin:0 auto;min-height:100%;display:flex;flex-direction:column;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:20px 0}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{font-size:13px;font-weight:600;color:var(--muted);letter-spacing:.01em}
+.count{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.bar{height:4px;border-radius:2px;background:var(--line);margin-top:12px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--ink);border-radius:2px;transition:width .5s var(--ease)}
+main{flex:1;padding-block:26px 120px;position:relative}
+.step{display:none;flex-direction:column;gap:22px}
+.step.on{display:flex;animation:in .45s var(--ease)}
+.step.on.back{animation:inb .45s var(--ease)}
+@keyframes in{from{opacity:0;transform:translateX(18px)}}
+@keyframes inb{from{opacity:0;transform:translateX(-18px)}}
+h1{font-size:clamp(28px,6vw,38px);line-height:1.08;letter-spacing:-.025em;margin:0;font-weight:700;text-wrap:balance}
+h2{font-size:clamp(23px,5vw,30px);line-height:1.12;letter-spacing:-.02em;margin:0;font-weight:700;text-wrap:balance}
+.lead{color:var(--muted);font-size:17px;margin:0;max-width:56ch}
+.q{display:flex;flex-direction:column;gap:10px}
+.q > label,.q > .lab{font-size:15px;font-weight:600}
+.q .hint{font-size:13.5px;color:var(--muted);margin-top:-6px}
+input[type=text],input[type=tel],input[type=url],textarea{width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:13px 14px;transition:border-color .2s,box-shadow .2s}
+textarea{min-height:110px;resize:vertical;line-height:1.45}
+input:focus,textarea:focus{outline:none;border-color:var(--ink);box-shadow:0 0 0 4px rgba(29,29,31,.08)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.row2 > *{min-width:0}
+@media (max-width:520px){.row2{grid-template-columns:1fr}}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font:inherit;font-size:15px;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:10px 15px;min-height:44px;max-width:100%;overflow-wrap:anywhere;cursor:pointer;transition:background .2s,color .2s,border-color .2s,transform .12s}
+.chip:hover{border-color:var(--faint)}
+.chip:active{transform:scale(.96)}
+.chip[aria-pressed=true]{background:var(--sel);color:var(--sel-ink);border-color:var(--sel)}
+.chip:focus-visible,.btn:focus-visible,.opt:focus-visible,.card:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.goals{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media (max-width:520px){.goals{grid-template-columns:1fr}}
+.card{position:relative;text-align:left;font:inherit;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:16px 16px 15px;cursor:pointer;transition:border-color .2s,box-shadow .25s,transform .15s;min-width:0}
+.card:hover{box-shadow:0 8px 24px rgba(0,0,0,.06)}
+.card:active{transform:scale(.98)}
+.card b{display:block;font-size:16px;letter-spacing:-.01em}
+.card span{display:block;font-size:13.5px;color:var(--muted);margin-top:3px}
+.card[aria-pressed=true]{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
+.card .n{position:absolute;top:12px;right:12px;width:22px;height:22px;border-radius:50%;background:var(--ink);color:#fff;font-size:12px;font-weight:700;display:grid;place-items:center;opacity:0;transform:scale(.6);transition:opacity .2s,transform .25s var(--ease)}
+.card[aria-pressed=true] .n{opacity:1;transform:none}
+.search{position:relative}
+.drop{position:absolute;top:calc(100% + 6px);left:0;right:0;z-index:20;background:var(--surface);border:1px solid var(--line);border-radius:14px;box-shadow:0 18px 40px rgba(0,0,0,.12);padding:6px;max-height:300px;overflow:auto}
+.opt{display:block;width:100%;min-height:44px;text-align:left;background:none;border:0;border-radius:10px;padding:10px 12px;font:inherit;font-size:15px;color:var(--ink);cursor:pointer}
+.opt:hover,.opt.act{background:var(--soft)}
+.picked{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--muted)}
+.picked b{color:var(--ink)}
+.probs{display:flex;flex-direction:column;gap:10px}
+.prob{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:14px 16px;display:flex;flex-direction:column;gap:12px;transition:border-color .2s,box-shadow .25s}
+.prob.si{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
+.prob.no{opacity:.6}
+.prob .t{font-size:16px;font-weight:600;letter-spacing:-.01em}
+.prob .t q{quotes:"“" "”"}
+.yn{display:flex;gap:8px;flex-wrap:wrap}
+.hours{display:none;flex-direction:column;gap:8px}
+.prob.si .hours{display:flex;animation:in .35s var(--ease)}
+.hours small{font-size:13px;color:var(--muted)}
+.hours .chip{font-size:14px;padding:8px 12px}
+.note{font-size:13.5px;line-height:1.45;background:var(--warn-soft);color:var(--warn-ink);border-radius:14px;padding:11px 14px}
+.voice{display:flex;gap:14px;align-items:flex-start;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:16px}
+.voice .ic{flex:none;width:40px;height:40px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center}
+.voice .ic svg{width:18px;height:18px}
+.voice > div{min-width:0}
+.voice b{display:block;font-size:15.5px}
+.voice p{margin:3px 0 10px;font-size:13.5px;color:var(--muted)}
+.check{display:flex;min-height:44px;gap:12px;align-items:flex-start;font-size:14px;color:var(--muted);cursor:pointer}
+.check input{width:20px;height:20px;margin-top:1px;accent-color:#1d1d1f;flex:none}
+.sum{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:4px 16px}
+.sum div{display:grid;grid-template-columns:130px minmax(0,1fr);gap:12px;padding:11px 0;border-bottom:1px solid var(--soft);font-size:14.5px}
+.sum div:last-child{border-bottom:0}
+.sum dt{color:var(--muted)}
+.sum dd{margin:0;min-width:0;overflow-wrap:anywhere}
+@media (max-width:520px){.sum div{grid-template-columns:1fr;gap:2px}}
+.privacy{font-size:13.5px;line-height:1.5;color:var(--muted);background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.privacy b{display:block;color:var(--ink);font-size:14px;margin-bottom:3px}
+.err{font-size:14px;color:#b3261e;min-height:1em}
+.nav{position:fixed;left:0;right:0;bottom:0;z-index:10;background:rgba(245,245,247,.86);backdrop-filter:saturate(180%) blur(18px);-webkit-backdrop-filter:saturate(180%) blur(18px);border-top:1px solid var(--line);padding:12px max(16px,env(safe-area-inset-right,0px)) calc(12px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+.nav .in{max-width:660px;margin:0 auto;display:flex;gap:10px;justify-content:space-between;align-items:center}
+.btn{font:inherit;font-size:16px;font-weight:600;border-radius:999px;padding:13px 22px;cursor:pointer;border:1px solid var(--line);background:var(--surface);color:var(--ink);transition:transform .12s,opacity .2s,background .2s;text-decoration:none;display:inline-flex;align-items:center;gap:8px;justify-content:center}
+.btn:active{transform:scale(.97)}
+.btn.primary{background:var(--ink);color:#fff;border-color:var(--ink)}
+.btn.ghost{border-color:transparent;background:transparent}
+.btn[hidden]{display:none!important}
+.nav .btn{min-width:0;min-height:44px}
+.nav .btn.primary{white-space:normal;text-align:center}
+.btn.wait{opacity:.55;pointer-events:none}
+.done{display:flex;flex-direction:column;gap:16px}
+.tick{width:64px;height:64px;border-radius:50%;background:var(--ok);display:grid;place-items:center;animation:pop .5s var(--ease)}
+.tick svg{width:30px;height:30px}
+.tick path{stroke-dasharray:30;stroke-dashoffset:30;animation:draw .5s .25s var(--ease) forwards}
+@keyframes pop{from{transform:scale(.5);opacity:0}}
+@keyframes draw{to{stroke-dashoffset:0}}
+.actions{display:flex;flex-wrap:wrap;gap:10px}
+.num{font-size:15px;color:var(--muted)}
+.num b{color:var(--ink);user-select:all}
+.toast{max-width:calc(100% - 32px);text-align:center;position:fixed;left:50%;bottom:calc(90px + env(safe-area-inset-bottom,0px));transform:translate(-50%,10px);background:var(--ink);color:#fff;font-size:14px;border-radius:999px;padding:9px 16px;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:30}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.book{display:flex;flex-direction:column;gap:14px;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:18px 16px;margin-top:6px}
+.book h2{font-size:clamp(20px,4.5vw,24px)}
+.book ul{margin:6px 0 0;padding-left:20px;font-size:15px;color:var(--ink)}
+.book li{margin:3px 0}
+.book .btn{width:100%}
+.hp{position:absolute!important;left:-10000px!important;top:auto;width:1px;height:1px;overflow:hidden}
+.gbranch{display:flex;flex-direction:column;gap:22px}.gbranch[hidden]{display:none}.gbranch:not([hidden]){animation:in .4s var(--ease)}
+/* ===== Pacchetti (schermata «Ecco cosa potremmo fare per te»): card chiare stile Apple, come i piani della Mappa ma senza prezzi ===== */
+.wrap.wide{max-width:1040px}
+.pk-hook{margin:0;font-size:17px;line-height:1.4;background:#eef5ff;color:#1d1d1f;border-radius:16px;padding:14px 16px}
+.pk-hook b{color:#0071e3;font-weight:650}
+.pk-vuoto{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:18px}
+.pk-vuoto b{font-size:19px;letter-spacing:-.01em}.pk-vuoto p{margin:6px 0 0;color:var(--muted)}
+.pk-swipe{display:none;margin:-4px 0 0;font-size:13px;color:var(--muted);text-align:center}
+.pk-non{justify-content:center}
+.pz{--pz-ink:#1d1d1f;--pz-muted:#6e6e73;--pz-faint:#a1a1a6;--pz-line:#e5e5ea;--pz-bg:#f5f5f7;--pz-blue:#0071e3;--pz-ok:#34c759;--pz-ko:#ff3b30;color-scheme:light;color:var(--pz-ink);min-width:0}
+.pz *{box-sizing:border-box}
+.pz-grid{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));grid-template-rows:auto repeat(var(--r),auto) auto;column-gap:16px;padding:22px 4px 10px;align-items:stretch}
+.pz-card{position:relative;grid-row:1 / -1;display:grid;grid-template-rows:subgrid;background:#fff;border:1px solid var(--pz-line);border-radius:24px;padding:24px 20px 20px;cursor:pointer;
+  box-shadow:0 1px 2px rgba(0,0,0,.04),0 10px 30px rgba(0,0,0,.05);transition:transform .45s cubic-bezier(.2,.8,.2,1),box-shadow .45s cubic-bezier(.2,.8,.2,1),border-color .3s;
+  animation:pzIn .7s cubic-bezier(.2,.8,.2,1) backwards;animation-delay:calc(var(--i) * 90ms);min-width:0}
+.pz-card:hover{transform:translateY(-6px);box-shadow:0 2px 4px rgba(0,0,0,.04),0 22px 50px rgba(0,0,0,.10)}
+.pz-card.hl{border:2px solid var(--pz-blue);transform:translateY(-10px);box-shadow:0 2px 6px rgba(0,113,227,.08),0 26px 60px rgba(0,113,227,.16)}
+.pz-card.hl:hover{transform:translateY(-14px)}
+.pz-card.sel{border-color:var(--pz-ink);box-shadow:0 0 0 3px var(--pz-ink),0 18px 44px rgba(0,0,0,.14)}
+.pz-card.hl.sel{border-color:var(--pz-blue);box-shadow:0 0 0 3px var(--pz-blue),0 26px 60px rgba(0,113,227,.2)}
+@keyframes pzIn{from{opacity:0;transform:translateY(26px) scale(.98)}}
+.pz-badge{position:absolute;top:-14px;left:50%;transform:translateX(-50%);white-space:nowrap;background:var(--pz-blue);color:#fff;font-size:12.5px;font-weight:650;letter-spacing:.01em;border-radius:999px;padding:6px 14px;box-shadow:0 6px 16px rgba(0,113,227,.28)}
+.pz-h h3{margin:0;font-size:22px;font-weight:700;letter-spacing:-.022em;line-height:1.15;overflow-wrap:anywhere}
+.pz-h p{margin:6px 0 0;font-size:14.5px;line-height:1.4;color:var(--pz-muted)}
+.pz-time{margin-top:14px;display:flex;flex-direction:column;gap:6px;padding-bottom:10px}
+.pz-time b{font-size:14.5px;font-weight:650;letter-spacing:-.005em}
+.pz-card.hl .pz-time b{color:var(--pz-blue)}
+.pz-all{align-self:flex-start;font-size:12.5px;font-weight:600;color:#1f8f45;background:#ebf9ef;border-radius:999px;padding:4px 10px}
+.pz-left{font-size:12.5px;line-height:1.4;color:#c9372c;background:#fff4f3;border-radius:10px;padding:7px 10px}
+.pz-list{display:contents;list-style:none;margin:0;padding:0}
+.pz-list li{display:flex;align-items:flex-start;gap:10px;font-size:15px;line-height:1.38;padding:8px 8px;margin:0 -8px;border-radius:12px;
+  animation:pzRow .5s cubic-bezier(.2,.8,.2,1) backwards;animation-delay:calc(var(--i) * 90ms + 220ms + var(--j) * 28ms)}
+@keyframes pzRow{from{opacity:0;transform:translateX(-6px)}}
+.pz-list li svg{flex:none;width:20px;height:20px;margin-top:1px}
+.pz-list li.no{color:var(--pz-faint)}
+.pz-list li.no span{text-decoration:line-through;text-decoration-color:rgba(161,161,166,.55)}
+.pz-list li.sep{margin-top:6px}
+.pz-list li.sub{font-size:13.5px;color:var(--pz-muted);padding-top:0;margin-top:-4px}
+.pz-list li.sub.no{color:var(--pz-faint)}
+.pz-cta{padding-top:16px;display:flex;align-items:flex-end}
+.pz-btn{width:100%;min-height:44px;text-align:center;font:inherit;font-size:15px;font-weight:600;border-radius:999px;padding:12px 16px;border:1px solid var(--pz-line);background:var(--pz-bg);color:var(--pz-ink);cursor:pointer;transition:background .25s,transform .15s,color .25s}
+.pz-btn:active{transform:scale(.97)}
+.pz-btn:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.pz-card.hl .pz-btn{background:var(--pz-blue);border-color:var(--pz-blue);color:#fff}
+.pz-btn[aria-pressed=true]{background:var(--pz-ink);border-color:var(--pz-ink);color:#fff}
+.pz-card.hl .pz-btn[aria-pressed=true]{background:#005bb8;border-color:#005bb8}
+@media (max-width:900px){
+  .pz-grid{grid-template-columns:repeat(var(--n),minmax(272px,84%));overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;padding:24px 2px 14px;scrollbar-width:none}
+  .pz-grid::-webkit-scrollbar{display:none}
+  .pz-card{scroll-snap-align:center}
+  .pz-card.hl,.pz-card.hl:hover,.pz-card:hover{transform:none}
+  .pk-swipe{display:block}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* ===== La tua automazione (dati e scene dal Catalogo automazioni, ../catalogo/scene.js) ===== */
+.ab{background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:18px;margin-bottom:26px;display:flex;flex-direction:column;gap:16px}
+.ab-h{display:flex;gap:14px;align-items:center}
+.ab-h small{display:block;font-size:13px;color:var(--muted);font-weight:600}
+.ab-h b{display:block;font-size:21px;letter-spacing:-.02em;line-height:1.15}
+.ab-h span.f{display:block;font-size:14.5px;color:var(--muted);margin-top:2px}
+.ab-p{display:grid;grid-template-columns:250px minmax(0,1fr);gap:22px;align-items:center}
+.ab-ph .phone{width:236px;height:470px;min-height:0}
+.ab-ph .sc{position:absolute}
+.ab-t{display:flex;flex-direction:column;gap:10px;min-width:0}
+.ab-n{font-size:13px;font-weight:600;color:var(--muted)}
+.ab-t h3{margin:0;font-size:24px;letter-spacing:-.02em;line-height:1.12}
+.ab-t p{margin:0;font-size:16px;color:var(--muted)}
+.ab-g{align-self:flex-start;font-size:14px;font-weight:600;border-radius:999px;padding:6px 12px;background:#eef5ff;color:#0058b0}
+.ab-g.no{background:#fff0ef;color:#b3261e}
+.ab-q{font-size:15px;font-weight:600;margin-top:4px}
+.ab-nav{display:flex;gap:10px;margin-top:6px}
+.ab-nav .btn{min-height:44px;padding:11px 18px;font-size:15px}
+.ab-dots{display:flex;gap:5px;margin-top:4px}.ab-dots i{height:5px;flex:1;border-radius:3px;background:var(--line);transition:background .3s}.ab-dots i.f{background:var(--ink)}
+.ab-fine{display:flex;flex-direction:column;gap:18px}
+.ab-ok{font-size:14.5px;background:#ebf9ef;color:#1f6f3f;border-radius:14px;padding:11px 14px}
+@media (max-width:620px){.ab-p{grid-template-columns:1fr;gap:14px}.ab-ph .phone{width:210px;height:400px}}
+</style>
+<style>
+/* ===== Noxford Agency: stessa grafica del sito (nero + oro). Le regole originali restano sopra, qui si cambiano solo colori e caratteri. ===== */
+@font-face{font-family:"Cormorant Garamond";font-style:normal;font-weight:500;font-display:swap;src:url(../../assets/fonts/cormorant-garamond-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:"Cormorant Garamond";font-style:italic;font-weight:500;font-display:swap;src:url(../../assets/fonts/cormorant-garamond-latin-500-italic.woff2) format("woff2")}
+@font-face{font-family:"Manrope";font-style:normal;font-weight:400;font-display:swap;src:url(../../assets/fonts/manrope-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Manrope";font-style:normal;font-weight:600;font-display:swap;src:url(../../assets/fonts/manrope-latin-600-normal.woff2) format("woff2")}
+:root{--bg:#07080A;--surface:#11141A;--soft:#1a1d23;--line:rgba(200,164,93,.24);--ink:#EDEDED;--muted:#ADA89B;--faint:#77736a;
+  --sel:#C8A45D;--sel-ink:#07080A;--ok:#3fa36b;--warn-soft:rgba(200,164,93,.10);--warn-ink:#E6CF94;
+  --font:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;--ac:#C8A45D;--ac2:#E6CF94;--hi:#F6E6B8;color-scheme:dark}
+body{background:radial-gradient(ellipse 70% 38% at 85% 0,rgba(200,164,93,.12),transparent 70%),var(--bg);color:var(--ink)}
+h1,h2{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;letter-spacing:.005em;line-height:1.08}
+h1{font-size:clamp(36px,7vw,50px)}
+h2{font-size:clamp(30px,6vw,40px)}
+.lead{font-size:17px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ac)}
+.brand img{width:34px;height:34px;border-radius:8px}
+.brand span{display:flex;flex-direction:column;line-height:1}
+.brand b{font:600 15px/1 "Cormorant Garamond",Georgia,serif;letter-spacing:.32em;color:var(--ink)}
+.brand i{font:400 8.5px/1 "Manrope",sans-serif;letter-spacing:.48em;font-style:normal;color:var(--ac);margin-top:5px}
+.bar{background:rgba(200,164,93,.16)}
+.bar i{background:linear-gradient(90deg,var(--ac2),var(--hi),var(--ac))}
+input::placeholder,textarea::placeholder{color:var(--faint)}
+input:focus,textarea:focus{border-color:var(--ac);box-shadow:0 0 0 4px rgba(200,164,93,.16)}
+.chip:hover{border-color:var(--ac)}
+.chip[aria-pressed=true]{background:var(--ac);color:var(--sel-ink);border-color:var(--ac)}
+.chip:focus-visible,.btn:focus-visible,.opt:focus-visible,.card:focus-visible{outline-color:var(--hi)}
+.card:hover{box-shadow:0 10px 28px rgba(0,0,0,.45);border-color:rgba(200,164,93,.45)}
+.card[aria-pressed=true],.prob.si{border-color:var(--ac);box-shadow:0 0 0 1px var(--ac)}
+.card .n,.voice .ic{background:var(--ac);color:var(--bg)}
+.drop{box-shadow:0 18px 40px rgba(0,0,0,.55)}
+.check input{accent-color:#C8A45D}
+.err{color:#ff9d94}
+.nav{background:rgba(7,8,10,.86);border-top-color:var(--line)}
+.btn{background:transparent;border-color:rgba(200,164,93,.42);color:var(--ink)}
+.btn.primary{background:linear-gradient(120deg,var(--ac2),var(--hi) 50%,var(--ac));color:#07080A;border-color:transparent}
+.btn.ghost{border-color:transparent}
+.toast{background:var(--ac);color:var(--bg)}
+.pk-hook{background:rgba(200,164,93,.10);color:var(--ink)}
+.pk-hook b{color:var(--hi)}
+.pz{--pz-ink:#EDEDED;--pz-muted:#ADA89B;--pz-faint:#77736a;--pz-line:rgba(200,164,93,.24);--pz-bg:#1a1d23;--pz-blue:#C8A45D;color-scheme:dark}
+.pz-card{background:var(--surface);box-shadow:0 10px 30px rgba(0,0,0,.45)}
+.pz-card:hover{box-shadow:0 22px 50px rgba(0,0,0,.55)}
+.pz-card.hl{box-shadow:0 26px 60px rgba(200,164,93,.16)}
+.pz-badge{color:#07080A;box-shadow:none}
+.pz-card.hl .pz-btn{color:#07080A}
+.pz-btn[aria-pressed=true],.pz-card.hl .pz-btn[aria-pressed=true]{background:var(--hi);border-color:var(--hi);color:#07080A}
+.pz-all{background:rgba(63,163,107,.16);color:#8fd9ad}
+.pz-left{background:rgba(255,90,80,.10);color:#ff9d94}
+.ab-g{background:rgba(200,164,93,.12);color:var(--hi)}
+.ab-g.no{background:rgba(255,90,80,.10);color:#ff9d94}
+.ab-ok{background:rgba(63,163,107,.16);color:#9fe0b8}
+.ab-dots i.f{background:var(--ac)}
+</style>
+<div class="wrap">
+  <div class="top"><a class="brand" href="../" aria-label="Back to the Noxford Agency website"><img src="../../assets/brand/logo-lupo-128.webp" width="128" height="128" alt=""><span><b>NOXFORD</b><i>AGENCY</i></span></a><span class="top-r"><span class="count" id="count"></span><a class="lang" href="../../questionario/" hreflang="it" lang="it" aria-label="Versione italiana">IT</a></span></div>
+  <div class="bar" aria-hidden="true"><i id="barI"></i></div>
+  <main id="main">
+
+    <section class="step" data-s="0">
+      <h1>Let's prepare the call about your business</h1>
+      <p class="lead">Five minutes of questions about your work. That way we don't start from scratch on the call: we show you right away how your day runs, where time gets lost and how it can be fixed.</p>
+      <div class="sum" aria-label="What we ask you">
+        <div><dt>What we ask</dt><dd>What you do, how you work today, what weighs on you and what you'd like to achieve.</dd></div>
+        <div><dt>How long it takes</dt><dd>About 5 minutes. You can type, or send us a voice message.</dd></div>
+        <div><dt>What happens next</dt><dd>Your answers reach us securely and on WhatsApp, and we prepare the call around your business.</dd></div>
+      </div>
+    </section>
+
+    <section class="step" data-s="1">
+      <h2>Let's start with you</h2>
+      <div class="row2">
+        <div class="q"><label for="fNome">Full name</label><input id="fNome" maxlength="80" type="text" autocomplete="name" placeholder="E.g. Marco Rossi"></div>
+        <div class="q"><label for="fAtt">Business name</label><input id="fAtt" maxlength="80" type="text" autocomplete="organization" placeholder="E.g. Pizzeria Da Marco"></div>
+      </div>
+      <div class="q">
+        <label for="fTipo">What kind of business is it?</label>
+        <div class="search"><input id="fTipo" type="text" autocomplete="off" placeholder="Type: restaurant, dentist, gym…" aria-controls="tipoList"><div class="drop" id="tipoList" role="listbox" hidden></div></div>
+        <div class="picked" id="tipoPicked" hidden>Selected: <b id="tipoName"></b></div>
+      </div>
+      <div class="q" id="altroBox" hidden><label for="fAltroTipo">What do you do, in a few words?</label><input id="fAltroTipo" maxlength="80" type="text" placeholder="E.g. boat rental, architecture firm…"></div>
+      <div class="q"><label for="fCitta">City</label><input id="fCitta" maxlength="60" type="text" autocomplete="address-level2" placeholder="E.g. Verona"></div>
+      <p class="err" id="err1"></p>
+    </section>
+
+    <section class="step" data-s="2">
+      <h2>What do you want to achieve?</h2>
+      <p class="lead">Tap the ones that matter to you, in order of importance: the first one you pick is the most important.</p>
+      <div class="goals" id="goals"></div>
+      <div class="q"><label for="fObAltro">Another goal (optional)</label><input id="fObAltro" maxlength="120" type="text" placeholder="E.g. open a second location"></div>
+      <p class="err" id="err2"></p>
+    </section>
+
+    <section class="step" data-s="3">
+      <h2>How you work today</h2>
+      <div class="q"><span class="lab">How many people work with you?</span><div class="chips" data-one="team" id="cTeam"></div></div>
+      <div class="q"><span class="lab">How do customers contact you?</span><span class="hint">You can pick more than one.</span><div class="chips" data-many="can" id="cCan"></div></div>
+      <div class="q"><span class="lab">What do you use to stay organized?</span><div class="chips" data-many="str" id="cStr"></div></div>
+      <div class="row2">
+        <div class="q"><label for="fIg">Instagram or Facebook page</label><input id="fIg" maxlength="80" type="text" placeholder="@yourbusiness"></div>
+        <div class="q"><label for="fSito">Website</label><input id="fSito" maxlength="120" type="url" placeholder="www.…"></div>
+      </div>
+    </section>
+
+    <section class="step" data-s="4">
+      <h2 id="lavTitle">Your workday</h2>
+      <p class="lead">These are the typical steps of your work. Which ones take up the most time?</p>
+      <div class="chips" id="cLav"></div>
+      <p class="note san" hidden>Please don't write names or details of your patients or clients: generic examples are enough.</p>
+      <div class="q"><label for="fLavAltro">Is something missing, or does it work differently for you?</label><textarea id="fLavAltro" maxlength="300" placeholder="E.g. we also do home deliveries in the evening"></textarea></div>
+    </section>
+
+    <section class="step" data-s="5">
+      <h2>Where do you lose time?</h2>
+      <p class="lead">Does this happen to you too? If so, tell us roughly how much time it takes up each week.</p>
+      <div class="probs" id="probs"></div>
+      <div class="q"><label for="fProbAltro">Anything else that weighs on you (optional)</label><textarea id="fProbAltro" maxlength="300" placeholder="Tell it the way you'd say it out loud"></textarea></div>
+      <p class="note san" hidden>Please don't write names or details of your patients or clients: generic examples are enough.</p>
+      <p class="err" id="err5"></p>
+    </section>
+
+    <section class="step" data-s="6">
+      <h2>How would you like it to work?</h2>
+      <p class="note san" hidden>Please don't write names or details of your patients or clients: generic examples are enough.</p>
+      <div class="q"><label for="fMagia">If you could fix just one thing tomorrow, what would it be?</label><textarea id="fMagia" maxlength="300" placeholder="E.g. not having to answer the same messages by hand every evening"></textarea></div>
+      <div class="q"><label for="fProvato">Have you already tried something? How did it go?</label><textarea id="fProvato" maxlength="300" placeholder="E.g. software nobody used, a social media agency…"></textarea></div>
+      <div class="voice">
+        <div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></div>
+        <div>
+          <b>Prefer to talk?</b>
+          <p>You can dictate your answers with the microphone on your phone's keyboard, or send us a voice message on WhatsApp after you submit the questionnaire: tell us about your work the way you'd tell a friend.</p>
+          <div class="chips"><button type="button" class="chip" id="vocaleBtn" aria-pressed="false">I'll also send you a voice message</button></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="step" data-s="7">
+      <h2>Do you need management software?</h2>
+      <p class="lead">Management software is a single dashboard where you keep customers, appointments and payments in order. This question is optional: if you're not interested, just move on.</p>
+      <div class="q"><span class="lab">Would you like to have one?</span><div class="chips" id="cGServe"></div></div>
+      <div class="gbranch" id="gBranch" hidden>
+        <p class="note san" hidden>Please don't write names or details of your patients or clients: generic examples are enough.</p>
+        <div class="q"><span class="lab">How do you manage everything today?</span><div class="chips" id="cGOggi"></div></div>
+        <div class="q"><span class="lab">What would you like to see clearly in one dashboard?</span><span class="hint">You can pick more than one.</span><div class="chips" id="cGPannello"></div></div>
+        <div class="q"><span class="lab">What makes you lose the most time or causes the most confusion?</span><span class="hint">You can pick more than one.</span><div class="chips" id="cGPerdite"></div>
+          <label class="hint" for="fGestPerdite" style="margin-top:4px">Other (optional)</label><textarea id="fGestPerdite" maxlength="300" placeholder="Tell it the way you'd say it out loud"></textarea></div>
+        <div class="row2">
+          <div class="q"><span class="lab">Who would use it every day?</span><div class="chips" id="cGChi"></div></div>
+          <div class="q"><span class="lab">How many people?</span><div class="chips" id="cGPersone"></div></div>
+        </div>
+        <div class="q"><span class="lab">Where would you use it from?</span><span class="hint">You can pick more than one.</span><div class="chips" id="cGDove"></div></div>
+        <div class="q"><span class="lab">Do you already have data to bring in?</span><div class="chips" id="cGDati"></div></div>
+        <div class="q"><label for="fGestNonManchi">One thing it must have (optional)</label><textarea id="fGestNonManchi" maxlength="300" placeholder="E.g. seeing at a glance who still has to pay"></textarea></div>
+      </div>
+    </section>
+
+    <section class="step" data-s="8">
+      <h2>Here's what we could do for you</h2>
+      <p class="lead" id="pkLead">We've put together what you told us. You don't have to choose now: tap the package that looks right for you, or we can talk it over on the call. No prices here: we'll go over them together.</p>
+      <div id="autoBox"></div>
+      <div id="pkBox"></div>
+    </section>
+
+    <section class="step" data-s="9">
+      <h2>A few last things</h2>
+      <div class="q"><span class="lab">When would you like to start?</span><div class="chips" data-one="tempi" id="cTempi"></div></div>
+      <div class="q"><span class="lab">Who makes the decision with you?</span><span class="hint">If two of you decide, it's best if you both join the call.</span><div class="chips" data-one="decide" id="cDecide"></div></div>
+      <div class="q"><span class="lab">How would you prefer to pay?</span><div class="chips" data-one="pag" id="cPag"></div></div>
+      <div class="q"><span class="lab">Who should the receipt be made out to?</span><span class="hint">This lets us give you the right figures from the start (for example, if the ritenuta d'acconto, an Italian withholding tax, applies).</span><div class="chips" data-one="iva" id="cIva"></div></div>
+      <div class="q"><label for="fTel">Your WhatsApp number</label><input id="fTel" maxlength="25" type="tel" autocomplete="tel" placeholder="E.g. 333 123 4567"></div>
+      <div class="hp" aria-hidden="true"><label for="fSitoWeb2">Leave this field empty</label><input id="fSitoWeb2" name="sito_web2" type="text" tabindex="-1" autocomplete="off"></div>
+      <div class="privacy"><b>How we use your answers</b>Your answers go only to Noxford Agency: they are stored securely on Supabase (servers in the European Union), they go through our private workspace on Claude (Anthropic), where we prepare the call, and WhatsApp (a Meta service) opens with the message ready to send. They are used only to prepare the call and the proposal for your business. They are not passed on to anyone and are not used for advertising. If we don't work together, they are deleted after 12 months, and you can ask for them to be deleted at any time by messaging +39 339 405 2935 on WhatsApp. If you book the call, your name and a short summary of your answers go to the booking service and to our calendar, only to set up the appointment. Until you send it, the draft stays only on this phone or computer. <a href="../privacy/">Read the full privacy notice</a></div>
+      <label class="check" for="fPriv"><input id="fPriv" type="checkbox"><span>I have read this and I consent to this use of my answers.</span></label>
+      <p class="err" id="err7"></p>
+    </section>
+
+    <section class="step" data-s="10">
+      <h2>Review and send</h2>
+      <p class="lead">If everything looks right, tap “Send on WhatsApp”: the chat opens with the message ready, you just press send.</p>
+      <dl class="sum" id="sum"></dl>
+      <p class="note" id="lungo" hidden>Your answers are too long to open WhatsApp with the message ready. Tap “Copy and open WhatsApp”: the message is copied and the chat with Noxford Agency opens. You just paste it into the chat and press send.</p>
+    </section>
+
+    <section class="step" data-s="11">
+      <div class="done">
+        <div class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+        <h2>Last step: press send</h2>
+        <p class="lead" id="doneTxt">If the WhatsApp chat opened, press send: the message is already written. As soon as we get it, we'll prepare the call about your business.</p>
+        <p class="lead" id="doneTxt2">If you don't see WhatsApp, tap “Open WhatsApp” or copy the message and send it to this number:</p>
+        <p class="num"><b>+39 339 405 2935</b></p>
+        <div class="actions">
+          <a class="btn primary" id="waAgain" href="#" target="_blank" rel="noopener">Open WhatsApp</a>
+          <button class="btn" type="button" id="copyBtn">Copy the message</button>
+          <button class="btn ghost" type="button" id="editBtn">Edit your answers</button>
+        </div>
+        <textarea id="copyArea" readonly hidden aria-label="Message to copy"></textarea>
+        <div class="book" aria-labelledby="bookT">
+          <h2 id="bookT">Book the intro call</h2>
+          <p class="lead">It takes about 30 minutes, online. Together we look at how you work today, where time and money get lost, the problems you pointed out and what can be fixed. No commitment.</p>
+          <div id="bookPunti" hidden><b>We'll talk about things like:</b><ul id="bookList"></ul></div>
+          <div class="actions"><a class="btn primary" id="bookBtn" href="#" target="_blank" rel="noopener">Pick a day and time</a></div>
+          <p class="num" id="bookHint">A page opens where you pick a free time slot. The invite lands in your calendar.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+<nav class="nav"><div class="in">
+  <button class="btn ghost" type="button" id="backBtn">Back</button>
+  <button class="btn primary" type="button" id="nextBtn">Start</button>
+  <a class="btn primary" id="sendBtn" href="#" target="_blank" rel="noopener" hidden>Send on WhatsApp</a>
+</div></nav>
+<div class="toast" id="toast" role="status"></div>
+<script src="../catalogo/scene.js"></script>
+<script>
+const SETTORI=[{"n":"Car dealership","a":"car cars auto showroom vehicles used dealer","L":["Leads from listing sites","Replies to customers","Test drives","Negotiation and paperwork","After the sale"],"P":[[0,"Inquiries coming in from everywhere",4],[1,"I keep answering the same questions",5],[2,"Appointments that fall through",2],[3,"Documents to chase",3],[4,"Customers lost after the sale",2]]},{"n":"Real estate agency","a":"real estate property properties homes houses rentals realtor agent","L":["Getting new listings","Property listings","Inquiries","Viewings","Negotiation and closing"],"P":[[2,"Too many calls from people who won't buy",5],[1,"Listings eat up my time",3],[3,"Viewings scheduled by hand",3],[4,"Documents scattered everywhere",2],[0,"Few new property owners",2]]},{"n":"Patronato / CAF (welfare and tax assistance)","a":"caf patronato welfare tax return pension pensions isee inps union paperwork","L":["Front desk","Appointments","Collecting documents","Case paperwork","Deadlines"],"P":[[0,"The phone rings all day",6],[2,"There's always a document missing",4],[1,"A full, messy calendar",3],[4,"I keep deadlines in my head",3]]},{"n":"Dental practice","a":"dentist dentists dental orthodontist orthodontics","L":["Patient inquiries","Appointment calendar","Reminders","Visit","After the visit"],"P":[[0,"The phone rings while I'm working",4],[0,"I'm still answering messages in the evening",3],[1,"I write everything down twice",2],[2,"An hour a day on the phone",5],[4,"Recall appointments get forgotten",2]]},{"n":"Medical practice / outpatient clinic","a":"doctor doctors clinic specialist outpatient dermatologist dermatology orthopedist gynecologist cardiologist surgeon plastic","L":["Bookings","Patient check-in","Visit","Paperwork after the visit","Check-ups"],"P":[[0,"The front desk is swamped with calls",6],[1,"Forms filled in by hand",2],[3,"Patients calling about their documents",3],[4,"Appointments not canceled in advance",2]]},{"n":"Dietitian / nutritionist","a":"nutritionist nutritionists dietitian diet biologist","L":["First contact","First visit","Meal plan","Check-ups","Social media and content"],"P":[[0,"Always the same questions about the first visit",3],[2,"Meal plans take up my evenings",4],[3,"Patients who disappear between check-ups",2],[4,"I have no time for social media",3]]},{"n":"Restaurant / pizzeria","a":"restaurant restaurants pizzeria pizza trattoria sushi burger steakhouse food","L":["Reservations","Takeout and delivery orders","Dining room service","Menu and prices","Reviews and social media"],"P":[[0,"The phone rings in the middle of service",4],[1,"Orders taken wrong over the phone",3],[3,"The menu has to be updated everywhere",1],[4,"Few new reviews",1],[4,"Social media untouched for weeks",3]]},{"n":"Bar / café","a":"bar cafe coffee pastry bakery gelato ice cream pub","L":["Counter and breakfast","Supplier orders","Lunches and group orders","Events and happy hours","Social media"],"P":[[1,"Supplier orders done from memory",2],[2,"Group orders over the phone",2],[3,"Nobody knows about the events",2],[4,"Social media updated whenever",3]]},{"n":"Beauty salon","a":"beautician beauty aesthetics spa nail nails","L":["Bookings","Client records","Treatments","Packages and memberships","Client loyalty"],"P":[[0,"Bookings scattered across phone, DMs and WhatsApp",5],[0,"Clients who don't show up",2],[1,"Client records on paper",2],[3,"Packages counted by hand",1],[4,"Clients who don't come back",2]]},{"n":"Hair salon / barber","a":"barber barbers barbershop hairdresser hairdressers hair salon stylist","L":["Bookings","Service","Checkout","Products","Social media"],"P":[[0,"I answer the phone with scissors in hand",4],[0,"Gaps in the calendar from no-shows",2],[3,"Product stock by guesswork",1],[4,"Nobody posts our work",3]]},{"n":"Gym / sports center","a":"gym gyms fitness crossfit padel pool swimming personal trainer sports","L":["New members","Memberships and payments","Classes and bookings","Workout plans","Renewals"],"P":[[0,"Leads from social media I never call back",3],[1,"Chasing people who haven't paid",3],[2,"Classes full or empty without knowing",2],[4,"Members who don't renew",2]]},{"n":"B&B / hotel / vacation rental","a":"b&b bed and breakfast hotel inn vacation rental guesthouse rooms accommodation","L":["Bookings","Questions before arrival","Check-in","The stay","Reviews"],"P":[[0,"Booking site commissions add up",1],[1,"Guest messages at all hours",4],[2,"Check-in and documents by hand",2],[4,"Reviews left to chance",1]]},{"n":"Accounting firm","a":"accountant accountants accounting bookkeeper tax advisor","L":["Client requests","Collecting documents","Bookkeeping","Tax deadlines","Client updates"],"P":[[1,"Documents arrive late and incomplete",5],[0,"Emails and calls for simple questions",4],[3,"Deadlines to track client by client",3],[4,"Newsletters nobody reads",1]]},{"n":"Law firm","a":"lawyer lawyers attorney legal law","L":["First contact","Consultation","Cases and files","Hearings and deadlines","Client updates"],"P":[[0,"Inquiries that aren't cases for me",3],[2,"Documents scattered across email and chats",2],[3,"Deadlines in a paper planner",2],[4,"Clients calling to ask where things stand",3]]},{"n":"Auto repair / body shop / car wash","a":"auto repair mechanic garage body shop tires tyres car wash electrician inspection","L":["Requests and quotes","Damage assessment and insurance","Check-in and loaner cars","Repair","Pickup and payment","Reminders and reviews"],"P":[[0,"The phone rings while I'm working",4],[0,"Quote requests with photos on WhatsApp, at all hours",3],[0,"Quotes that never turn into jobs",2],[1,"Paperwork, adjusters and insurers to chase",3],[2,"Loaner cars and appointments juggled by hand",2],[4,"“Is my car ready?” over the phone",2],[5,"Inspections and services to remember",2],[5,"Few new customers from Google and social media",2]]},{"n":"Shop / retail business","a":"shop store retail clothing hardware optician perfume boutique packaging","L":["Shop window and social media","Customer questions","Sales","Stock","Regular customers"],"P":[[0,"No consistency on social media",3],[1,"Same questions about prices and availability",3],[3,"Stock checked by hand",2],[4,"Customers who don't come back",1]]},{"n":"Physical therapist / osteopath","a":"physical therapy physiotherapy physiotherapist physio osteopath rehabilitation massage therapist","L":["Bookings","First assessment","Sessions","Home exercises","Check-ups"],"P":[[0,"I answer the phone between patients",4],[0,"Sessions canceled at the last minute",2],[3,"Exercises explained out loud get forgotten",2],[4,"Patients who don't come back for check-ups",1]]},{"n":"Construction company / tradesperson","a":"construction builder contractor plumber electrician tradesman renovation windows doors hvac plumbing heating","L":["Quote requests","Site visit","Quote","Job site","Job completion"],"P":[[0,"Unclear requests",3],[2,"Quotes keep me up at night",4],[3,"Keeping the client updated on the job",2],[4,"Few projects shown online",2]]},{"n":"Psychologist / psychotherapist","a":"psychologist psychologists psychotherapist psychotherapy counselor therapist","L":["First contact","First session","Sessions","Calendar and payments","Getting known"],"P":[[0,"I answer the phone between sessions",3],[3,"Reschedules and cancellations by text",2],[3,"Invoices and receipts at month's end",2],[4,"I have no time to get my name out there",2]]},{"n":"Veterinarian","a":"vet vets veterinarian veterinary clinic animals pets","L":["Bookings","Visit","Vaccines and boosters","Reports and prescriptions","Shop and products"],"P":[[0,"The phone never stops ringing",5],[2,"Vaccines and boosters tracked by hand",3],[3,"Owners calling about their documents",2],[4,"Food orders placed on the spot",1]]},{"n":"Pharmacy / drugstore","a":"pharmacy pharmacies drugstore chemist health","L":["Counter","Service bookings","Orders and pickups","Promotions","Social media and Google"],"P":[[1,"Services booked verbally",2],[2,"Customers to notify when their product arrives",3],[3,"Few people know about the promotions",2],[4,"Neglected Google Business Profile",1]]},{"n":"Dance / music school","a":"dance music dancing singing academy lessons classes school","L":["Enrollment","Classes and schedules","Monthly fees","Messages to families","Social media"],"P":[[0,"Information requests at all hours",3],[2,"Chasing people who haven't paid their fees",3],[3,"Notices to families across countless WhatsApp groups",2],[4,"Recital videos that stay on the phone",2]]},{"n":"Travel agency","a":"travel trip trips tour operator holidays vacations cruises","L":["Requests","Quotes","Booking","Before departure","After the trip"],"P":[[0,"Vague requests that never become trips",4],[1,"Quotes that eat up hours",5],[3,"Documents and reminders sent by hand",2],[4,"Customers who don't come back",1]]},{"n":"Insurance agency","a":"insurance insurer broker policies policy","L":["New leads","Quotes","Contracts and documents","Deadlines and renewals","Claims"],"P":[[1,"Quotes that always ask for the same data",4],[2,"Documents arriving in bits and pieces",3],[3,"Deadlines to track client by client",3],[4,"Clients calling about their claim",2]]},{"n":"Driving school","a":"driving school schools license licence lessons","L":["Enrollment","Theory","Driving lessons","Exams","Payments"],"P":[[0,"Always the same questions about costs and timing",4],[2,"Driving lesson schedule juggled by hand",4],[3,"Exam documents to chase",2],[4,"Installments to remember",2]]},{"n":"Winery / farm stay","a":"winery wineries wine cellar vineyard farmhouse agritourism agriturismo estate farm","L":["Visits and tastings","Sales","Events","Regular customers","Telling your story"],"P":[[0,"Tastings booked over the phone",3],[1,"Customer orders taken verbally",2],[3,"Customers who buy once and disappear",1],[4,"Nobody tells the winery's story",3]]},{"n":"Other business","a":"","L":["Inquiries","Replies","Appointments","The work itself","Afterwards"],"P":[[1,"I keep answering the same questions",4],[2,"Calendar managed by hand",2],[4,"Customers who don't come back",1]]}];
+const WA = "393394052935";
+/* PRENOTAZIONE CALL. Incolla qui il link della pagina di prenotazione dell'agenzia.
+   Come si crea (2 minuti): su cal.com crea l'account, collega Google Calendar (così l'appuntamento
+   arriva da solo su telefono e computer), crea un tipo di evento "Call conoscitiva" da 30 minuti,
+   con Google Meet, e copia il link, es. https://cal.com/NOME/call-conoscitiva.
+   Funziona anche con "Pianificazione appuntamenti" di Google Calendar o con Calendly (il link si apre così com'è).
+   Con cal.com nome e riassunto delle risposte vengono precompilati. Se resta vuoto, il cliente ti scrive su WhatsApp. */
+const PRENOTA_URL = "";
+/* SALVATAGGIO PROTETTO. Le risposte vanno anche alla funzione del progetto Supabase dell'agenzia (server UE),
+   così arrivano da sole nella Mappa Call Live. Nessuna chiave qui: la funzione è pubblica e accetta solo
+   questo questionario. Se non risponde entro 8 secondi non succede niente: resta l'invio su WhatsApp. */
+const SALVA_URL = "https://udubhzamghhlkxgepmmc.supabase.co/functions/v1/questionario-ricevi";
+const SANITA = /dental|medical|dietitian|nutritionist|physical therap|osteopath|psycholog|veterinar|pharmac|other business/i;
+const GOALS = [["clienti","More customers","New people choosing you"],["visibilita","More visibility","Being found online and on social media"],["tempo","Save time","More hours for you and for the real work"],["ordine","More order","Fewer mistakes, forgotten tasks and paperwork"],["ritorno","Customers who come back","Follow-ups, loyalty, word of mouth"],["messaggi","Fewer repetitive messages","Calls and chats that are always the same"]];
+const OPZ = {
+  team:["Just me","2-3 people","4-10 people","More than 10"],
+  can:["Phone","WhatsApp","Instagram / Facebook","Email","Website","In person","Portals and platforms"],
+  str:["Paper planner","Excel or spreadsheets","Management software","WhatsApp and memory","Nothing in particular"],
+  tempi:["Right away","Within 1-3 months","Still thinking about it"],
+  decide:["Just me","With a business partner","With my family","With other people"],
+  pag:["All at once","Monthly installments","Either is fine"],
+  iva:["To me as a private individual","To my company","Self-employed professional (standard tax regime)","Flat-rate tax regime (regime forfettario)","I don't know"]
+};
+const ORE = [["Less than 1 hour",1],["1-3 hours",2],["3-5 hours",4],["More than 5 hours",6]];
+const STEPS = 12, LAST_Q = 10;
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const norm = s => String(s).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
+const stor = { get(k){ try { return localStorage.getItem(k); } catch(e){ return null; } }, set(k,v){ try { localStorage.setItem(k,v); } catch(e){} } };
+
+function normGest(g) {
+  const b = { serve:null, oggi:null, pannello:[], perdite:[], chi:null, persone:null, dove:[], dati:null };
+  if (!g || typeof g !== "object" || Array.isArray(g)) return b;
+  ["serve","oggi","chi","persone","dati"].forEach(k => { b[k] = typeof g[k] === "string" ? g[k] : null; });
+  ["pannello","perdite","dove"].forEach(k => { b[k] = Array.isArray(g[k]) ? g[k].filter(x => typeof x === "string") : []; });
+  if (!["Yes","Not sure","No"].includes(b.serve)) b.serve = null;
+  return b;
+}
+const PK_VALORI = ["essenziale", "professionale", "completo", "non-so"];
+let A = { auto:{ id:null, i:0, pezzi:{}, dom:{}, scelta:null }, s:null, ob:[], team:null, can:[], str:[], lav:[], prob:{}, vocale:false, tempi:null, decide:null, budget:"Let's talk about it on the call", pk:null, pag:null, iva:null, gest:{ serve:null, oggi:null, pannello:[], perdite:[], chi:null, persone:null, dove:[], dati:null } };
+try { const d = JSON.parse(stor.get("qpc:bozza-en") || "null"); if (d && d.A && typeof d.A === "object") { A = Object.assign(A, d.A); ["ob","can","str","lav"].forEach(k => { if (!Array.isArray(A[k])) A[k] = []; }); if (!A.prob || typeof A.prob !== "object" || Array.isArray(A.prob)) A.prob = {}; Object.keys(A.prob).forEach(k => { if (!A.prob[k] || typeof A.prob[k] !== "object") delete A.prob[k]; }); ["team","tempi","decide","pag","iva"].forEach(k => { if (A[k] != null && typeof A[k] !== "string") A[k] = null; }); A.budget = "Let's talk about it on the call"; if (!PK_VALORI.includes(A.pk)) A.pk = null; A.vocale = A.vocale === true; A.gest = normGest(A.gest); if (A.s && !SETTORI.some(x => x.n === A.s)) A.s = null; setTimeout(() => { Object.entries(d.f || {}).forEach(([k,v]) => { const el = $(k); if (el && typeof v === "string") el.value = v; }); try { migraGest(A); } catch (er) {} if (A.s) pickTipo(A.s, true); $("vocaleBtn").setAttribute("aria-pressed", !!A.vocale); }, 0); } } catch(e) {}
+const ALIAS_EXTRA = { "Shop / retail business":"bakery butcher florist flowers tobacconist wine shop laundry grocery clothing optician jewelry hardware bookstore", "Hair salon / barber":"hairstylist haircut hairdresser", "Psychologist / psychotherapist":"therapist counseling therapy", "Law firm":"attorney lawyer legal", "Pharmacy / drugstore":"pharmacist", "Beauty salon":"beautician nail nails spa", "B&B / hotel / vacation rental":"bnb airbnb guesthouse farm stay", "Restaurant / pizzeria":"trattoria sushi pub diner", "Bar / café":"pastry gelato bakery croissant", "Dietitian / nutritionist":"dietician diet", "Physical therapist / osteopath":"physiotherapist massage" };
+const stem = w => w.length > 4 ? w.replace(/[aeiou]$/, "") : w;
+const FIELDS = ["fNome","fAtt","fAltroTipo","fCitta","fObAltro","fIg","fSito","fLavAltro","fProbAltro","fMagia","fProvato","fGestPerdite","fGestNonManchi","fTel"];
+let saveT; function bozza(){ clearTimeout(saveT); saveT = setTimeout(() => { const f = {}; FIELDS.forEach(k => f[k] = $(k).value); stor.set("qpc:bozza-en", JSON.stringify({ A, f })); }, 300); }
+document.addEventListener("input", () => { if (cur < 11) bozza(); });
+
+const sett = () => SETTORI.find(s => s.n === A.s) || SETTORI[SETTORI.length - 1];
+const v = id => $(id).value.trim();
+const taglia = (t, n) => Array.from(String(t)).slice(0, n).join("");
+
+/* chips semplici */
+function chips(el, list, key, many) {
+  el.innerHTML = list.map(x => `<button type="button" class="chip" aria-pressed="false" data-v="${esc(x)}">${esc(x)}</button>`).join("");
+  const sync = () => el.querySelectorAll(".chip").forEach(b => b.setAttribute("aria-pressed", many ? A[key].includes(b.dataset.v) : A[key] === b.dataset.v));
+  el.addEventListener("click", e => { const b = e.target.closest(".chip"); if (!b) return; const x = b.dataset.v;
+    if (many) A[key] = A[key].includes(x) ? A[key].filter(y => y !== x) : [...A[key], x]; else A[key] = A[key] === x ? (key === "budget" ? "Let's talk about it on the call" : null) : x;
+    sync(); bozza(); });
+  sync(); return sync;
+}
+const syncs = [];
+document.querySelectorAll("[data-one]").forEach(el => syncs.push(chips(el, OPZ[el.dataset.one], el.dataset.one, false)));
+document.querySelectorAll("[data-many]").forEach(el => syncs.push(chips(el, OPZ[el.dataset.many], el.dataset.many, true)));
+setTimeout(() => syncs.forEach(f => f()), 0);
+
+/* ramo facoltativo: gestionale */
+const G_GEN = ["Customers","Appointments","Payments and income","Invoices and receipts","Stock and products","Suppliers","Staff and shifts","Documents","Statistics"];
+const G_LOSS = ["I look for things in several places","I write the same things twice","I forget deadlines and follow-ups","I don't know how much I really bring in","I chase payments","Messy calendar and appointments","Documents scattered everywhere"];
+/* per settore: [voci tipiche (max 6), perdite di tempo tipiche (2), voci generiche da nascondere perché doppie, perdite generiche da nascondere perché doppie] */
+const GEST = {
+  "Car dealership":[["Cars for sale","Leads and negotiations","Test drives and quotes","Used car valuation (trade-ins)","Sales contracts and documents","Service and inspection reminders"],["Leads from several listing sites to combine","Interested leads nobody calls back in time"],["Customers","Appointments","Stock and products","Documents"],["Documents scattered everywhere"]],
+  "Real estate agency":[["Properties in the portfolio","Sales mandates and expiry dates","Who's looking for a home and what they want","Viewings and appointments","Listings on property sites","Commissions"],["Leads from property sites to sort","Requests and properties matched by hand"],["Customers","Appointments","Stock and products","Suppliers"],[]],
+  "Patronato / CAF (welfare and tax assistance)":[["Cases in progress","Appointments","Client documents","Deadlines","Mandates and proxies","Signatures and forms"],["Documents that are always missing","Calls asking where the case stands"],["Documents","Stock and products","Suppliers"],["Documents scattered everywhere"]],
+  "Dental practice":[["Patient records","Dental chart","Treatment plans and quotes","Calendar by chair","Recalls and reminders","Installment payments"],["Patients who don't show up","Recalls done by hand"],["Customers","Appointments","Payments and income"],["I forget deadlines and follow-ups"]],
+  "Medical practice / outpatient clinic":[["Patient records","Calendar by doctor and room","Online booking","Patient reminders","Reports and certificates","Recalls and check-ups"],["Cancellations and gaps in the calendar","Forms and consents on paper"],["Customers","Appointments","Suppliers"],["Messy calendar and appointments"]],
+  "Dietitian / nutritionist":[["Patient records","Meal plans","Measurements and weight over time","Calendar and check-ups","App or area for the patient","Shopping lists and recipes"],["Plans made by hand from scratch","Patients who disappear between check-ups"],["Customers","Appointments","Stock and products","Suppliers","Staff and shifts"],[]],
+  "Restaurant / pizzeria":[["Table reservations","Dining room and kitchen tickets","Takeout and delivery orders","Menu and prices","Cash register and receipts","Ingredients and cost per dish"],["Reservations scattered across phone and messages","Orders from delivery apps kept separate"],["Appointments","Payments and income","Stock and products"],["Messy calendar and appointments"]],
+  "Bar / café":[["Cash register and receipts","Supplier orders","Supplies","Events and evenings","Group orders and lunches","Loyalty cards and promotions"],["Supplies checked by eye","Supplier orders done from memory"],["Appointments","Payments and income","Stock and products","Suppliers"],["Messy calendar and appointments"]],
+  "Beauty salon":[["Client records","Calendar by beautician and room","Online booking","Packages and memberships","Client reminders","Products in stock"],["Clients who don't show up","Packages and sessions counted by hand"],["Customers","Appointments","Stock and products"],[]],
+  "Hair salon / barber":[["Calendar for each stylist","Online booking","Client records","WhatsApp reminders","Cash register and income","Products sold"],["Gaps in the calendar from no-shows","Clients to remind about their next cut"],["Customers","Appointments","Payments and income","Stock and products"],["Messy calendar and appointments"]],
+  "Gym / sports center":[["Members","Memberships and renewals","Classes and bookings","Entry check","Automatic billing","Workout plans"],["Who hasn't paid their installment","Inactive or expiring members to call back"],["Customers","Appointments","Payments and income"],["I chase payments"]],
+  "B&B / hotel / vacation rental":[["Booking calendar","Connection with Booking and Airbnb","Check-in and guest registration forms","Automatic messages to guests","Cleaning and linen changes","Prices and seasons"],["Bookings from several sites that overlap","Guest messages at all hours"],["Customers","Appointments","Stock and products"],["Messy calendar and appointments"]],
+  "Accounting firm":[["Clients and engagements","Tax deadlines","Client documents","Client portal","Fees and invoicing","Anti-money-laundering checks"],["Documents arriving late and incomplete","Simple questions by email and phone"],["Customers","Documents","Invoices and receipts","Stock and products","Suppliers"],["Documents scattered everywhere"]],
+  "Law firm":[["Cases and files","Hearings and deadlines","Documents for each case","Fees and invoices","Hours spent on each case","Private area for clients"],["Clients asking where things stand","Appointments and hearings in different calendars"],["Customers","Documents","Invoices and receipts","Stock and products","Suppliers"],["Documents scattered everywhere","Messy calendar and appointments"]],
+  "Auto repair / body shop / car wash":[["Cars being worked on","Quotes","Insurance paperwork","Spare parts","History by license plate","Inspections and services to remember"],["Quotes that don't turn into jobs","Customers calling to ask if the car is ready"],["Stock and products"],["I forget deadlines and follow-ups"]],
+  "Shop / retail business":[["Cash register and receipts","Products, sizes and prices","Stock and inventory","Supplier orders","Customers with loyalty cards","Promotions and discounts"],["Sold-out products I notice too late","Prices and availability checked by hand"],["Customers","Appointments","Stock and products","Suppliers"],[]],
+  "Physical therapist / osteopath":[["Patient records","Treatment cycles","Exercise program","Calendar and reminders","Online booking","Measurements and progress"],["Sessions canceled at the last minute","Patients who don't come back for check-ups"],["Customers","Appointments","Stock and products","Suppliers"],[]],
+  "Construction company / tradesperson":[["Job sites and progress","Quotes and cost estimates","Progress reports (SAL)","Hours and crews","Materials and costs","Job site photos and documents"],["Costs and hours discovered only when the job ends","Client to keep updated on the job"],["Appointments","Stock and products","Staff and shifts","Documents"],[]],
+  "Psychologist / psychotherapist":[["Session calendar","Online booking","Patient reminders","Private notes","Receipts and Tessera Sanitaria (health expense reporting)","Video sessions"],["Reschedules and cancellations by text","Receipts to do at month's end"],["Customers","Appointments","Payments and income","Invoices and receipts","Stock and products","Suppliers","Staff and shifts"],[]],
+  "Veterinarian":[["Pet and owner records","Vaccines and boosters","Visits and calendar","Electronic veterinary prescriptions","Medicines and supplies","Reminders to owners"],["Vaccine boosters tracked by hand","Medicines and products checked by hand"],["Customers","Appointments","Documents","Stock and products"],["I forget deadlines and follow-ups"]],
+  "Pharmacy / drugstore":[["Service bookings","Products to pick up","Prescriptions sent in advance","Customer notifications","Loyalty card and rewards","Promotions and coupons"],["Customers to notify one by one","Services booked verbally"],["Appointments"],[]],
+  "Dance / music school":[["Students","Classes, rooms and teachers","Monthly fees","Attendance and make-up classes","Notices to families","Medical certificates and member cards"],["Who hasn't paid the fee","Notices across many WhatsApp groups"],["Customers","Appointments","Payments and income","Stock and products","Suppliers"],["I chase payments"]],
+  "Travel agency":[["Quotes and trip files","Deposits and balances","Departures and passenger lists","Contracts and travel vouchers","Plane, train and ferry tickets","Traveler documents"],["Quotes redone from scratch","Client balances and deadlines to chase"],["Customers","Appointments","Documents","Payments and income","Stock and products"],["I chase payments"]],
+  "Insurance agency":[["Client policies","Expiry dates and renewals","Quotes","Claims","Client documents","Income and commissions"],["The same data requested for every quote","Renewal reminders sent by hand"],["Customers","Appointments","Documents","Payments and income","Stock and products","Suppliers"],["I forget deadlines and follow-ups"]],
+  "Driving school":[["Students","Lessons and instructors","Exams and learner's permit","Installments and payments","Student documents","License renewals and duplicates"],["Driving lesson schedule juggled by hand","Exam and certificate deadlines to remember"],["Customers","Appointments","Payments and income","Documents","Stock and products","Suppliers"],["Messy calendar and appointments","I chase payments","I forget deadlines and follow-ups"]],
+  "Winery / farm stay":[["Visits and tastings","Direct sales and orders","Wine cellar inventory","Room and table bookings","Guest registration and check-in","Regular customers and wine club"],["Bookings taken over the phone","Inventory reconciled by hand with the cellar register"],["Customers","Appointments","Stock and products"],[]],
+  "Other business":[["Subscriptions and packages","Jobs and projects"],[],[],[]]
+};
+const G_OGGI = ["Paper and notebook","Excel or spreadsheets","WhatsApp and memory","Another program","Nothing in particular"];
+const G_CHI = ["Just me","Me and a colleague","The whole team","My customers too"];
+const G_PERS = ["1","2-3","4-10","More than 10"];
+const G_DOVE = ["Computer","Phone","Tablet"];
+const G_DATI = ["Yes, Excel or spreadsheets","Yes, address book or contacts","Yes, from another program","No, starting from scratch"];
+const gOpts = s => { const x = GEST[s.n] || GEST["Other business"]; const u = a => a.filter((t, i) => a.indexOf(t) === i); return { p:u([...x[0], ...G_GEN.filter(t => !(x[2] || []).includes(t))]), l:u([...x[1], ...G_LOSS.filter(t => !(x[3] || []).includes(t))]) }; };
+/* English version: drafts use their own storage key (qpc:bozza-en), so there are no old labels to migrate. */
+const MIGRA = {};
+const mig1 = (lista, opzioni, mappa) => lista.map(x => opzioni.includes(x) ? x : (Object.prototype.hasOwnProperty.call(mappa, x) ? mappa[x] : x)).filter((x, i, a) => x && a.indexOf(x) === i);
+function migraGest(a) {
+  const o = gOpts({ n:a.s }), m = MIGRA[a.s] || {}, g = a.gest;
+  const persi = [...(g.pannello || []).filter(x => !o.p.includes(x) && !(m.p || {})[x]), ...(g.perdite || []).filter(x => !o.l.includes(x) && !(m.l || {})[x])];
+  g.pannello = mig1(g.pannello, o.p, m.p || {}); g.perdite = mig1(g.perdite, o.l, m.l || {});
+  /* le scelte vecchie senza equivalente non si perdono: finiscono nel campo libero */
+  if (persi.length) { const t = [g.libero || "", persi.join(", ")].filter(Boolean).join("; "); g.libero = t.slice(0, 300); }
+}
+function gSync(el, key, many) { el.querySelectorAll(".chip").forEach(b => b.setAttribute("aria-pressed", many ? A.gest[key].includes(b.dataset.v) : A.gest[key] === b.dataset.v)); }
+function gDraw(el, list, key, many) { el.innerHTML = list.map(x => `<button type="button" class="chip" aria-pressed="false" data-v="${esc(x)}">${esc(x)}</button>`).join(""); gSync(el, key, many); }
+function gShow() { $("gBranch").hidden = !(A.gest.serve === "Yes" || A.gest.serve === "Not sure"); }
+[["cGServe","serve",["Yes","Not sure","No"],false],["cGOggi","oggi",G_OGGI,false],["cGChi","chi",G_CHI,false],["cGPersone","persone",G_PERS,false],["cGDove","dove",G_DOVE,true],["cGDati","dati",G_DATI,false],["cGPannello","pannello",[],true],["cGPerdite","perdite",[],true]].forEach(([id, key, list, many]) => {
+  const el = $(id); if (list.length) gDraw(el, list, key, many);
+  el.addEventListener("click", e => { const b = e.target.closest(".chip"); if (!b) return; const x = b.dataset.v, g = A.gest;
+    if (many) g[key] = g[key].includes(x) ? g[key].filter(y => y !== x) : [...g[key], x]; else g[key] = g[key] === x ? null : x;
+    gSync(el, key, many); if (key === "serve") gShow(); bozza(); });
+  syncs.push(() => { gSync(el, key, many); gShow(); });
+});
+function renderGest() {
+  const o = gOpts(sett()), g = A.gest;
+  g.pannello = g.pannello.filter(x => o.p.includes(x)); g.perdite = g.perdite.filter(x => o.l.includes(x));
+  gDraw($("cGPannello"), o.p, "pannello", true); gDraw($("cGPerdite"), o.l, "perdite", true); gShow();
+}
+const gTesto = g => g.serve === "No" ? "No" : [g.serve, g.oggi && "Today: " + g.oggi, g.pannello.length && "In the dashboard: " + g.pannello.join(", "), (g.perdite.length || g.libero) && "I lose time: " + [...g.perdite, g.libero].filter(Boolean).join(", "), g.chi && "Used by: " + g.chi + (g.persone ? " (" + g.persone + " people)" : ""), g.dove.length && "From: " + g.dove.join(", "), g.dati && "Data: " + g.dati, g.nonManchi && "Must have: " + g.nonManchi].filter(Boolean).join(" · ");
+
+
+/* obiettivi in ordine */
+function renderGoals() {
+  $("goals").innerHTML = GOALS.map(([k,t,d]) => { const i = A.ob.indexOf(k);
+    return `<button type="button" class="card" data-k="${k}" aria-pressed="${i >= 0}"><span class="n">${i >= 0 ? i + 1 : ""}</span><b>${t}</b><span>${d}</span></button>`; }).join("");
+}
+$("goals").addEventListener("click", e => { const b = e.target.closest(".card"); if (!b) return; const k = b.dataset.k;
+  A.ob = A.ob.includes(k) ? A.ob.filter(x => x !== k) : [...A.ob, k]; renderGoals(); bozza(); });
+
+/* tipo di attività */
+let opts = [], act = 0;
+function filtra(q) {
+  const parole = norm(q.trim()).split(/\s+/).filter(Boolean).map(stem);
+  opts = SETTORI.filter(s => { const t = norm(s.n + " " + s.a + " " + (ALIAS_EXTRA[s.n] || "")); return !parole.length || parole.every(w => t.includes(w)); });
+  if (parole.length && !opts.some(s => s.n === "Other business")) opts.push(SETTORI[SETTORI.length - 1]);
+  act = 0;
+  $("tipoList").innerHTML = opts.map((s, i) => `<button type="button" class="opt ${i === act ? "act" : ""}" data-i="${i}" role="option">${esc(s.n)}</button>`).join("");
+  $("tipoList").hidden = !opts.length;
+}
+function pickTipo(n, quiet) {
+  if (A.s === n || settorePrima === n) quiet = true;
+  settorePrima = null;
+  A.s = n; $("tipoList").hidden = true; $("fTipo").value = n; $("tipoName").textContent = n; $("tipoPicked").hidden = false;
+  $("altroBox").hidden = n !== "Other business";
+  document.querySelectorAll(".san").forEach(x => x.hidden = !SANITA.test(n));
+  if (!quiet) { A.lav = []; A.prob = {}; }
+  bozza();
+}
+$("fTipo").addEventListener("focus", e => filtra(e.target.value));
+let settorePrima = null;
+$("fTipo").addEventListener("input", e => { if (A.s) settorePrima = A.s; A.s = null; $("tipoPicked").hidden = true; filtra(e.target.value); });
+$("fTipo").addEventListener("keydown", e => {
+  if ($("tipoList").hidden || !opts.length) return;
+  if (e.key === "ArrowDown" || e.key === "ArrowUp") { e.preventDefault(); act = (act + (e.key === "ArrowDown" ? 1 : -1) + opts.length) % opts.length; $("tipoList").querySelectorAll(".opt").forEach((b, i) => b.classList.toggle("act", i === act)); }
+  else if (e.key === "Enter") { e.preventDefault(); pickTipo(opts[act].n); }
+  else if (e.key === "Escape") $("tipoList").hidden = true;
+});
+$("tipoList").addEventListener("mousedown", e => { const b = e.target.closest(".opt"); if (b) { e.preventDefault(); pickTipo(opts[Number(b.dataset.i)].n); } });
+$("fTipo").addEventListener("blur", () => setTimeout(() => { $("tipoList").hidden = true; }, 150));
+
+/* passaggi e problemi del settore */
+function renderLav() {
+  const s = sett();
+  $("lavTitle").textContent = A.s && A.s !== "Other business" ? "A workday at " + (v("fAtt") || "your business") : "Your workday";
+  $("cLav").innerHTML = s.L.map((t, i) => `<button type="button" class="chip" data-i="${i}" aria-pressed="${A.lav.includes(i)}">${esc(t)}</button>`).join("");
+}
+$("cLav").addEventListener("click", e => { const b = e.target.closest(".chip"); if (!b) return; const i = Number(b.dataset.i);
+  A.lav = A.lav.includes(i) ? A.lav.filter(x => x !== i) : [...A.lav, i]; b.setAttribute("aria-pressed", A.lav.includes(i)); bozza(); });
+function renderProbs() {
+  const s = sett();
+  $("probs").innerHTML = s.P.map((p, i) => { const st = A.prob[i];
+    return `<div class="prob ${st ? (st.si ? "si" : "no") : ""}" data-i="${i}">
+      <div class="t"><q>${esc(p[1])}</q></div>
+      <div class="yn"><button type="button" class="chip" data-a="si" aria-pressed="${!!(st && st.si)}">Yes, it happens to me</button><button type="button" class="chip" data-a="no" aria-pressed="${!!(st && !st.si)}">No</button></div>
+      <div class="hours"><small>Roughly how much time a week?</small><div class="chips">${ORE.map((o, k) => `<button type="button" class="chip" data-o="${k}" aria-pressed="${!!(st && st.o === k)}">${o[0]}</button>`).join("")}</div></div>
+    </div>`; }).join("");
+}
+$("probs").addEventListener("click", e => { const b = e.target.closest(".chip"); if (!b) return; const card = b.closest(".prob"); const i = Number(card.dataset.i);
+  const st = A.prob[i] || {};
+  if (b.dataset.a) { st.si = b.dataset.a === "si"; if (!st.si) delete st.o; }
+  else if (b.dataset.o != null) st.o = Number(b.dataset.o);
+  A.prob[i] = st; renderProbs(); bozza(); });
+$("vocaleBtn").addEventListener("click", () => { A.vocale = !A.vocale; $("vocaleBtn").setAttribute("aria-pressed", A.vocale); bozza(); });
+
+/* =====================================================================
+   PACCHETTI — stessa logica della Mappa (pzsrc/pzlogic.js e pzview.js), SENZA prezzi, rate, canoni o totali.
+   PK_S = per ogni settore le soluzioni della Mappa (SETTORI[].S) ridotte a [id del catalogo, [indici dei problemi che risolvono]].
+   I nomi dei servizi sono tradotti in id come fa idGeneratore() nella Mappa (sito → sito2, gestionale → gest1, social e video → vf1).
+   Gli indici dei problemi sono gli stessi di SETTORI[].P qui sopra. Le frasi PK_RIGA sono le PZ_RIGA della Mappa.
+   ===================================================================== */
+const PK_S = {
+ "Car dealership":[["aut",[0]],["ass",[1,2]],["gest1",[3,4]]],
+ "Real estate agency":[["ass",[0,2]],["vf1",[1,4]],["gest1",[3]]],
+ "Patronato / CAF (welfare and tax assistance)":[["ass",[0]],["aut",[1]],["gest1",[2,3]]],
+ "Dental practice":[["ass",[0,1]],["gest1",[2,4]],["pren",[3]]],
+ "Medical practice / outpatient clinic":[["pren",[0]],["aut",[1,2]],["pren",[3]]],
+ "Dietitian / nutritionist":[["ass",[0]],["gest1",[1,2]],["vf1",[3]]],
+ "Restaurant / pizzeria":[["pren",[0,1,2]],["aut",[3]],["vf1",[4]]],
+ "Bar / café":[["gest1",[0]],["pren",[1]],["vf1",[2,3]]],
+ "Beauty salon":[["pren",[0,1]],["gest1",[2,3]],["aut",[4]]],
+ "Hair salon / barber":[["pren",[0,1]],["gest1",[2]],["vf1",[3]]],
+ "Gym / sports center":[["ass",[0]],["gest1",[1,2]],["aut",[3]]],
+ "B&B / hotel / vacation rental":[["sito2",[0]],["ass",[1,2]],["aut",[3]]],
+ "Accounting firm":[["aut",[0]],["ass",[1,3]],["pren",[2]]],
+ "Law firm":[["ass",[0]],["gest1",[1,2]],["pren",[3]]],
+ "Auto repair / body shop / car wash":[["ass",[0,1,5]],["aut",[2]],["gest1",[3,4]],["aut",[6]],["goo",[7]]],
+ "Shop / retail business":[["vf1",[0]],["ass",[1]],["gest1",[2,3]]],
+ "Physical therapist / osteopath":[["pren",[0,1]],["gest1",[2]],["aut",[3]]],
+ "Construction company / tradesperson":[["aut",[0]],["aut",[1,2]],["vf1",[3]]],
+ "Psychologist / psychotherapist":[["pren",[0,1]],["gest1",[2]],["vf1",[3]]],
+ "Veterinarian":[["ass",[0]],["aut",[1]],["gest1",[2,3]]],
+ "Pharmacy / drugstore":[["pren",[0]],["ass",[1]],["vf1",[2,3]]],
+ "Dance / music school":[["ass",[0]],["gest1",[1,2]],["vf1",[3]]],
+ "Travel agency":[["ass",[0]],["aut",[1,2]],["aut",[3]]],
+ "Insurance agency":[["aut",[0,1]],["pren",[2]],["ass",[3]]],
+ "Driving school":[["ass",[0]],["gest1",[1,3]],["aut",[2]]],
+ "Winery / farm stay":[["pren",[0]],["pren",[1]],["vf1",[2,3]]],
+ "Other business":[["ass",[0,1]],["aut",[2]]]
+};
+const PK_RIGA = {
+  sito2: "Professional website with services, reviews and scroll animations",
+  gest1: "Calendar, customer records, deposits and reminders in one dashboard",
+  gest2: "Full dashboard: packages, renewals, staff, stock and checkout",
+  pren: "Online booking with automatic WhatsApp reminders",
+  aut: "Repetitive tasks that run on their own: follow-ups, quotes, documents",
+  ass: "Automatic replies on WhatsApp, even at night",
+  goo: "A well-kept Google Business Profile: photos, categories and review replies",
+  pag: "Social page set up properly: name, bio, link and cover images",
+  vf1: "8 social posts a month, based on real customer questions"
+};
+const PK_FISSE = ["Support after delivery, from a real person", "We show you how to use everything, step by step"];
+const PK_NOMI = { base: ["Essential", "To remove the heaviest problem right away", "essenziale"], cons: ["Professional", "Everything you need to work better", "professionale"], tutto: ["Complete", "For those who want it all, worry-free", "completo"] };
+const PK_NOMI_N = { 1: ["tutto"], 2: ["base", "tutto"], 3: ["base", "cons", "tutto"] };
+const PK_GRUPPO = { sito2: "sito", gest1: "gest", gest2: "gest", pren: "auto", aut: "auto", ass: "auto", goo: "vis", pag: "vis", vf1: "vf" };
+const PK_CORRELATI = { sito: ["goo"], vis: ["goo"], auto: ["ass"], gest: ["ass"], vf: ["pag"] };
+const PK_GRANDE = /package|membership|subscription|stock|staff|shift|cash register/i;
+const ORE_MESE = 4.3;
+
+/* dai problemi segnati dal cliente ai 1-3 pacchetti a scalare */
+function pkCalcola() {
+  const s = sett(), tab = PK_S[s.n] || [];
+  const pr = Object.entries(A.prob).filter(([, x]) => x && x.si).map(([k, x]) => { const i = Number(k); if (!s.P[i]) return null;
+    return { i, t: s.P[i][1], h: x.o != null && ORE[x.o] ? ORE[x.o][1] : s.P[i][2], ids: [...new Set(tab.filter(z => z[1].includes(i)).map(z => z[0]))] }; })
+    .filter(Boolean).sort((a, b) => b.h - a.h || a.i - b.i);
+  const out = { pr, piani: [], righe: [], gancio: null, voci: [] };
+  if (!pr.length) return out;
+  const seq = [], presi = new Set();
+  const marg = id => pr.reduce((t, p) => t + (!presi.has(p.i) && p.ids.includes(id) ? p.h : 0), 0);
+  const metti = id => { if (!seq.includes(id)) { seq.push(id); return true; } return false; };
+  const segna = id => pr.forEach(p => { if (p.ids.includes(id)) presi.add(p.i); });
+  /* si parte dal servizio che risolve il problema più pesante (il gancio), poi uno per volta in ordine di ore ancora da risolvere */
+  const con = pr.filter(p => p.ids.length);
+  if (con.length) {
+    const top = con.reduce((a, b) => b.h > a.h ? b : a); out.gancio = top;
+    const primo = [...top.ids].sort((a, b) => marg(b) - marg(a))[0]; metti(primo); segna(primo);
+    const cand = [...new Set(con.flatMap(p => p.ids))];
+    for (;;) { const best = cand.map((id, n) => ({ id, n, h: marg(id) })).filter(x => x.h > 0).sort((a, b) => b.h - a.h || a.n - b.n)[0];
+      if (!best) break; metti(best.id); segna(best.id); }
+  }
+  /* gestionale chiesto («Sì» dopo il primo servizio, quindi dal piano centrale; «Non so» solo nel completo) */
+  const gd = A.gest.serve ? gestDati(s) : null, chiesto = !!gd && (gd.serve === "Yes" || gd.serve === "Not sure");
+  if (chiesto) {
+    let ig = seq.findIndex(x => PK_GRUPPO[x] === "gest");
+    if (ig < 0) { if (gd.serve === "Yes" && seq.length) seq.splice(1, 0, "gest1"); else seq.push("gest1"); ig = seq.findIndex(x => PK_GRUPPO[x] === "gest"); }
+    if (gd.pannello.some(v => PK_GRANDE.test(v))) { seq[ig] = "gest2"; pr.forEach(p => { p.ids = p.ids.map(x => x === "gest1" ? "gest2" : x); }); }
+    out.voci = gd.pannello;
+  }
+  /* se i servizi sono meno di 3 non si riescono a fare tre pacchetti a scalare: si aggiungono (al massimo 2) i servizi vicini del listino (prima i correlati, poi scheda Google, assistente, pagina social) */
+  let ex = 0; [...seq].forEach(id => { if (seq.length < 3) (PK_CORRELATI[PK_GRUPPO[id]] || []).forEach(x => { if (ex < 2 && seq.length < 3 && metti(x)) ex++; }); });
+  if (seq.length) ["goo", "ass", "pag"].forEach(x => { if (seq.length < 3) metti(x); });
+  if (!seq.length) return out;
+  const n = seq.length, tagli = n >= 3 ? [1, Math.max(2, Math.ceil(n / 2)), n] : n === 2 ? [1, 2] : [1];
+  const ruoli = PK_NOMI_N[tagli.length];
+  const risolto = (ids, p) => p.ids.some(x => ids.includes(x));
+  out.piani = tagli.map((k, i) => { const ids = seq.slice(0, k), nm = PK_NOMI[ruoli[i]];
+    const fuori = pr.filter(p => !risolto(ids, p));
+    return { id: nm[2], nome: nm[0], perChi: nm[1], ids, hl: tagli.length === 3 && i === 1,
+      ore: Math.round(pr.filter(p => risolto(ids, p)).reduce((t, p) => t + p.h, 0) * ORE_MESE),
+      tutto: !fuori.length, scop: fuori.map(p => p.t), persi: Math.round(fuori.reduce((t, p) => t + p.h, 0) * ORE_MESE) }; });
+  /* righe uguali per tutti i pacchetti: prima il servizio del gancio, poi quelli che risolvono i problemi (dal più pesante), poi gli altri, poi le voci fisse */
+  const peso = id => pr.reduce((t, p) => t + (p.ids.includes(id) ? p.h : 0), 0);
+  const nAut = Math.max(1, Math.min(10, tab.filter(z => z[0] === "aut" && pr.some(p => z[1].includes(p.i))).length));
+  seq.map((id, k) => ({ id, k, w: peso(id) })).sort((a, b) => (b.id === seq[0]) - (a.id === seq[0]) || (b.w > 0) - (a.w > 0) || b.w - a.w || a.k - b.k).forEach(r => {
+    out.righe.push({ t: r.id === "aut" && nAut > 1 ? `${nAut} repetitive tasks that run on their own: follow-ups, quotes, documents` : PK_RIGA[r.id], inc: out.piani.map(p => p.ids.includes(r.id)) });
+    if (PK_GRUPPO[r.id] === "gest" && out.voci.length) out.righe.push({ t: "In the dashboard: " + out.voci.slice(0, 6).join(", ") + (out.voci.length > 6 ? ` and ${out.voci.length - 6} more` : ""), inc: out.piani.map(p => p.ids.includes(r.id)), sub: true });
+  });
+  PK_FISSE.forEach((t, j) => out.righe.push({ t, sep: j === 0, inc: out.piani.map(() => true) }));
+  return out;
+}
+/* disegno delle card (come pzHTML della Mappa, senza prezzi; la card si tocca per sceglierla) */
+function pkHTML(C) {
+  const OK = '<svg viewBox="0 0 20 20" aria-label="Included"><circle cx="10" cy="10" r="10" fill="#34c759"/><path d="M5.8 10.3l2.7 2.7 5.7-6" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  const KO = '<svg viewBox="0 0 20 20" aria-label="Not included"><circle cx="10" cy="10" r="9.25" fill="#fff0ef" stroke="#ffd2cf" stroke-width="1.5"/><path d="M7 7l6 6M13 7l-6 6" fill="none" stroke="#ff3b30" stroke-width="1.8" stroke-linecap="round"/></svg>';
+  const P = C.piani, Rg = C.righe;
+  return `<p class="pk-hook"><b>Let's fix this first:</b> “${esc(C.gancio ? C.gancio.t : C.pr[0].t)}”</p>
+  <div class="pz" style="--n:${P.length};--r:${Rg.length}"><div class="pz-grid" role="group" aria-label="Packages">${P.map((p, i) => `
+    <article class="pz-card ${p.hl ? "hl" : ""}" style="--i:${i}" data-pk="${p.id}">
+      ${p.hl ? '<span class="pz-badge">Most popular</span>' : ""}
+      <header class="pz-h"><h3>${esc(p.nome)}</h3><p>${esc(p.perChi)}</p>
+        <div class="pz-time">${p.ore > 0 ? `<b>Saves you about ${p.ore} hours a month</b>` : ""}
+          ${p.tutto ? '<span class="pz-all">Solves all your problems</span>' : `<span class="pz-left">Still not covered: ${p.scop.map(x => "“" + esc(x) + "”").join(", ")}${p.persi ? ` · about ${p.persi} hours a month still lost` : ""}</span>`}</div></header>
+      <ul class="pz-list">${Rg.map((r, j) => `<li class="${r.inc[i] ? "si" : "no"}${r.sep ? " sep" : ""}${r.sub ? " sub" : ""}" style="--j:${j}">${r.inc[i] ? OK : KO}<span>${esc(r.t)}</span></li>`).join("")}</ul>
+      <div class="pz-cta"><button type="button" class="pz-btn" data-pk="${p.id}" aria-pressed="false">I choose ${esc(p.nome)}</button></div>
+    </article>`).join("")}</div></div>
+  <p class="pk-swipe">Swipe sideways to see the other packages.</p>
+  <div class="chips pk-non"><button type="button" class="chip" data-pk="non-so" aria-pressed="false">Not sure yet, let's talk about it on the call</button></div>`;
+}
+let pkC = null;
+function renderPacchetti() {
+  pkC = pkCalcola();
+  if (A.pk && A.pk !== "non-so" && !pkC.piani.some(p => p.id === A.pk)) A.pk = null;
+  $("pkBox").innerHTML = pkC.piani.length ? pkHTML(pkC)
+    : `<div class="pk-vuoto"><b>Let's talk about it on the call</b><p>You didn't mark any problems to fix, so we won't suggest anything at random. On the call you tell us more about how you work, and together we figure out where it makes sense to start.</p></div>`;
+  $("pkLead").hidden = !pkC.piani.length;
+  pkSync();
+}
+function pkSync() {
+  $("pkBox").querySelectorAll("[data-pk]").forEach(el => { const on = el.dataset.pk === A.pk;
+    if (el.matches(".pz-card")) el.classList.toggle("sel", on);
+    else { el.setAttribute("aria-pressed", on); if (el.matches(".pz-btn")) el.textContent = (on ? "You chose " : "I choose ") + (PK_NOMI[Object.keys(PK_NOMI).find(k => PK_NOMI[k][2] === el.dataset.pk)] || [""])[0]; } });
+}
+$("pkBox").addEventListener("click", e => { const b = e.target.closest("[data-pk]"); if (!b) return; A.pk = A.pk === b.dataset.pk ? null : b.dataset.pk; pkSync(); bozza(); });
+/* sul telefono i pacchetti scorrono di lato: all'apertura si vede quello centrale */
+function pkCentra() {
+  const gr = document.querySelector("#pkBox .pz-grid"), hl = gr && (gr.querySelector(".pz-card.hl") || gr.querySelector(".pz-card:last-child"));
+  if (!hl || gr.scrollWidth <= gr.clientWidth + 2) return;
+  gr.scrollTo({ left: hl.getBoundingClientRect().left - gr.getBoundingClientRect().left + gr.scrollLeft - (gr.clientWidth - hl.offsetWidth) / 2, behavior: "instant" });
+}
+/* dati da mandare: pacchetti proposti, quello scelto e il problema da cui si parte */
+function pkDati() {
+  const C = pkCalcola(), ok = A.pk && (A.pk === "non-so" || C.piani.some(p => p.id === A.pk));
+  return { scelto: ok ? A.pk : null, piani: C.piani.map(p => ({ nome: p.nome, servizi: p.ids, ore: p.ore })), gancio: C.gancio ? C.gancio.t : "" };
+}
+const pkNome = k => k === "non-so" ? "Let's talk about it on the call" : (PK_NOMI[Object.keys(PK_NOMI).find(x => PK_NOMI[x][2] === k)] || [""])[0];
+/* ===================== fine blocco PACCHETTI ===================== */
+
+
+/* ===================== LA TUA AUTOMAZIONE (dal Catalogo automazioni) =====================
+   Se il settore ha un'automazione completa nel catalogo, nella schermata dei pacchetti il cliente la guarda passo per passo
+   sul telefono, dice per ogni pezzo se gli serve, risponde a 2 domande e la conferma. Arriva nel codice come d.auto. */
+const AU_RISP = [["si", "I need it"], ["gia", "I already have it"], ["no", "I don't need it"]];
+const AU_SCELTE = [["si", "Yes, I want it"], ["call", "Let's talk about it on the call"], ["no", "Not interested"]];
+function autoPer() { const Q = window.QA; if (!Q || !A.s) return null; return Q.AUTOMAZIONI.find(a => (a.settoriQ || []).includes(A.s)) || null; }
+function renderAuto() {
+  const box = $("autoBox"), a = autoPer();
+  if (!a) { box.innerHTML = ""; return; }
+  if (A.auto.id !== a.id) A.auto = { id: a.id, i: 0, pezzi: {}, dom: {}, scelta: null };
+  const Q = window.QA, n = a.passi.length, i = Math.max(0, Math.min(n + 1, A.auto.i | 0)), c = Q.acc(a);
+  const testa = `<div class="ab-h"><span class="qa">${Q.tile(a, 52)}</span><div><small>Your automation, step by step</small><b>${esc(a.nome)}</b><span class="f">${esc(a.frase)}</span></div></div>`;
+  let corpo;
+  if (i <= n) {
+    const intro = i === 0, p = intro ? null : a.passi[i - 1], sc = intro ? a.oggi : p[4];
+    const scelto = intro ? null : A.auto.pezzi[i];
+    corpo = `<div class="ab-p"><div class="qa ab-ph" style="--a1:${c[0]};--a2:${c[1]}">${Q.telefono('<div class="sc cur play">' + Q.scena(sc, a, intro) + '</div>')}</div>
+      <div class="ab-t"><div class="ab-n">${intro ? "Before we start" : "Step " + i + " of " + n}</div>
+        <h3>${esc(intro ? "Today, without automation" : p[1])}</h3><p>${esc(intro ? a.problema : p[3])}</p>
+        <span class="ab-g ${intro ? "no" : ""}">${esc(intro ? "Look at the notifications on the phone" : p[5])}</span>
+        ${intro ? "" : `<div class="ab-q">Do you need this?</div><div class="chips" role="group" aria-label="Do you need this?">${AU_RISP.map(([k, t]) => `<button type="button" class="chip" data-ap="${k}" aria-pressed="${scelto === k}">${t}</button>`).join("")}</div>`}
+        <div class="ab-nav">${i > 0 ? '<button type="button" class="btn" data-an="-1">Back</button>' : ""}<button type="button" class="btn primary" data-an="1">${i === 0 ? "See how it gets solved" : i === n ? "I've seen it all" : "Next step"}</button></div>
+        <div class="ab-dots" aria-hidden="true">${a.passi.map((_, k) => `<i class="${k < i ? "f" : ""}"></i>`).join("")}</div></div></div>`;
+  } else {
+    corpo = `<div class="ab-fine">${a.domande.map(([q, opts], k) => `<div class="q"><span class="lab">${esc(q)}</span><div class="chips">${opts.map(o => `<button type="button" class="chip" data-ad="${k}" data-v="${esc(o)}" aria-pressed="${A.auto.dom[k] === o}">${esc(o)}</button>`).join("")}</div></div>`).join("")}
+      <div class="q"><span class="lab">Do you want this automation for your business?</span><span class="hint">It's not a commitment: it helps us prepare the right demo and a custom proposal for you.</span>
+        <div class="chips">${AU_SCELTE.map(([k, t]) => `<button type="button" class="chip" data-as="${k}" aria-pressed="${A.auto.scelta === k}">${t}</button>`).join("")}</div></div>
+      <p class="ab-ok" id="abOk" ${A.auto.scelta === "si" ? "" : "hidden"}>Great: on the call we'll show you the demo of this automation, already adapted to what you told us.</p>
+      <div class="ab-nav"><button type="button" class="btn" data-an="-1">Review the steps</button></div></div>`;
+  }
+  box.innerHTML = `<section class="ab" aria-label="Your automation">${testa}${corpo}</section>`;
+}
+$("autoBox").addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return; const a = autoPer(); if (!a) return;
+  if (b.dataset.an) { A.auto.i = Math.max(0, Math.min(a.passi.length + 1, A.auto.i + Number(b.dataset.an))); renderAuto(); $("autoBox").scrollIntoView({ block: "nearest", behavior: "smooth" }); }
+  /* le scelte aggiornano solo i tasti: la scena sul telefono non riparte da capo */
+  else if (b.dataset.ap) { const x = A.auto.pezzi[A.auto.i] = A.auto.pezzi[A.auto.i] === b.dataset.ap ? null : b.dataset.ap; b.parentNode.querySelectorAll("[data-ap]").forEach(c => c.setAttribute("aria-pressed", c.dataset.ap === x)); }
+  else if (b.dataset.ad) { const k = b.dataset.ad, x = A.auto.dom[k] = A.auto.dom[k] === b.dataset.v ? null : b.dataset.v; b.parentNode.querySelectorAll("[data-ad]").forEach(c => c.setAttribute("aria-pressed", c.dataset.v === x)); }
+  else if (b.dataset.as) { const x = A.auto.scelta = A.auto.scelta === b.dataset.as ? null : b.dataset.as; b.parentNode.querySelectorAll("[data-as]").forEach(c => c.setAttribute("aria-pressed", c.dataset.as === x)); $("abOk").hidden = x !== "si"; }
+  bozza();
+});
+function autoDati() {
+  const a = autoPer(); if (!a || A.auto.id !== a.id) return null;
+  const vis = A.auto.i > 0 || A.auto.scelta;
+  if (!vis) return { id: a.id, nome: a.nome, vista: false };
+  return { id: a.id, nome: a.nome, vista: true, scelta: A.auto.scelta || null,
+    pezzi: a.passi.map((p, k) => [p[1], A.auto.pezzi[k + 1] || null]),
+    dom: a.domande.map(([q], k) => [q, A.auto.dom[k] || null]).filter(x => x[1]),
+    pezziMappa: a.pezziMappa || [] };
+}
+const AU_TXT = { si: "I want it", call: "let's talk about it on the call", no: "not interested" };
+function autoTesto(x) {
+  if (!x || !x.vista) return "";
+  const serve = x.pezzi.filter(p => p[1] === "si").map(p => p[0]), gia = x.pezzi.filter(p => p[1] === "gia").map(p => p[0]);
+  return `“${x.nome}” ${x.scelta ? AU_TXT[x.scelta] : "viewed, no choice made"}${serve.length ? "; I need: " + serve.join(", ") : ""}${gia.length ? "; I already have: " + gia.join(", ") : ""}`;
+}
+/* ===================== fine LA TUA AUTOMAZIONE ===================== */
+
+/* risposte e messaggio */
+function gestDati(s) {
+  const g = A.gest, o = gOpts(s), si = g.serve !== "No";
+  return { serve:g.serve, oggi:si ? (g.oggi || "") : "", pannello:si ? g.pannello.filter(x => o.p.includes(x)) : [], perdite:si ? g.perdite.filter(x => o.l.includes(x)) : [], libero:si ? taglia(v("fGestPerdite"), 300) : "", chi:si ? (g.chi || "") : "", persone:si ? (g.persone || "") : "", dove:si ? g.dove.filter(x => G_DOVE.includes(x)) : [], dati:si ? (g.dati || "") : "", nonManchi:si ? taglia(v("fGestNonManchi"), 300) : "" };
+}
+function dati() {
+  const s = sett();
+  const prob = Object.entries(A.prob).filter(([, x]) => x.si).map(([i, x]) => [Number(i), x.o != null ? ORE[x.o][1] : null]);
+  const no = Object.entries(A.prob).filter(([, x]) => x.si === false).map(([i]) => Number(i));
+  return { v:1, data:new Date().toISOString().slice(0, 10), s:s.n, tipoAltro:s.n === "Other business" ? taglia(v("fAltroTipo"), 80) : "", nome:taglia(v("fNome"), 80), attivita:taglia(v("fAtt"), 80), citta:taglia(v("fCitta"), 60), tel:taglia(v("fTel"), 25),
+    ig:taglia(v("fIg"), 80), sito:taglia(v("fSito"), 120), ob:A.ob, obAltro:taglia(v("fObAltro"), 120), team:A.team, can:A.can, str:A.str, lav:A.lav, lavAltro:taglia(v("fLavAltro"), 300),
+    prob, probT:prob.map(([i]) => s.P[i] ? s.P[i][1] : ""), no, noT:no.map(i => s.P[i] ? s.P[i][1] : ""), probAltro:taglia(v("fProbAltro"), 300), magia:taglia(v("fMagia"), 300), provato:taglia(v("fProvato"), 300),
+    vocale:A.vocale, tempi:A.tempi, decide:A.decide, budget:"Let's talk about it on the call", pag:A.pag, iva:A.iva,
+    ...(A.gest.serve ? { gest:gestDati(s) } : {}),
+    pk:pkDati(),
+    ...(autoDati() ? { auto:autoDati() } : {}),
+    consenso:{ v:"2026-11-08", data:new Date().toISOString() } };
+}
+const goalName = k => (GOALS.find(g => g[0] === k) || [, k])[1];
+const oreTxt = h => h == null ? "" : " (" + ORE.find(o => o[1] === h)[0].toLowerCase() + " a week)";
+const LIM = 3800;
+const b64u = bytes => { let t = ""; for (let i = 0; i < bytes.length; i += 0x8000) t += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000)); return btoa(t).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, ""); };
+/* QC2 = JSON compresso (deflate-raw) in base64url; se il browser non lo sa fare resta QC1 = JSON in base64url. Il codice non viene mai tagliato. */
+async function codice(d) {
+  const raw = new TextEncoder().encode(JSON.stringify(d));
+  if (typeof CompressionStream === "function" && typeof Response === "function") {
+    try {
+      const cs = new CompressionStream("deflate-raw"), w = cs.writable.getWriter();
+      w.write(raw).catch(() => {}); w.close().catch(() => {});
+      const out = new Uint8Array(await new Response(cs.readable).arrayBuffer());
+      if (out.length) return "QC2." + b64u(out);
+    } catch (e) {}
+  }
+  return "QC1." + b64u(raw);
+}
+function messaggio(d, liv, cod) {
+  const s = sett(), breve = liv >= 1, r = [];
+  if (liv >= 2) return `Hi Noxford, I'm ${d.nome} from ${d.attivita}: here are my answers for the call.\n\nAnswer code (please don't edit it):\n${cod}`;
+  const corto = t => { const a = Array.from(t); return a.length > 160 ? a.slice(0, 160).join("") + "…" : t; };
+  r.push("Hi Noxford, here are my answers to prepare for the call.");
+  r.push(""); r.push(`*${d.attivita || "My business"}* · ${d.s === "Other business" ? (d.tipoAltro || "other business") : d.s}${d.citta ? " · " + d.citta : ""}`);
+  r.push(`I'm ${d.nome}${d.tel ? " · " + d.tel : ""}`);
+  if (d.ob.length || d.obAltro) r.push("Goal: " + [...d.ob.map(goalName), d.obAltro].filter(Boolean).join(", "));
+  if (d.prob.length) { r.push("Where I lose time:"); d.prob.forEach(([i, h]) => r.push("• " + s.P[i][1] + oreTxt(h))); }
+  if (!breve && d.probAltro) r.push("Other: " + corto(d.probAltro));
+  if (!breve && d.magia) r.push("I'd like to fix: " + corto(d.magia));
+  if (d.gest) {
+    const g = d.gest;
+    if (g.serve === "No") r.push("Management software: No");
+    else if (breve) r.push("Management software: " + g.serve + " (details in the code)");
+    else {
+      r.push("Management software: " + g.serve);
+      if (g.oggi) r.push("• Today: " + g.oggi);
+      if (g.pannello.length) r.push("• In the dashboard: " + g.pannello.join(", "));
+      if (g.perdite.length || g.libero) r.push("• Makes me lose time: " + [...g.perdite, g.libero && corto(g.libero)].filter(Boolean).join(", "));
+      if (g.chi || g.persone) r.push("• Used by: " + [g.chi, g.persone && g.persone + " people"].filter(Boolean).join(", "));
+      if (g.dove.length) r.push("• From: " + g.dove.join(", "));
+      if (g.dati) r.push("• Data to import: " + g.dati);
+      if (g.nonManchi) r.push("• Must have: " + corto(g.nonManchi));
+    }
+  }
+  r.push([d.tempi && "Start: " + d.tempi, d.decide && "Decides: " + d.decide].filter(Boolean).join(" · "));
+  if (d.pk && d.pk.scelto) r.push("Package I'm interested in: " + pkNome(d.pk.scelto));
+  if (d.auto && d.auto.vista) r.push("Automation: " + autoTesto(d.auto));
+  if (d.vocale) r.push("I'll also send you a voice message.");
+  if (breve) r.push("The full answers are in the code below.");
+  r.push(""); r.push("Answer code (please don't edit it):"); r.push(cod);
+  return r.filter(x => x !== "").join("\n").replace(/\n(Goal|Where I lose time|Management software|Start|Answer code)/g, "\n\n$1");
+}
+function riepilogo() {
+  const d = dati(), s = sett();
+  const riga = (k, x) => x ? `<div><dt>${k}</dt><dd>${esc(x)}</dd></div>` : "";
+  $("sum").innerHTML =
+    riga("Business", [d.attivita, d.s === "Other business" ? d.tipoAltro : d.s, d.citta].filter(Boolean).join(" · ")) +
+    riga("Name", d.nome) + riga("Goal", [...d.ob.map(goalName), d.obAltro].filter(Boolean).join(", ")) +
+    riga("How you work", [d.team, d.can.join(", "), d.str.join(", ")].filter(Boolean).join(" · ")) +
+    riga("Heaviest steps", d.lav.map(i => s.L[i]).join(", ")) +
+    riga("Where you lose time", d.prob.map(([i, h]) => s.P[i][1] + oreTxt(h)).join("; ")) +
+    riga("Other", d.probAltro) + riga("To fix", d.magia) + riga("Already tried", d.provato) +
+    riga("About your work", d.lavAltro) + riga("Management software", d.gest ? gTesto(d.gest) : "") +
+    riga("Start", d.tempi) + riga("Who decides", d.decide) + riga("Package", d.pk && d.pk.scelto ? pkNome(d.pk.scelto) : "") + riga("Automation", d.auto ? autoTesto(d.auto) : "") + riga("Payment", d.pag) +
+    riga("Receipt", d.iva) + riga("Instagram or Facebook", d.ig) + riga("Website", d.sito) + riga("WhatsApp", d.tel) +
+    riga("Voice message", d.vocale ? "I'll send it on WhatsApp" : "");
+  const tok = ++rtoken, bs = $("sendBtn");
+  bs.classList.add("wait"); bs.setAttribute("aria-disabled", "true"); $("lungo").hidden = true; invio = null;
+  prepara(d).then(r => {
+    if (tok !== rtoken) return;
+    invio = r;
+    bs.href = r.url; $("waAgain").href = r.url; $("copyArea").value = r.testo; $("copyArea").hidden = !r.copia;
+    bs.textContent = r.copia ? "Copy and open WhatsApp" : "Send on WhatsApp";
+    $("lungo").hidden = !r.copia; $("copyBtn").textContent = "Copy the message";
+    $("doneTxt").textContent = r.copia ? "The message is too long to open on its own, so we copied it. In the WhatsApp chat with Noxford Agency, press and hold in the text box, choose “Paste” and press send." : "If the WhatsApp chat opened, press send: the message is already written. As soon as we get it, we'll prepare the call about your business.";
+    $("doneTxt2").textContent = r.copia ? "If it didn't copy, tap “Copy the message” below and paste it into the WhatsApp chat with Noxford Agency (+39 339 405 2935)." : "If you don't see WhatsApp, tap “Open WhatsApp” or copy the message and send it to this number:";
+    bs.classList.remove("wait"); bs.removeAttribute("aria-disabled");
+  });
+}
+let rtoken = 0, invio = null;
+/* tre livelli di testo leggibile (completo, breve, minimo); il codice resta sempre intero. Se non basta: copia e incolla. */
+async function prepara(d) {
+  const cod = await codice(d), mk = t => "https://wa.me/" + WA + "?text=" + encodeURIComponent(t);
+  for (let liv = 0; liv <= 2; liv++) { const testo = messaggio(d, liv, cod), url = mk(testo); if (url.length <= LIM) return { testo, url, copia:false, liv, cod, d }; }
+  return { testo:messaggio(d, 2, cod), url:"https://wa.me/" + WA, copia:true, liv:2, cod, d };
+}
+
+/* prenotazione della call */
+function prenota() {
+  const d = dati(), s = sett();
+  const prob = [...d.prob].sort((a, b) => (b[1] || 0) - (a[1] || 0)).slice(0, 3).map(([i]) => s.P[i][1]);
+  const punti = [];
+  if (d.ob.length) punti.push("Your goal: " + goalName(d.ob[0]).toLowerCase());
+  prob.forEach(p => punti.push(p));
+  if (punti.length < 2 && d.magia) punti.push("To fix: " + taglia(d.magia, 80));
+  $("bookList").innerHTML = punti.slice(0, 4).map(p => `<li>${esc(p)}</li>`).join("");
+  $("bookPunti").hidden = !punti.length;
+  const btn = $("bookBtn"); let url = null, host = "";
+  try { if (PRENOTA_URL) { url = new URL(PRENOTA_URL); host = url.hostname; } } catch (e) { url = null; }
+  if (!url) {
+    btn.textContent = "Message us on WhatsApp to pick a time";
+    btn.href = "https://wa.me/" + WA + "?text=" + encodeURIComponent("Hi Noxford, I filled in the questionnaire. For the call, these times work for me: ");
+    $("bookHint").textContent = "WhatsApp opens: send us the days and times that work for you and we'll confirm.";
+    return;
+  }
+  if (/(^|\.)cal\.com$/i.test(host)) {
+    const note = ["Business: " + [d.attivita, d.s === "Other business" ? d.tipoAltro : d.s].filter(Boolean).join(", ") + (d.citta ? " (" + d.citta + ")" : ""),
+      prob.length ? "Problems: " + prob.join("; ") : "", d.decide ? "Decides: " + d.decide : ""].filter(Boolean).join("\n");
+    if (d.nome) url.searchParams.set("name", d.nome);
+    url.searchParams.set("notes", taglia(note, 600));
+  }
+  btn.textContent = "Pick a day and time"; btn.href = url.href;
+  $("bookHint").textContent = "A page opens where you pick a free time slot. The invite lands in your calendar.";
+}
+
+/* salvataggio protetto: parte insieme a WhatsApp, non lo blocca mai e non si ripete per lo stesso invio */
+let salvato = "";
+function salvaOnline(r) {
+  try {
+    if (!r || !r.cod || salvato === r.cod || !SALVA_URL || typeof fetch !== "function") return;
+    salvato = r.cod;
+    const d = r.d || dati(), ctl = typeof AbortController === "function" ? new AbortController() : null;
+    const t = ctl ? setTimeout(() => ctl.abort(), 8000) : 0;
+    fetch(SALVA_URL, { method: "POST", headers: { "Content-Type": "application/json" }, keepalive: true, credentials: "omit", ...(ctl ? { signal: ctl.signal } : {}),
+      body: JSON.stringify({ d, codice: r.cod, hp: $("fSitoWeb2").value }) })
+      .then(x => { if (!x.ok) salvato = ""; }, () => { salvato = ""; })
+      .finally(() => clearTimeout(t));
+  } catch (e) { salvato = ""; }
+}
+
+/* navigazione */
+let cur = 0;
+function valida(n) {
+  if (n === 1) { if (!v("fNome") || !v("fAtt")) return ["err1", "Write your name and your business name."]; if (!A.s) return ["err1", "Pick your type of business from the list (if it's not there, choose “Other business”)."]; }
+  if (n === 5 && Object.values(A.prob).some(x => x && x.si && x.o == null)) return ["err5", "For each “Yes, it happens to me”, pick roughly how much time it takes."];
+  if (n === 2 && !A.ob.length && !v("fObAltro")) return ["err2", "Pick at least one goal."];
+  if (n === 9) { if (v("fTel").replace(/\D/g, "").length < 8) return ["err7", "Enter your WhatsApp number so we can confirm the call."]; if (!$("fPriv").checked) return ["err7", "To send, we need your consent above."]; }
+  return null;
+}
+function go(n, back) {
+  if (!back) { const e = valida(cur); document.querySelectorAll(".err").forEach(x => x.textContent = ""); if (e) { $(e[0]).textContent = e[1]; return; } }
+  cur = Math.max(0, Math.min(STEPS - 1, n));
+  if (cur === 7) renderGest(); if (cur === 4) renderLav(); if (cur === 5) renderProbs(); if (cur === 2) renderGoals(); if (cur === 8) { renderAuto(); renderPacchetti(); } if (cur === LAST_Q) riepilogo(); if (cur === 11) prenota();
+  document.querySelector(".wrap").classList.toggle("wide", cur === 8); if (cur === 8) requestAnimationFrame(() => requestAnimationFrame(pkCentra));
+  document.querySelectorAll(".step").forEach(s => { const on = Number(s.dataset.s) === cur; s.classList.toggle("on", on); s.classList.toggle("back", on && !!back); });
+  $("barI").style.width = (cur / LAST_Q * 100) + "%";
+  $("count").textContent = cur > 0 && cur < LAST_Q ? `Step ${cur} of ${LAST_Q - 1}` : "";
+  $("backBtn").style.visibility = cur > 0 && cur < 11 ? "visible" : "hidden";
+  $("nextBtn").hidden = cur >= LAST_Q; $("sendBtn").hidden = cur !== LAST_Q;
+  $("nextBtn").textContent = cur === 0 ? "Start" : cur === 9 ? "Review" : "Next";
+  document.querySelector(".nav").hidden = cur === 11;
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+$("nextBtn").onclick = () => go(cur + 1);
+$("backBtn").onclick = () => go(cur - 1, true);
+$("sendBtn").addEventListener("click", e => { if (!invio) { e.preventDefault(); toast("One moment, preparing the message…"); return; } salvaOnline(invio); if (invio.copia) copia(invio.testo); try { localStorage.removeItem("qpc:bozza-en"); } catch (e) {} clearTimeout(saveT); setTimeout(() => go(11), 250); });
+$("waAgain").addEventListener("click", () => salvaOnline(invio));   /* se il primo salvataggio non è riuscito, riprova */
+$("editBtn").addEventListener("click", () => go(10, true));
+let toastT; function toast(t) { $("toast").textContent = t; $("toast").classList.add("show"); clearTimeout(toastT); toastT = setTimeout(() => $("toast").classList.remove("show"), 2200); }
+function copia(t) {
+  const ok = () => toast("Message copied"), fall = () => { const a = $("copyArea"); a.hidden = false; a.style.minHeight = "180px"; a.focus(); a.select(); let fatto = false; try { a.setSelectionRange(0, a.value.length); fatto = !!(document.execCommand && document.execCommand("copy")); } catch (er) {} toast(fatto ? "Message copied" : "Press and hold the text and choose Copy"); };
+  try { navigator.clipboard.writeText(t).then(ok, fall); } catch (e) { fall(); }
+}
+$("copyBtn").onclick = () => copia($("copyArea").value);
+renderGoals(); go(0, true);
+</script>
+
+
+
+</body></html>

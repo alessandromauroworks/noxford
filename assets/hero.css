@@ -1,0 +1,125 @@
+/* Noxford Agency - prima schermata della home (18/11/2026).
+   "Una pizzeria, tutto il nostro lavoro": schermo 16:9 e iPhone mostrano la stessa attività
+   servita da sito, app, gestionale e automazioni. Le cornici vengono dal kit (.fr169, .ip18).
+   Effetti sobri: dissolvenze e piccoli spostamenti, niente aloni né luci che seguono il mouse. */
+
+.hero.hx{padding:104px 0 56px;align-items:center}
+.hero.hx:after{background:linear-gradient(180deg,rgba(var(--ac-rgb),.035) 0%,transparent 40%,transparent 70%,var(--bg) 100%)}
+.hero .wrap.hx-g{display:grid;grid-template-columns:minmax(0,1fr);grid-template-areas:"tx" "pl";gap:30px;align-items:start}
+.hx-tx{grid-area:tx;min-width:0}
+.hx-pl{grid-area:pl;min-width:0;position:relative}
+
+/* testo */
+.hero.hx .eyebrow{margin-bottom:18px}
+.hero.hx h1{font-size:clamp(38px,10.4vw,64px);margin-bottom:18px;line-height:1.04}
+.hero.hx .lead{font-size:17px;line-height:1.6;max-width:540px;margin-bottom:26px}
+.hero.hx .cta{gap:12px}
+@media(max-width:420px){.hero.hx .cta .btn{padding:14px 20px}}
+
+/* etichetta sopra la plancia */
+.hx-es{display:flex;align-items:center;flex-wrap:wrap;gap:4px 10px;margin:0 0 14px;font:600 14px/1.35 "Manrope",sans-serif;color:var(--tx)}
+.hx-es img{width:26px;height:26px;flex:0 0 auto;filter:brightness(1.15)}
+.hx-es span{font-weight:400;color:var(--mut)}
+
+/* palco con i due dispositivi */
+.hx-stage{position:relative;aspect-ratio:100/74;margin:0 0 4px}
+.hx-scr,.hx-tel{position:absolute;transition:transform .8s cubic-bezier(.2,.7,.2,1),opacity .6s ease,filter .6s ease}
+.hx-scr{left:0;top:2%;width:85%;transform:translate3d(0,calc(var(--hy,0)*8px),0)}
+.hx-tel{right:1%;top:14%;width:28%;z-index:2;transform:translate3d(0,calc(var(--hy,0)*-16px),0)}
+.hx-tel .ip18{box-shadow:inset 0 0 0 1px rgba(255,255,255,.16),inset 0 0 0 2.5px #141517,0 30px 50px -24px rgba(0,0,0,.8),0 0 0 1px rgba(0,0,0,.5)}
+/* quando il protagonista è il telefono (automazioni) lo schermo arretra */
+.hx-stage[data-fuoco="tel"] .hx-scr{opacity:.38;filter:saturate(.4);transform:translate3d(0,calc(var(--hy,0)*8px),0) scale(.96)}
+.hx-stage[data-fuoco="tel"] .hx-tel{transform:translate3d(-62%,calc(var(--hy,0)*-16px),0) scale(1.1)}
+
+/* strati: uno visibile alla volta, quello nuovo entra in dissolvenza sopra il vecchio */
+.hx-scr .hx-l,.hx-tel .hx-l{position:absolute;inset:0;width:100%;height:100%;opacity:0;z-index:0;transition:opacity .7s ease}
+.hx-scr img.hx-l,.hx-tel img.hx-l{object-fit:cover;object-position:top;display:block}
+.hx-scr .hx-l.on,.hx-tel .hx-l.on{opacity:1;z-index:1}
+.hx-scr .hx-l.via,.hx-tel .hx-l.via{opacity:1;z-index:0}
+
+/* chat delle automazioni dentro il telefono */
+.hx-chat{display:flex;flex-direction:column;background:#F3EFE8;color:#1d1b18;font-family:"Manrope",sans-serif;padding-top:15cqw}
+.hx-ch{display:flex;align-items:center;gap:3.4cqw;padding:3cqw 5cqw 4cqw;border-bottom:1px solid rgba(0,0,0,.08);background:#fff}
+.hx-av{display:grid;place-items:center;width:11cqw;height:11cqw;border-radius:50%;background:#A3241B;color:#fff;font-weight:600;font-size:4.2cqw;flex:0 0 auto}
+.hx-ch b{display:block;font-weight:600;font-size:5.6cqw;line-height:1.2}
+.hx-ch small{display:block;font-size:4cqw;color:#6b665e;line-height:1.3}
+.hx-ms{display:flex;flex-direction:column;gap:3.4cqw;padding:5cqw 4cqw}
+.hx-m{display:block;max-width:84%;padding:3cqw 4cqw;border-radius:4.5cqw 4.5cqw 4.5cqw 1.4cqw;background:#fff;font-size:5.4cqw;line-height:1.36;box-shadow:0 1px 1px rgba(0,0,0,.06);
+  transition:opacity .45s ease,transform .45s cubic-bezier(.2,.7,.2,1)}
+.hx-m small{display:block;margin-top:1cqw;font-size:3.8cqw;color:#8a847a;text-align:right}
+.hx-m.io{align-self:flex-end;background:#E9D9B4;border-radius:4.5cqw 4.5cqw 1.4cqw 4.5cqw}
+.hx-chat.anima .hx-m{opacity:0;transform:translateY(3cqw)}
+.hx-chat.anima .hx-m.on{opacity:1;transform:none}
+
+/* tappe: quattro pezzi collegati da un filo */
+.hx-tabs{position:relative;display:flex;justify-content:space-between;align-items:flex-start;gap:4px;margin:14px 0 0;padding:0}
+.hx-linea{position:absolute;left:var(--l0,20px);right:var(--l1,20px);top:21px;height:1px;background:var(--line2);pointer-events:none}
+.hx-linea i{position:absolute;left:0;top:0;height:1px;width:var(--lf,0px);background:var(--ac);transition:width .5s cubic-bezier(.2,.7,.2,1)}
+.hx-linea i.vai{transition:none}
+.hx-tab{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;min-width:44px;min-height:44px;padding:14px 4px 6px;border:0;background:none;color:var(--mut);
+  font:600 13px/1.2 "Manrope",sans-serif;cursor:pointer;transition:color .3s;white-space:nowrap}
+.hx-tab svg{width:20px;height:20px;order:-1;display:none}
+.hx-dot{width:13px;height:13px;border-radius:50%;background:var(--bg);border:1px solid var(--line2);transition:background .3s,border-color .3s,transform .3s;margin-bottom:4px}
+.hx-tab:hover{color:var(--tx)}
+.hx-tab:hover .hx-dot{border-color:var(--ac)}
+.hx-tab.fatto .hx-dot{background:var(--ac2);border-color:var(--ac2);transform:scale(.62)}
+.hx-tab.on{color:var(--ac2)}
+.hx-tab.on .hx-dot{background:var(--ac);border-color:var(--ac);transform:none}
+.hx-tab:focus-visible{outline-offset:2px}
+
+/* didascalia della tappa */
+.hx-cap{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;margin-top:10px;min-height:120px;padding-top:14px;border-top:1px solid var(--line)}
+.hx-txt{margin:0;max-width:520px}
+.hx-txt b{display:block;font:500 24px/1.15 "Cormorant Garamond",Georgia,serif;color:var(--tx);margin-bottom:4px}
+.hx-txt span{display:block;font-size:16px;line-height:1.5;color:var(--mut)}
+.hx-pausa{flex:0 0 auto;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border:1px solid var(--line2);border-radius:999px;background:none;color:var(--mut);font:600 13px "Manrope",sans-serif;cursor:pointer}
+.hx-pausa[hidden]{display:none}
+.hx-pausa:hover{color:var(--tx);border-color:var(--ac)}
+.hx-pausa svg{width:14px;height:14px}
+.hx-pausa .hx-iv{display:none}
+.hx-pausa[aria-pressed="true"] .hx-ip{display:none}
+.hx-pausa[aria-pressed="true"] .hx-iv{display:inline}
+
+
+/* lupo del marchio, fermo e discreto */
+.hx-lupo{position:absolute;z-index:-1;pointer-events:none;right:-30%;top:34%;width:120vw;max-width:560px;height:auto;opacity:.12}
+
+/* tablet */
+@media(min-width:700px){
+  .hero.hx h1{font-size:clamp(46px,7.4vw,66px)}
+  .hx-tab svg{display:block}
+  .hx-tab{font-size:14px}
+  .hx-linea{top:50px}
+  .hx-lupo{right:-12%;top:30%;width:70vw}
+}
+
+/* computer */
+@media(min-width:1000px){
+  .hero.hx{padding:112px 0 56px}
+  .hero .wrap.hx-g{grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);grid-template-areas:"tx pl";column-gap:56px;align-items:center}
+  .hx-tx{align-self:center}
+  .hero.hx h1{font-size:clamp(46px,4.1vw,58px)}
+  .hx-stage{aspect-ratio:100/73}
+  .hx-cap{min-height:100px}
+  .hero.hx .lead{font-size:18px}
+  .hx-lupo{right:max(-6vw,calc(50% - 760px));top:50%;transform:translateY(-50%);width:min(620px,46vw);opacity:.1}
+}
+
+/* movimento ridotto o animazioni spente: niente spostamenti, restano solo i cambi di schermata */
+@media(prefers-reduced-motion:reduce){
+  .hx-scr,.hx-tel{transition:opacity .4s ease,filter .4s ease}
+  .hx-scr{transform:none}
+  .hx-tel{transform:none}
+  .hx-stage[data-fuoco="tel"] .hx-scr{transform:none}
+  .hx-stage[data-fuoco="tel"] .hx-tel{transform:translate3d(-62%,0,0) scale(1.1)}
+  .hx-m{transition:opacity .3s ease}
+  .hx-chat.anima .hx-m{transform:none}
+}
+.no-anim .hx-scr{transform:none}
+.no-anim .hx-tel{transform:none}
+.no-anim .hx-stage[data-fuoco="tel"] .hx-scr{transform:none}
+.no-anim .hx-stage[data-fuoco="tel"] .hx-tel{transform:translate3d(-62%,0,0) scale(1.1)}
+/* sezioni della home che escono dalla formula etichetta + titolo + paragrafo */
+.sh.sh-due h2{font-size:clamp(40px,7vw,72px);line-height:1.02}
+@media(min-width:960px){.sh.sh-due{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:56px;align-items:end;max-width:none}.sh.sh-due h2{margin:0}.sh.sh-due p{margin:0 0 8px}}
+.chi-h{font-size:clamp(46px,8vw,86px);line-height:1;margin-bottom:22px}
