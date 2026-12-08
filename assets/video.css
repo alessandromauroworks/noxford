@@ -200,7 +200,7 @@ html.vf-aperto{overflow:hidden}
 @media(prefers-reduced-motion:reduce){.vf-clip .vf-play{transition:none}}
 @media(min-width:900px){.vf-filtri{gap:5px}.vf-filtri button{padding:0 9px;gap:4px;font-size:12.5px}}
 
-/* ---------- esempi del formato (Enzoblack) ---------- */
+/* ---------- esempi del formato ---------- */
 .vf-es-b{left:10px;background:rgba(7,8,10,.78);color:#F3EBDA;border:1px solid rgba(255,255,255,.28);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
 .vf-cred{font-size:13px !important;line-height:1.45 !important;color:var(--mut) !important;border-left:2px solid var(--line2);padding-left:10px;margin:2px 0 10px !important}
 @media(max-width:520px){.vf-es-b{left:8px}}
