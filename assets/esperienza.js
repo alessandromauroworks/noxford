@@ -108,10 +108,34 @@
 
   /* ---------- elementi legati allo scorrimento ---------- */
   var passi = d.querySelectorAll(".steps"), schermi = d.querySelectorAll(".ph-img .pc");
+  var testate = d.querySelectorAll("main .sh"); /* titoli di sezione: salgono piano piano mentre entrano */
+
+  /* ---------- menu: evidenzia la pagina e la sezione in cui ti trovi ---------- */
+  var voci = Array.prototype.slice.call(d.querySelectorAll(".nav a[href], .mob a[href]")), spia_s = [];
+  voci.forEach(function (a) {
+    if (a.classList.contains("lang") || a.classList.contains("btn")) return;
+    var h = a.getAttribute("href") || "", m = h.match(/^#([\w-]+)$/);
+    if (m) { var sec = d.getElementById(m[1]); if (sec) spia_s.push({ a: a, sec: sec }); return; }
+    try {
+      var u = new URL(h, location.href), pulisci = function (x) { return x.replace(/index\.html$/, ""); };
+      if (!u.hash && pulisci(u.pathname) === pulisci(location.pathname)) a.setAttribute("aria-current", "page");
+    } catch (e) {}
+  });
+  var spia_ora = null;
+  function spia() {
+    if (!spia_s.length) return;
+    var vh = W.innerHeight, ora = null;
+    spia_s.forEach(function (v) { var r = v.sec.getBoundingClientRect(); if (r.top < vh * 0.4 && r.bottom > vh * 0.4) ora = v; });
+    var sec_ora = ora ? ora.sec : null; /* stessa sezione = voce del menu del computer e del telefono insieme */
+    if (sec_ora === spia_ora) return;
+    spia_ora = sec_ora;
+    spia_s.forEach(function (v) { if (v.sec === sec_ora) v.a.setAttribute("aria-current", "location"); else v.a.removeAttribute("aria-current"); });
+  }
   var barra = d.querySelector(".barra"), fondo = d.querySelector("#contatti") || d.querySelector("footer");
 
   function azzera() {
     schermi.forEach(function (s) { s.style.setProperty("--rx", "0deg"); s.style.setProperty("--sc", "1"); });
+    testate.forEach(function (t) { t.style.setProperty("--sp", "1"); });
   }
 
   function tick() {
@@ -144,7 +168,14 @@
       barra.classList.toggle("via", fr.top < vh * 0.85 || d.body.style.overflow === "hidden");
     }
 
+    spia();
     if (piano()) { azzera(); return; }
+
+    testate.forEach(function (t) {
+      var r = t.getBoundingClientRect();
+      if (r.bottom < -80 || r.top > vh * 1.3) return; /* fuori schermo: niente lavoro */
+      t.style.setProperty("--sp", Math.min(1, Math.max(0, (vh * 1.05 - r.top) / (vh * 0.65))).toFixed(3));
+    });
 
     schermi.forEach(function (s) {
       var r = s.getBoundingClientRect(), q = Math.min(1, Math.max(0, (vh * 1.1 - r.top) / (vh * 0.9)));

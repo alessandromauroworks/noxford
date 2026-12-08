@@ -265,3 +265,28 @@ footer li a{padding:10px 0}
 /* versione inglese: targhetta delle schede */
 html[lang="en"] .prog:not([href*="studio-commercialista"]) .vis:after{content:"Live demo"}
 html[lang="en"] .chatp .chat-h small:after{content:" · online"}
+
+/* ---------- passaggi tra sezioni e pagine (08/12/2026): solo transform, opacity e dissolvenze, leggeri sul telefono ---------- */
+/* menu: la voce della pagina o della sezione in cui sei resta sottolineata */
+.nav a[aria-current]:not(.btn):not(.lang){color:var(--tx);text-decoration:underline;text-decoration-color:var(--ac);text-decoration-thickness:1px;text-underline-offset:9px}
+.mob a[aria-current]:not(.btn){color:var(--ac)}
+@media(prefers-reduced-motion:no-preference){
+  /* i titoli di sezione salgono di pochi pixel mentre entrano (proprieta' "translate": non tocca la dissolvenza esistente) */
+  .js:not(.no-anim) main .sh{translate:0 calc((1 - var(--sp,1)) * 14px)}
+  /* la riga accanto all'etichetta di sezione si disegna quando il titolo compare */
+  .js:not(.no-anim) .sh .kick{display:flex;align-items:center;gap:12px}
+  .js:not(.no-anim) .sh .kick:after{content:"";display:block;width:0;height:1px;background:var(--ac);opacity:.7;transition:width .9s cubic-bezier(.2,.7,.2,1) .25s}
+  .js:not(.no-anim) .sh.in .kick:after{width:34px}
+  /* nelle sezioni con titolo centrato la riga compare da entrambi i lati, cosi' l'etichetta resta ferma al centro */
+  .js:not(.no-anim) .spn-sec .sh .kick{justify-content:center}
+  .js:not(.no-anim) .spn-sec .sh .kick:before{content:"";display:block;width:0;height:1px;background:var(--ac);opacity:.7;transition:width .9s cubic-bezier(.2,.7,.2,1) .25s}
+  .js:not(.no-anim) .spn-sec .sh.in .kick:before{width:34px}
+  /* passaggio tra le pagine (Servizi, Portfolio, Content creation...): dissolvenza breve, la testata resta ferma.
+     Dove il browser non lo sa fare la pagina cambia come prima. */
+  @view-transition{navigation:auto}
+  header.top{view-transition-name:testata}
+  ::view-transition-old(root),::view-transition-new(root){animation-duration:.28s}
+}
+html.no-anim::view-transition-group(*),html.no-anim::view-transition-old(*),html.no-anim::view-transition-new(*){animation:none!important}
+/* telefono: piccola pressione sul tocco dei pulsanti */
+@media(hover:none){html:not(.no-anim) .btn:active{transform:scale(.97)}}

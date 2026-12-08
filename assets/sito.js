@@ -51,7 +51,16 @@
   var rv = doc.querySelectorAll(".rv");
   if ("IntersectionObserver" in window && !root.classList.contains("no-anim")) { /* con "riduci animazioni" resta la dissolvenza, senza spostamento (esperienza.css) */
     var io = new IntersectionObserver(function (es) {
-      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
+      var n = 0; /* schede che entrano insieme: arrivano una dopo l'altra (ritardo tolto a fine entrata, cosi' il passaggio del mouse resta pronto) */
+      es.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        var t = e.target;
+        if (n && !t.style.getPropertyValue("--d")) {
+          t.style.setProperty("--d", (Math.min(n, 5) * 0.08).toFixed(2) + "s");
+          setTimeout(function () { t.style.removeProperty("--d"); }, 1800);
+        }
+        n++; t.classList.add("in"); io.unobserve(t);
+      });
     }, { threshold: 0.12, rootMargin: "0px 0px -6% 0px" });
     rv.forEach(function (el) { io.observe(el); });
   } else {
